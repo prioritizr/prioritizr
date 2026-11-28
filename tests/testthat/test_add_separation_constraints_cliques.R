@@ -211,10 +211,23 @@ test_that("compile (multiple zones)", {
       m[m3[, c(1, 2)]] <- m2@x
     }
   }
+  for (i in seq_len(n_z)) {
+    for (j in seq_len(n_z)) {
+      m3 <- matrix(
+        c(
+          ((i - 1L) * n_pu) + seq_len(n_pu),
+          ((j - 1L) * n_pu) + seq_len(n_pu)
+        ),
+        ncol = 2
+      )
+      m[m3[, c(1, 2)]] <- 1
+    }
+  }
   cl <- igraph::max_cliques(
     igraph::graph_from_adjacency_matrix(m, mode = "undirected", diag = FALSE),
     min = 2
   )
+  cl <- Filter(function(x) length(unique(x %% n_pu)) != 1, cl)
   m <- Matrix::sparseMatrix(
     i = rep(seq_along(cl), lengths(cl)),
     j = as.integer(unlist(cl)),
