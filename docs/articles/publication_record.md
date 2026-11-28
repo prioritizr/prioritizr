@@ -15,123 +15,163 @@ we can add your work to this list.
   restoration outcomes in the Brazilian Cerrado: A spatial planning
   framework integrating endemic lizard biodiversity, connectivity, and
   costs. *Biological Conservation*, **314**: 111673.
+
 - Brock C, Roehrdanz PR, Beringer T, Chaplin-Kramer R, Enquist BJ,
   Frazier AE, Johnson JA, Kennedy CM, Kiesecker J, Larsen AE, Loyola R,
   Marquet PA, Neugarten RA, Oakleaf JR, Roopsind A, Schuster R, Williams
   DR, Wu GC, Zvoleff A, and Hannah L (2026) Balancing land use for
   conservation, agriculture, and renewable energy. *Nature
   Communications*, **17**: 3623.
+
 - Castelli F, Hanson JO, Sabatini FM, Law E, Dutta T, and Lindner
   M (2026) Navigating trade-offs across ownership and ecological
   priorities in forest conservation planning. *Journal of Environmental
   Management*, **405**: 129517.
+
 - Dabalà A, Brown CJ, Van der Stocken T, Buelow CA, Schoeman DS, Dunn
   DC, Lovelock CE, Dahdouh-Guebas F, Flower J, Neubert S, Buenafe KCV,
   Everett JD, Esturas KJT, and Richardson AJ (2026) Safeguarding
   climate-resilient mangroves requires only a moderate increase in the
   global protected area. *Nature Communications*, **17**: 2063.
+
 - Fleury AG, O’Hara CC, Everett JD, Halpern BS, Klein CJ, Richardson AJ,
   and Dunn DC (2026) Prioritizing reducing impacts on species to
   minimize residual reserves. *Science Advances*, **12**: eaeh8129.
+
+- Fleury AG, O’Hara CC, Everett JD, Halpern BS, Klein CJ, Richardson AJ,
+  and Dunn DC (2027) Linking area-based and impact reduction targets for
+  biodiversity conservation policy. *Marine Policy*, **197**: 107364.
+
 - Flower J, Burns ES, Dunn DC, Estep A, Everett JD, Hanson JO, Lester
   SE, and Richardson AJ (2026) oceandatr: An R package to acquire and
   process geospatial ocean data. *Ecology and Evolution*, **16**:
   e74211.
+
 - García‐Alvarado JJ, Bello‐Rodríguez V, Lembrechts JJ, and
   González‐Mancebo JM (2026) Designing a spatial framework to create
   refugia‐probability maps for conservation planning: Applications in
   the Canary Islands. *Diversity and Distributions*, **32**: e70146.
+
 - Geary WL, Tulloch AIT, Doherty TS, Nimmo DG, Ritchie EG, Hanson JO,
   Maxwell MA, and Wayne AF (2026) Optimising fire and predator
   management for conservation. *Journal of Applied Ecology*, **63**:
   e70256.
+
 - Gour R and Whitaker N (2026) Multiscale habitat modeling to improve
   spatial prioritization for mugger crocodile conservation in riverine
   landscapes. *Ecological Applications*, **36**: e70222.
+
 - Gronefeld SC, López H, Hawlitschek O, Schulte-Middelmann T, Hoffmann
   F, Tandukar P, and Hochkirch A (2026) Comparison of metrics for
   identifying Key Biodiversity Areas. *Biological Conservation*,
   **319**: 111863.
+
 - Hanson JO, McCune JL, Alamenciak T, and Bennett JR (2026) Increasing
   the credibility of conservation plans through citizen science.
   *Biological Conservation*, **313**: 111552.
+
 - Horn KH, Silvestro D, Wallis CIB, Leitão PJ, Daldaban E, Herkt KMB,
   Kleinschmit B, and Rudolph A (2026) A data-driven framework for forest
   conservation prioritisation: From citizen science data to protected
   area designation. *Ecological Informatics*, **96**: 103794.
+
 - Huang J, Gergel SE, and McHale MR (2026) Adapting a systematic
   conservation planning tool for supporting accessible and diverse urban
   greenspace recreation. *Landscape Ecology*, **41**: 53.
+
 - Kearns M, Skeels A, Yaxley K, and Cardillo M (2026) Conservation
   priority areas based on phylogenetic diversity are sensitive to
   methods of phylogenetic inference and divergence time estimation.
   *Diversity and Distributions*, **32**: e70166.
+
 - Keyser SR, Pauli JN, Radeloff VC, Fink D, and Zuckerberg B (2026)
   Hotspots in cold climates: mapping and evaluating the conservation of
   winter biodiversity across the United States. *Diversity and
   Distributions*, **32**: e70194.
+
 - Khuu DT, Oldekop JA, Hanson JO, and Pritchard R (2026) Socially
   informed conservation priorities in Vietnam reveal major overlaps
   between biodiversity protection and human needs. *Communications Earth
   and Environment*, **7**: 740.
+
 - Koehn CR, Caughlin TT, Halperin S, Hopping K, Som Castellano R, and
   Brandt J (2026) Carbon stock protection and food production are key
   targets for conservation planning in a landscape of public and private
   lands. *Landscape Ecology*, **41**: 63.
+
 - Liu Y, Wang J, Wu Z, Xu Z, and Abulike K (2026) Integrating
   multidimensional biodiversity into spatial conservation planning to
   bridge conservation gaps in China. *Biological Conservation*, **314**:
   111664.
+
 - Liu Y, Wang J, Wu H, Zhang W, and Huang S (2026) Integrating
   biodiversity and ecosystem dimensions for national-scale conservation
   planning in China. *Biological Conservation*, **321**: 112012.
+
 - Muenzel D, Stewart E, Andayani N, Dumbrell AJ, Jompa J, Limmon G,
   Supriatna J, Tasirin JS, Winarni NL, Zakaria Z, Davies ZG, Struebig
   MJ, Beger M, and Smith RJ (2026) Ridge-to-reef conservation avoids
   future deforestation and sediment exposure of coral reefs. *Biological
   Conservation*, **322**: 112058.
+
 - Neubert S, Richardson AJ, Metcalfe K, McGowan J, Possingham HP, Dabalà
   A, Buenafe KCV, Chapman M, Jung M, Visconti P, Everett JD, Dunn DC,
   Mohammadi A, Zhao J, and Hanson JO (2026) Advancing multi‐objective
   optimization in spatial planning. *Journal of Applied Ecology*,
   **63**: e70617.
+
 - Ouissoule I, Elkalay K, Derhy G, Aboussalam S, El Kabdani Y, and
   Khalil K (2026) Prioritization of marine protected areas to support
   marine spatial planning along the Moroccan Atlantic Ocean: a
   data-driven approach for biodiversity conservation and sustainable
   fisheries. *Regional Studies in Marine Science*, **102**: 105495.
+
+- Pepperdine M, Wing S, Butterfield HS, Toews DJ, Runte GC, Quandt A,
+  and Larsen AE (2026) Strategic cropland retirement can achieve
+  groundwater sustainability and biodiversity co-benefits while
+  minimizing economic impacts under climate change. *Environmental
+  Research Letters*, **In press**: 10.1088/1748-9326/aec27f.
+
 - Probst WN, Rehren J, Kraan C, Haslob H, Neumann H, Lemmen C, Krishna
   S, Kruse M, Wirtz K, and Stelzenmüller V (2026) Conservation potential
   of offshore windfarms for epibenthic invertebrates and fish
   communities in a heavily used regional sea. *Biological Conservation*,
   **316**: 111771.
+
 - Ramírez F, Giménez J, Fuster‐Alonso A, Gimeno M, Ouled‐Cheikh J, Coll
   M, and Bas M (2026) Penguins on the move: Mapping priority penguin
   habitat areas under climate change. *Diversity and Distributions*,
   **32**: e70233.
+
 - Southee FM, Harris LI, Farrell CE, Jones TB, and O’Connor CM (2026)
   Ecotones in the far north in Ontario are priority areas for
   biodiversity and carbon storage. *FACETS*, **11**: 1–20.
+
 - Teschke K, Konijnenberg R, and Bellotto Trigo FC (2026) Conservation
   planning in the Weddell Sea (Antarctica): A comparative analysis of
   decision‐support tools. *Conservation Science and Practice*, **8**:
   e70311.
+
 - Tomiczek T, García Márquez J, Arlinghaus R, and Domisch S (2026) The
   spatial discrepancy between Colombian freshwater fish suitable
   habitats and existing protected areas. *Diversity and Distributions*,
   **32**: e70168.
+
 - Reine Sheirita TF, Rodrigue I, Benjamin L, Jean Eudes Crédo GF, and
   Amadé O (2026) Climate change risks and conservation needs of *Lophira
   lanceolata* in West Africa. *Journal for Nature Conservation*, **90**:
   127182.
+
 - Wang K, Wu W, Liu H, Zhang X, Ren X, Liu M, Cheng J, Geng J, and Yang
   B (2026) Balancing land planning priorities for ecological
   conservation and renewable energy development through multi-objective
   land planning in China. *Resources, Environment and Sustainability*,
   **24**: 100303.
+
 - Wen W, Lee JR, Shaw JD, and Wilson KA (2026) Comprehensive and
   representative conservation planning for biodiversity of ice‐free
   Antarctica. *Conservation Biology*, **In press**: e70352.
+
 - Wen X, Smith PA, and Bennett JR (2026) Cost‐effectiveness of
   temporarily conserved areas: A case study of breeding birds in
   Southern Ontario, Canada. *Conservation Science and Practice*, **8**:

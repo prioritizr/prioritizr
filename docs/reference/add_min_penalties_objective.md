@@ -145,7 +145,6 @@ mp <-
 # generate multi-objective solutions
 s2 <- solve(mp)
 #> Generating solutions ■■■■■■■■■■■■■■■■                 | 2/4 |  50% | ETA: 2s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■          | 3/4 |  75% | ETA: 1s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 4/4 | 100% | ETA: 0s
 
 # plot multi-objective solutions

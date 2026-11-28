@@ -598,7 +598,7 @@ the <code>s1</code> object.</p>
 ## H    0     0                     407.0911745  342.79665  15.8%     -    0s
 ## H    0     0                     372.6558311  342.79665  8.01%     -    0s
 ## 
-## Explored 1 nodes (189 simplex iterations) in 0.05 seconds (0.06 work units)
+## Explored 1 nodes (189 simplex iterations) in 0.06 seconds (0.06 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
 ## Solution count 6: 372.656 407.091 408.71 ... 19927.5
@@ -805,13 +805,13 @@ function).</p>
 ## Found heuristic solution: objective 19927.539083
 ## Found heuristic solution: objective 1862.3053991
 ## Presolve removed 1434 rows and 258 columns
-## Presolve time: 0.01s
+## Presolve time: 0.03s
 ## Presolved: 4895 rows, 4020 columns, 12058 nonzeros
 ## Variable types: 3148 continuous, 872 integer (872 binary)
 ## Root relaxation presolved: 4895 rows, 4020 columns, 12058 nonzeros
 ## 
 ## 
-## Root relaxation: objective 3.427967e+02, 194 iterations, 0.01 seconds (0.00 work units)
+## Root relaxation: objective 3.427967e+02, 194 iterations, 0.02 seconds (0.00 work units)
 ## 
 ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
 ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -869,11 +869,12 @@ function).</p>
 ## H    0     0                     356.5306622  351.95928  1.28%     -    0s
 ## H    0     0                     355.6808824  351.95928  1.05%     -    0s
 ##      0     2  351.96286    0   28  355.68088  351.96286  1.05%     -    0s
-## H  637    61                     355.5930899  352.34757  0.91%   8.7    2s
-## H  643    67                     355.5393991  352.34757  0.90%   8.8    2s
-## H  643    67                     355.4699648  352.34757  0.88%   8.8    2s
-## H  644    68                     355.1959963  352.34757  0.80%   8.9    2s
-## H  644    68                     354.9833340  352.34757  0.74%   8.9    2s
+##    602    28  353.35162   26   13  355.68088  352.34757  0.94%   8.4    5s
+## H  637    61                     355.5930899  352.34757  0.91%   8.7    5s
+## H  643    67                     355.5393991  352.34757  0.90%   8.8    5s
+## H  643    67                     355.4699648  352.34757  0.88%   8.8    5s
+## H  644    68                     355.1959963  352.34757  0.80%   8.9    5s
+## H  644    68                     354.9833340  352.34757  0.74%   8.9    5s
 ## 
 ## Cutting planes:
 ##   Gomory: 1
@@ -884,7 +885,7 @@ function).</p>
 ##   Flow cover: 24
 ##   RLT: 4
 ## 
-## Explored 2219 nodes (17014 simplex iterations) in 4.51 seconds (3.89 work units)
+## Explored 2219 nodes (17014 simplex iterations) in 9.05 seconds (3.89 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
 ## Solution count 1000: 354.983 355.196 355.47 ... 392.029

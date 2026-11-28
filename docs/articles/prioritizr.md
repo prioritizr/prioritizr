@@ -252,7 +252,7 @@ s1 <- solve(p1)
     ## Root relaxation presolved: 3986 rows, 2762 columns, 10246 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 3.427967e+02, 189 iterations, 0.01 seconds (0.01 work units)
+    ## Root relaxation: objective 3.427967e+02, 189 iterations, 0.00 seconds (0.01 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -595,6 +595,7 @@ prt <- solve(p2)
     ## H  643    67                     355.4699648  352.34757  0.88%   8.8    2s
     ## H  644    68                     355.1959963  352.34757  0.80%   8.9    2s
     ## H  644    68                     354.9833340  352.34757  0.74%   8.9    2s
+    ##   2168  1261  360.23082  126    2  354.98333  352.83870  0.60%   7.4    5s
     ## 
     ## Cutting planes:
     ##   Gomory: 1
@@ -605,7 +606,7 @@ prt <- solve(p2)
     ##   Flow cover: 24
     ##   RLT: 4
     ## 
-    ## Explored 2219 nodes (17014 simplex iterations) in 4.44 seconds (3.89 work units)
+    ## Explored 2219 nodes (17014 simplex iterations) in 5.04 seconds (3.89 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 1000: 354.983 355.196 355.47 ... 392.029
@@ -895,7 +896,7 @@ s3 <- solve(p3)
     ##      0     0 9.5648e+07    0   20 1.2212e+08 9.5648e+07  21.7%     -    0s
     ## H    0     0                    9.660231e+07 9.5648e+07  0.99%     -    0s
     ## 
-    ## Explored 1 nodes (522 simplex iterations) in 0.06 seconds (0.09 work units)
+    ## Explored 1 nodes (522 simplex iterations) in 0.07 seconds (0.09 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 3: 9.66023e+07 9.66023e+07 1.2212e+08 
