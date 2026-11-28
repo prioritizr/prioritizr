@@ -246,7 +246,7 @@ print(attr(s1, "objective"))
 #>   1987.399 
 print(attr(s1, "runtime"))
 #> solution_1 
-#>      0.005 
+#>      0.004 
 print(attr(s1, "status"))
 #> solution_1 
 #>  "OPTIMAL" 
@@ -351,26 +351,26 @@ print(r3)
 #> # A tibble: 20 × 5
 #>    summary feature   total_amount absolute_held relative_held
 #>    <chr>   <chr>            <dbl>         <dbl>         <dbl>
-#>  1 overall feature_1        250.          46.6          0.186
-#>  2 overall feature_2         93.6         17.7          0.189
-#>  3 overall feature_3        216.          41.6          0.193
-#>  4 overall feature_4        128.          22.2          0.174
-#>  5 overall feature_5        170.          30.7          0.180
-#>  6 zone_1  feature_1         83.3         16.0          0.193
-#>  7 zone_1  feature_2         31.2          5.47         0.175
-#>  8 zone_1  feature_3         72.0         14.4          0.200
-#>  9 zone_1  feature_4         42.7          6.41         0.150
-#> 10 zone_1  feature_5         56.7         10.4          0.184
-#> 11 zone_2  feature_1         83.3         16.0          0.192
-#> 12 zone_2  feature_2         31.2          6.18         0.198
+#>  1 overall feature_1        250.          47.1          0.189
+#>  2 overall feature_2         93.6         18.0          0.192
+#>  3 overall feature_3        216.          42.5          0.197
+#>  4 overall feature_4        128.          22.5          0.176
+#>  5 overall feature_5        170.          31.0          0.182
+#>  6 zone_1  feature_1         83.3         16.9          0.203
+#>  7 zone_1  feature_2         31.2          5.75         0.184
+#>  8 zone_1  feature_3         72.0         15.2          0.211
+#>  9 zone_1  feature_4         42.7          6.70         0.157
+#> 10 zone_1  feature_5         56.7         11.0          0.194
+#> 11 zone_2  feature_1         83.3         15.8          0.189
+#> 12 zone_2  feature_2         31.2          6.20         0.199
 #> 13 zone_2  feature_3         72.0         14.5          0.201
-#> 14 zone_2  feature_4         42.7          8.38         0.196
-#> 15 zone_2  feature_5         56.7         10.3          0.181
-#> 16 zone_3  feature_1         83.3         14.6          0.175
+#> 14 zone_2  feature_4         42.7          8.41         0.197
+#> 15 zone_2  feature_5         56.7         10.1          0.179
+#> 16 zone_3  feature_1         83.3         14.5          0.174
 #> 17 zone_3  feature_2         31.2          6.01         0.193
 #> 18 zone_3  feature_3         72.0         12.8          0.178
-#> 19 zone_3  feature_4         42.7          7.42         0.174
-#> 20 zone_3  feature_5         56.7          9.94         0.175
+#> 19 zone_3  feature_4         42.7          7.35         0.172
+#> 20 zone_3  feature_5         56.7          9.88         0.174
 
 # plot solution
 plot(category_layer(s3), main = "solution", axes = FALSE)

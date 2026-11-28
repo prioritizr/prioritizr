@@ -9,17 +9,17 @@ other.
 ## Usage
 
 ``` r
-# S4 method for class 'ConservationProblem,ANY,ANY'
-add_separation_constraints(x, zones, data)
+# S4 method for class 'ConservationProblem,ANY,ANY,ANY'
+add_separation_constraints(x, method, zones, data)
 
-# S4 method for class 'ConservationProblem,ANY,data.frame'
-add_separation_constraints(x, zones, data)
+# S4 method for class 'ConservationProblem,ANY,ANY,data.frame'
+add_separation_constraints(x, method, zones, data)
 
-# S4 method for class 'ConservationProblem,ANY,matrix'
-add_separation_constraints(x, zones, data)
+# S4 method for class 'ConservationProblem,ANY,ANY,matrix'
+add_separation_constraints(x, method, zones, data)
 
-# S4 method for class 'ConservationProblem,ANY,array'
-add_separation_constraints(x, zones, data)
+# S4 method for class 'ConservationProblem,ANY,ANY,array'
+add_separation_constraints(x, method, zones, data)
 ```
 
 ## Arguments
@@ -27,6 +27,15 @@ add_separation_constraints(x, zones, data)
 - x:
 
   [`problem()`](https://prioritizr.net/reference/problem.md) object.
+
+- method:
+
+  `character` value denoting the name of the formulation method.
+  Available options include the cliques (`"cliques"`) and pairwise
+  (`"pairwise"`) methods. Although the cliques method generally has
+  better performance, the pairwise may have better performance for
+  especially large or complex problems. Note that the cliques method
+  requires installation of the igraph package. Defaults to `"cliques"`.
 
 - zones:
 

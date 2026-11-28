@@ -480,13 +480,13 @@ are selected or not selected for protection.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -638,13 +638,13 @@ using the following code.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -672,42 +672,42 @@ using the following code.</p>
 ## Root relaxation presolved: 100 rows, 180 columns, 1080 nonzeros
 ## 
 ## 
-## Root relaxation: objective 2.911333e+03, 75 iterations, 0.00 seconds (0.00 work units)
+## Root relaxation: objective 2.911333e+03, 69 iterations, 0.00 seconds (0.00 work units)
 ## 
 ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
 ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
 ## 
-##      0     0 2911.33336    0   10 3568.49313 2911.33336  18.4%     -    0s
-## H    0     0                    3222.4640198 2911.33336  9.66%     -    0s
+##      0     0 2911.33336    0   11 3568.49313 2911.33336  18.4%     -    0s
+## H    0     0                    3217.3943176 2911.33336  9.51%     -    0s
 ## 
-## Explored 1 nodes (79 simplex iterations) in 0.00 seconds (0.00 work units)
+## Explored 1 nodes (69 simplex iterations) in 0.00 seconds (0.00 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
-## Solution count 2: 3222.46 3568.49 
+## Solution count 2: 3217.39 3568.49 
 ## 
 ## Optimal solution found (tolerance 1.00e-01)
-## Best objective 3.222464019775e+03, best bound 2.911333356299e+03, gap 9.6551%</code></pre>
+## Best objective 3.217394317627e+03, best bound 2.911333356299e+03, gap 9.5127%</code></pre>
 <div class="sourceCode" id="cb23"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" tabindex="-1"></a><span class="co"># calculate feature representation</span></span>
 <span id="cb23-2"><a href="#cb23-2" tabindex="-1"></a>r2 <span class="ot">&lt;-</span> <span class="fu">eval_feature_representation_summary</span>(p2, s2)</span>
 <span id="cb23-3"><a href="#cb23-3" tabindex="-1"></a><span class="fu">print</span>(r2)</span></code></pre></div>
 <pre><code>## # A tibble: 15 × 5
 ##    summary feature total_amount absolute_held relative_held
 ##    &lt;chr&gt;   &lt;chr&gt;          &lt;dbl&gt;         &lt;dbl&gt;         &lt;dbl&gt;
-##  1 overall 1              167.          13.9         0.0835
-##  2 overall 2               62.4          5.31        0.0850
-##  3 overall 3              144.          11.5         0.0800
-##  4 overall 4               85.3          7.20        0.0844
-##  5 overall 5              113.           9.38        0.0827
-##  6 zone 1  1               83.3          8.68        0.104 
-##  7 zone 1  2               31.2          3.29        0.105 
-##  8 zone 1  3               72.0          7.30        0.101 
-##  9 zone 1  4               42.7          4.47        0.105 
-## 10 zone 1  5               56.7          5.80        0.102 
-## 11 zone 2  1               83.3          5.23        0.0628
-## 12 zone 2  2               31.2          2.02        0.0646
-## 13 zone 2  3               72.0          4.21        0.0586
-## 14 zone 2  4               42.7          2.73        0.0640
-## 15 zone 2  5               56.7          3.58        0.0631</code></pre>
+##  1 overall 1              167.          14.2         0.0855
+##  2 overall 2               62.4          5.07        0.0813
+##  3 overall 3              144.          12.1         0.0844
+##  4 overall 4               85.3          6.85        0.0802
+##  5 overall 5              113.           9.41        0.0830
+##  6 zone 1  1               83.3          8.79        0.106 
+##  7 zone 1  2               31.2          3.20        0.103 
+##  8 zone 1  3               72.0          7.46        0.104 
+##  9 zone 1  4               42.7          4.50        0.105 
+## 10 zone 1  5               56.7          5.82        0.103 
+## 11 zone 2  1               83.3          5.46        0.0656
+## 12 zone 2  2               31.2          1.87        0.0599
+## 13 zone 2  3               72.0          4.68        0.0650
+## 14 zone 2  4               42.7          2.35        0.0551
+## 15 zone 2  5               56.7          3.59        0.0634</code></pre>
 <div class="sourceCode" id="cb25"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" tabindex="-1"></a><span class="co"># plot solution</span></span>
 <span id="cb25-2"><a href="#cb25-2" tabindex="-1"></a><span class="co"># here we use the category layer function to generate raster showing the zone</span></span>
 <span id="cb25-3"><a href="#cb25-3" tabindex="-1"></a><span class="co"># that each planning unit was allocated. Specifically, pixels with the</span></span>
@@ -718,7 +718,7 @@ using the following code.</p>
 <span id="cb25-8"><a href="#cb25-8" tabindex="-1"></a>  <span class="fu">category_layer</span>(s2), <span class="at">main =</span> <span class="st">&quot;solution&quot;</span>,</span>
 <span id="cb25-9"><a href="#cb25-9" tabindex="-1"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.1</span>, <span class="fl">1.1</span>), <span class="at">axes =</span> <span class="cn">FALSE</span></span>
 <span id="cb25-10"><a href="#cb25-10" tabindex="-1"></a>)</span></code></pre></div>
-<p><img role="img" aria-label src="data:image/png;base64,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" alt style="display: block; margin: auto;" /></p>
+<p><img role="img" aria-label src="data:image/png;base64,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" alt style="display: block; margin: auto;" /></p>
 </div>
 <div id="multiple-zones-with-varying-costs" class="section level3">
 <h3>Multiple zones with varying costs</h3>
@@ -778,13 +778,13 @@ example.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -953,13 +953,13 @@ We can formulate and solve this problem using the following code.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1102,13 +1102,13 @@ third zone (baiting) to obtain a more useful solution.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1148,7 +1148,7 @@ third zone (baiting) to obtain a more useful solution.</p>
 ## H    0     0                    7000.0000000 6938.06815  0.88%     -    0s
 ##      0     0 6938.06815    0    1 7000.00000 6938.06815  0.88%     -    0s
 ## 
-## Explored 1 nodes (1 simplex iterations) in 0.00 seconds (0.00 work units)
+## Explored 1 nodes (1 simplex iterations) in 0.01 seconds (0.00 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
 ## Solution count 4: 7000 10700 12100 13600 
@@ -1257,13 +1257,13 @@ fragmented solutions.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1286,13 +1286,13 @@ fragmented solutions.</p>
 ## 
 ## Found heuristic solution: objective 29840.000000
 ## Presolve removed 1028 rows and 232 columns
-## Presolve time: 0.03s
+## Presolve time: 0.02s
 ## Presolved: 877 rows, 968 columns, 2712 nonzeros
 ## Variable types: 0 continuous, 968 integer (968 binary)
 ## Root relaxation presolved: 877 rows, 968 columns, 2712 nonzeros
 ## 
 ## 
-## Root relaxation: objective 1.289388e+04, 662 iterations, 0.01 seconds (0.01 work units)
+## Root relaxation: objective 1.289388e+04, 678 iterations, 0.01 seconds (0.01 work units)
 ## 
 ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
 ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -1300,27 +1300,21 @@ fragmented solutions.</p>
 ##      0     0 12893.8842    0  141 29840.0000 12893.8842  56.8%     -    0s
 ## H    0     0                    22960.000000 12893.8842  43.8%     -    0s
 ## H    0     0                    18060.000000 12893.8842  28.6%     -    0s
-## H    0     0                    17180.000000 12893.8842  24.9%     -    0s
-## H    0     0                    16880.000000 12893.8842  23.6%     -    0s
-## H    0     0                    16580.000000 12893.8842  22.2%     -    0s
-## H    0     0                    16500.000000 12893.8842  21.9%     -    0s
+## H    0     0                    16700.000000 12893.8842  22.8%     -    0s
 ## H    0     0                    16400.000000 12893.8842  21.4%     -    0s
-##      0     0 13004.1024    0  207 16400.0000 13004.1024  20.7%     -    0s
-##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-## H    0     0                    15520.000000 13082.4685  15.7%     -    0s
-## H    0     0                    15200.000000 13082.4685  13.9%     -    0s
-## H    0     0                    15120.000000 13082.4685  13.5%     -    0s
-## H    0     0                    13780.000000 13082.4685  5.06%     -    0s
+## H    0     0                    16100.000000 12893.8842  19.9%     -    0s
+##      0     0 12995.4174    0  210 16100.0000 12995.4174  19.3%     -    0s
+##      0     0 13090.0934    0  103 16100.0000 13090.0934  18.7%     -    0s
+## H    0     0                    14900.000000 13090.0934  12.1%     -    0s
+## H    0     0                    13780.000000 13090.0934  5.01%     -    0s
 ## 
 ## Cutting planes:
-##   Gomory: 3
+##   Gomory: 2
 ## 
-## Explored 1 nodes (1169 simplex iterations) in 0.18 seconds (0.15 work units)
+## Explored 1 nodes (925 simplex iterations) in 0.07 seconds (0.08 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
-## Solution count 10: 13780 15120 15200 ... 18060
+## Solution count 8: 13780 14900 16100 ... 29840
 ## 
 ## Optimal solution found (tolerance 1.00e-01)
 ## Best objective 1.378000000000e+04, best bound 1.310000000000e+04, gap 4.9347%</code></pre>
@@ -1417,13 +1411,13 @@ unit.</p>
 <pre><code>## </code></pre>
 <pre><code>## ── Optimization ────────────────────────────────────────────────────────────────</code></pre>
 <pre><code>## Set parameter Username
-## Set parameter LicenseID to value 2806834
+## Set parameter LicenseID to value 2884928
 ## Set parameter TimeLimit to value 2147483647
 ## Set parameter MIPGap to value 0.1
 ## Set parameter Presolve to value 2
 ## Set parameter Threads to value 1
-## Academic license - for non-commercial use only - expires 2027-04-14
-## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
+## Academic license - for non-commercial use only - expires 2027-11-16
+## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - &quot;Ubuntu 24.04.2 LTS&quot;)
 ## 
 ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1446,30 +1440,29 @@ unit.</p>
 ## 
 ## Found heuristic solution: objective 24400.000000
 ## Presolve removed 1120 rows and 324 columns
-## Presolve time: 0.02s
+## Presolve time: 0.01s
 ## Presolved: 785 rows, 876 columns, 2448 nonzeros
 ## Variable types: 0 continuous, 876 integer (876 binary)
 ## Root relaxation presolved: 785 rows, 876 columns, 2448 nonzeros
 ## 
 ## 
-## Root relaxation: objective 1.695102e+04, 309 iterations, 0.00 seconds (0.00 work units)
+## Root relaxation: objective 1.695102e+04, 310 iterations, 0.00 seconds (0.00 work units)
 ## 
 ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
 ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
 ## 
 ##      0     0 16951.0158    0   95 24400.0000 16951.0158  30.5%     -    0s
 ## H    0     0                    19100.000000 16951.0158  11.3%     -    0s
-## H    0     0                    19020.000000 16951.0158  10.9%     -    0s
-##      0     0 17029.0334    0  102 19020.0000 17029.0334  10.5%     -    0s
+##      0     0 17029.0334    0  102 19100.0000 17029.0334  10.8%     -    0s
 ## H    0     0                    18700.000000 17029.0334  8.94%     -    0s
 ## 
 ## Cutting planes:
 ##   Gomory: 1
 ## 
-## Explored 1 nodes (447 simplex iterations) in 0.04 seconds (0.04 work units)
+## Explored 1 nodes (453 simplex iterations) in 0.03 seconds (0.03 work units)
 ## Thread count was 1 (of 8 available processors)
 ## 
-## Solution count 4: 18700 19020 19100 24400 
+## Solution count 3: 18700 19100 24400 
 ## 
 ## Optimal solution found (tolerance 1.00e-01)
 ## Best objective 1.870000000000e+04, best bound 1.704000000000e+04, gap 8.8770%</code></pre>

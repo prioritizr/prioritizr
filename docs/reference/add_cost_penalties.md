@@ -156,15 +156,15 @@ mp <-
 
 # generate solutions and remove duplicates
 ms <- solve(mp, remove_duplicates = TRUE)
-#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:33s
-#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:30s
-#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:26s
-#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:22s
-#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:18s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 6/10 |  60% | ETA:15s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■           | 7/10 |  70% | ETA:11s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 8/10 |  80% | ETA: 7s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 9/10 |  90% | ETA: 4s
+#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:26s
+#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:24s
+#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:21s
+#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:18s
+#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:15s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 6/10 |  60% | ETA:12s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■           | 7/10 |  70% | ETA: 9s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 8/10 |  80% | ETA: 6s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 9/10 |  90% | ETA: 3s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 10/10 | 100% | ETA: 0s
 
 # plot the solutions
@@ -177,16 +177,16 @@ obj_matrix <- attributes(ms)$objective
 # print the objective values
 print(obj_matrix)
 #>                  obj1     obj2      obj3
-#> solution_1  0.5254115 17.44765 1027535.5
-#> solution_2  0.5254618 18.41463  855765.4
-#> solution_3  0.5254624 19.38561  771956.7
-#> solution_4  0.5254624 20.35338  718990.5
-#> solution_5  0.5254624 21.32408  680327.2
-#> solution_6  0.5254624 22.29214  648289.1
-#> solution_7  0.5254624 23.26140  620477.7
-#> solution_8  0.5254624 24.22503  596998.6
-#> solution_9  0.5254624 25.19655  576838.1
-#> solution_10 0.5254624 26.16770  558808.8
+#> solution_1  0.5254127 17.44770 1027484.3
+#> solution_2  0.5254618 18.41740  855279.2
+#> solution_3  0.5254624 19.38372  773031.9
+#> solution_4  0.5254624 20.35367  718972.5
+#> solution_5  0.5254624 21.32377  680279.9
+#> solution_6  0.5254624 22.29226  648249.4
+#> solution_7  0.5254624 23.26245  620336.4
+#> solution_8  0.5254624 24.23140  596558.4
+#> solution_9  0.5254624 25.19718  576415.4
+#> solution_10 0.5254624 26.15646  558919.2
 
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better for both objectives)

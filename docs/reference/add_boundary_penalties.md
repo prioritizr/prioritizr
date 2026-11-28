@@ -8,13 +8,13 @@ length (i.e., total perimeter).
 
 ``` r
 # S4 method for class 'ConservationProblem,ANY,ANY,ANY,ANY,data.frame'
-add_boundary_penalties(x, penalty, edge_factor, formulation, zones, data)
+add_boundary_penalties(x, penalty, edge_factor, method, zones, data)
 
 # S4 method for class 'ConservationProblem,ANY,ANY,ANY,ANY,matrix'
-add_boundary_penalties(x, penalty, edge_factor, formulation, zones, data)
+add_boundary_penalties(x, penalty, edge_factor, method, zones, data)
 
 # S4 method for class 'ConservationProblem,ANY,ANY,ANY,ANY,ANY'
-add_boundary_penalties(x, penalty, edge_factor, formulation, zones, data)
+add_boundary_penalties(x, penalty, edge_factor, method, zones, data)
 ```
 
 ## Arguments
@@ -44,10 +44,10 @@ add_boundary_penalties(x, penalty, edge_factor, formulation, zones, data)
   penalizing planning units along coastlines. Note that `edge_factor`
   must have a value for each zone in `x`.
 
-- formulation:
+- method:
 
-  `character` value denoting the name of the linearization technique
-  used to formulate the penalties. Available options are `"simple"` and
+  `character` value denoting the name of the linearization method used
+  to formulate the penalties. Available options are `"simple"` and
   `"knapsack"`. Defaults to `"simple"`. If you are having issues with
   solving problems within a reasonable period of time using
   `formulation = "simple"`, then consider trying

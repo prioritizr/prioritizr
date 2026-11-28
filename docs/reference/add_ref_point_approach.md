@@ -243,10 +243,10 @@ mp2 <-
 
 # solve multi-objective problem and remove duplicate solutions
 ms2 <- solve(mp2, remove_duplicates = TRUE)
-#> Generating solutions ■■■■■                            | 2/15 |  13% | ETA: 7s
-#> Generating solutions ■■■■■■■                          | 3/15 |  20% | ETA: 6s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 9/15 |  60% | ETA: 3s
+#> Generating solutions ■■■■■■■                          | 3/15 |  20% | ETA: 5s
+#> Generating solutions ■■■■■■■■■■■■■■■■■                | 8/15 |  53% | ETA: 3s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 15/15 | 100% | ETA: 0s
+#> ℹ Found 13 out of the requested 15 non-duplicate solutions.
 
 # plot multiple solutions
 plot(terra::rast(ms2), axes = FALSE)
@@ -259,20 +259,18 @@ obj_matrix <- attributes(ms2)$objective
 print(obj_matrix)
 #>             keystone_obj iconic_obj
 #> solution_1     0.9616594  0.6677060
-#> solution_2     0.8567573  2.0000000
-#> solution_3     3.0000000  0.6033789
+#> solution_2     0.8594554  2.0000000
+#> solution_3     3.0000000  0.6035939
 #> solution_4     0.8949350  0.7202442
 #> solution_5     0.8949350  0.7202442
 #> solution_6     0.8893569  0.7320958
-#> solution_7     1.0622668  0.6105064
-#> solution_8     0.9061754  0.7086196
-#> solution_9     0.8949350  0.7202442
-#> solution_10    1.0759486  0.6061551
-#> solution_11    1.0622668  0.6105064
-#> solution_12    0.9061754  0.7086196
-#> solution_13    1.0776369  0.6058445
-#> solution_14    1.0759486  0.6061551
-#> solution_15    1.0485940  0.6175877
+#> solution_7     1.0759486  0.6061551
+#> solution_8     1.0759486  0.6061551
+#> solution_9     1.0622668  0.6105064
+#> solution_10    0.9166279  0.6997522
+#> solution_11    1.0776369  0.6058445
+#> solution_12    1.0776369  0.6058445
+#> solution_13    1.0484616  0.6171860
 
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better because these objectives seek to

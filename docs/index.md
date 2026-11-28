@@ -297,7 +297,7 @@ print(attr(s1, "runtime"))
 
 ``` R
 ## solution_1 
-##      4.589
+##       3.21
 ```
 
 ``` r

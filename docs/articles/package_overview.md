@@ -1549,7 +1549,7 @@ print(p)
     ## ││├•targets:    relative targets (all equal to 0.1)
     ## ││└•weights:    none specified
     ## │├•constraints:
-    ## ││└•1:          separation constraints (…)
+    ## ││└•1:          separation constraints (`method` = "cliques", …)
     ## │└•decisions:   binary decision
     ## └•optimization
     ##  ├•portfolio:   single portfolio
@@ -1603,7 +1603,7 @@ print(p)
     ## ││├•targets:    relative targets (all equal to 0.1)
     ## ││└•weights:    none specified
     ## │├•constraints:
-    ## ││└•1:          xor constraints (…)
+    ## ││└•1:          xor constraints (`method` = "cliques", …)
     ## │└•decisions:   binary decision
     ## └•optimization
     ##  ├•portfolio:   single portfolio
@@ -2944,13 +2944,13 @@ s1 <- solve(p1)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -2979,34 +2979,33 @@ s1 <- solve(p1)
     ## Root relaxation presolved: 293 rows, 234 columns, 1026 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 2.572718e+03, 199 iterations, 0.00 seconds (0.00 work units)
+    ## Root relaxation: objective 2.572718e+03, 190 iterations, 0.00 seconds (0.00 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
     ## 
     ##      0     0 2572.71784    0  234 4212.96178 2572.71784  38.9%     -    0s
-    ##      0     0 2744.14775    0  196 4212.96178 2744.14775  34.9%     -    0s
-    ## H    0     0                    3957.3427429 2744.14775  30.7%     -    0s
-    ## H    0     0                    3894.2509155 2744.14775  29.5%     -    0s
-    ##      0     0 2849.78696    0  180 3894.25092 2849.78696  26.8%     -    0s
-    ##      0     0 2861.03787    0  185 3894.25092 2861.03787  26.5%     -    0s
-    ##      0     0 2861.03787    0  185 3894.25092 2861.03787  26.5%     -    0s
-    ##      0     2 2861.21354    0  185 3894.25092 2861.21354  26.5%     -    0s
-    ## H   54    50                    3724.7123718 2881.34727  22.6%   9.0    0s
-    ## H   54    28                    3659.3806915 2881.34727  21.3%   9.0    0s
-    ## H  113    49                    3606.4540253 2957.34630  18.0%  14.2    0s
-    ## H  293    87                    3548.2596588 3171.74017  10.6%  15.2    0s
+    ##      0     0 2741.84060    0  216 4212.96178 2741.84060  34.9%     -    0s
+    ##      0     0 2833.12281    0  197 4212.96178 2833.12281  32.8%     -    0s
+    ##      0     0 2833.38193    0  205 4212.96178 2833.38193  32.7%     -    0s
+    ##      0     0 2886.89651    0  215 4212.96178 2886.89651  31.5%     -    0s
+    ##      0     0 2887.37514    0  222 4212.96178 2887.37514  31.5%     -    0s
+    ##      0     0 2887.37514    0  222 4212.96178 2887.37514  31.5%     -    0s
+    ## H    0     0                    3993.8453827 2887.37514  27.7%     -    0s
+    ## H    0     0                    3470.0010834 2887.37514  16.8%     -    0s
+    ##      0     2 2887.90292    0  222 3470.00108 2887.90292  16.8%     -    0s
+    ## H   58    22                    3449.5737457 2918.32687  15.4%  19.7    0s
     ## 
     ## Cutting planes:
     ##   Gomory: 3
     ## 
-    ## Explored 304 nodes (5020 simplex iterations) in 0.26 seconds (0.24 work units)
+    ## Explored 151 nodes (3364 simplex iterations) in 0.15 seconds (0.14 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
-    ## Solution count 8: 3548.26 3606.45 3659.38 ... 22987.2
+    ## Solution count 5: 3449.57 3470 3993.85 ... 22987.2
     ## 
     ## Optimal solution found (tolerance 1.00e-01)
-    ## Best objective 3.548259658813e+03, best bound 3.193596607494e+03, gap 9.9954%
+    ## Best objective 3.449573745728e+03, best bound 3.126050446368e+03, gap 9.3786%
 
 ``` r
 # plot solution
@@ -3036,7 +3035,7 @@ print(attr(s1, "objective"))
 ```
 
     ## solution_1 
-    ##    3548.26
+    ##   3449.574
 
 ``` r
 # extract time spent solving solution
@@ -3044,7 +3043,7 @@ print(attr(s1, "runtime"))
 ```
 
     ## solution_1 
-    ##       0.27
+    ##      0.153
 
 ``` r
 # extract state message from the solver that describes why this specific
@@ -3062,7 +3061,7 @@ print(attr(s1, "objbound"))
 ```
 
     ## solution_1 
-    ## 0.09995409
+    ## 0.09378646
 
 ## Evaluate the solution
 
@@ -3104,7 +3103,7 @@ eval_cost_summary(p1, s1)
     ## # A tibble: 1 × 2
     ##   summary  cost
     ##   <chr>   <dbl>
-    ## 1 overall 2048.
+    ## 1 overall 2012.
 
 - **Feature representation summary**: Calculate how well features are
   represented by a solution. This function can be used for any type of
@@ -3118,11 +3117,11 @@ eval_feature_representation_summary(p1, s1)
     ## # A tibble: 5 × 5
     ##   summary feature   total_amount absolute_held relative_held
     ##   <chr>   <chr>            <dbl>         <dbl>         <dbl>
-    ## 1 overall feature_1         83.3          8.57         0.103
-    ## 2 overall feature_2         31.2          3.18         0.102
-    ## 3 overall feature_3         72.0          7.28         0.101
-    ## 4 overall feature_4         42.7          5.01         0.118
-    ## 5 overall feature_5         56.7          5.71         0.101
+    ## 1 overall feature_1         83.3          8.83         0.106
+    ## 2 overall feature_2         31.2          3.15         0.101
+    ## 3 overall feature_3         72.0          7.43         0.103
+    ## 4 overall feature_4         42.7          4.63         0.108
+    ## 5 overall feature_5         56.7          5.91         0.104
 
 - **Target coverage summary**: Calculate how well representation targets
   are met by a solution. This function can only be used with problems
@@ -3136,11 +3135,11 @@ eval_target_coverage_summary(p1, s1)
     ## # A tibble: 5 × 10
     ##   feature   met   total_amount absolute_target absolute_held absolute_shortfall
     ##   <chr>     <lgl>        <dbl>           <dbl>         <dbl>              <dbl>
-    ## 1 feature_1 TRUE          83.3            8.33          8.57                  0
-    ## 2 feature_2 TRUE          31.2            3.12          3.18                  0
-    ## 3 feature_3 TRUE          72.0            7.20          7.28                  0
-    ## 4 feature_4 TRUE          42.7            4.27          5.01                  0
-    ## 5 feature_5 TRUE          56.7            5.67          5.71                  0
+    ## 1 feature_1 TRUE          83.3            8.33          8.83                  0
+    ## 2 feature_2 TRUE          31.2            3.12          3.15                  0
+    ## 3 feature_3 TRUE          72.0            7.20          7.43                  0
+    ## 4 feature_4 TRUE          42.7            4.27          4.63                  0
+    ## 5 feature_5 TRUE          56.7            5.67          5.91                  0
     ## # ℹ 4 more variables: relative_target <dbl>, relative_held <dbl>,
     ## #   relative_shortfall <dbl>, relative_met <dbl>
 
@@ -3155,7 +3154,7 @@ eval_boundary_summary(p1, s1)
     ## # A tibble: 1 × 2
     ##   summary boundary
     ##   <chr>      <dbl>
-    ## 1 overall        3
+    ## 1 overall     2.88
 
 - **Connectivity summary**: Calculate the connectivity of a solution
   using symmetric connectivity data.
@@ -3190,7 +3189,7 @@ eval_asym_connectivity_summary(p1, s1, data = acm)
     ## # A tibble: 1 × 2
     ##   summary asym_connectivity
     ##   <chr>               <dbl>
-    ## 1 overall              50.1
+    ## 1 overall              46.8
 
 ### Evaluating importance
 
@@ -3713,13 +3712,13 @@ print(obj_matrix)
 ```
 
     ##             keystone    iconic
-    ## solution_1 0.8570267 0.9560810
-    ## solution_2 0.9021151 0.8479742
-    ## solution_3 0.9472400 0.8136019
-    ## solution_4 0.9923467 0.7883789
-    ## solution_5 1.0374533 0.7660535
-    ## solution_6 1.0825600 0.7496580
-    ## solution_7 1.1276667 0.7451962
+    ## solution_1 0.8629049 0.9298854
+    ## solution_2 0.9083209 0.8377576
+    ## solution_3 0.9537370 0.8083259
+    ## solution_4 0.9991530 0.7861799
+    ## solution_5 1.0445691 0.7635157
+    ## solution_6 1.0899851 0.7481877
+    ## solution_7 1.1354012 0.7451962
 
 ``` r
 # plot the objectives values to visualize trade-offs

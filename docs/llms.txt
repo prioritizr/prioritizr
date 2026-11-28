@@ -297,7 +297,7 @@ print(attr(s1, "runtime"))
 
 ``` R
 ## solution_1 
-##      4.589
+##       3.21
 ```
 
 ``` r
@@ -828,15 +828,15 @@ Functions for adding constraints to a problem.
   [`add_neighbor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_neighbor_constraints.md)
   [`add_neighbor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<array>`*`)`](https://prioritizr.net/reference/add_neighbor_constraints.md)
   : Add neighbor constraints
-- [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
-  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<data.frame>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
-  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
-  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<array>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
+- [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
+  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<data.frame>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
+  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
+  [`add_separation_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<array>`*`)`](https://prioritizr.net/reference/add_separation_constraints.md)
   : Add separation constraints
-- [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
-  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<data.frame>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
-  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
-  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<array>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
+- [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
+  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<data.frame>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
+  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
+  [`add_xor_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<array>`*`)`](https://prioritizr.net/reference/add_xor_constraints.md)
   : Add exclusive disjunction (xor) constraints
 
 ## Penalties
