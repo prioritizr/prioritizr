@@ -340,6 +340,8 @@ internal_apply_xor_constraints <- function(x, data) {
       }
     }
   }
+  # remove cells with zeros from matrix
+  m <- Matrix::drop0(m)
   # find cliques based on the matrix
   cl <- igraph::max_cliques(
     igraph::graph_from_adjacency_matrix(m, mode = "undirected", diag = FALSE),
