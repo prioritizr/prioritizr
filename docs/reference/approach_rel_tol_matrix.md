@@ -183,9 +183,10 @@ mp2 <-
 
 # solve multi-objective problem and remove duplicate solutions
 ms2 <- solve(mp2, remove_duplicates = TRUE)
-#> Generating solutions ■■■■■                            | 3/20 |  15% | ETA: 8s
-#> Generating solutions ■■■■■■■■■■                       | 6/20 |  30% | ETA: 7s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■            | 13/20 |  65% | ETA: 3s
+#> Generating solutions ■■■■■                            | 3/20 |  15% | ETA: 9s
+#> Generating solutions ■■■■■■■                          | 4/20 |  20% | ETA: 8s
+#> Generating solutions ■■■■■■■■■■■■■■■■■                | 11/20 |  55% | ETA: 4s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 18/20 |  90% | ETA: 1s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 20/20 | 100% | ETA: 0s
 #> ℹ Found 7 out of the requested 20 non-duplicate solutions.
 
@@ -199,13 +200,13 @@ obj_matrix <- attributes(ms2)$objective
 # print the objective values
 print(obj_matrix)
 #>            keystone_obj iconic_obj
-#> solution_1    0.8570267  0.8400900
-#> solution_2    0.9111362  0.7086196
-#> solution_3    0.9652827  0.6677060
-#> solution_4    1.0194107  0.6370060
-#> solution_5    1.0735387  0.6115551
-#> solution_6    1.1276667  0.6057715
-#> solution_7    1.5065627  0.6019638
+#> solution_1    0.8629049  0.8109837
+#> solution_2    0.9174041  0.6995824
+#> solution_3    0.9719034  0.6677060
+#> solution_4    1.0264026  0.6307533
+#> solution_5    1.0809019  0.6093869
+#> solution_6    1.1354012  0.6057715
+#> solution_7    1.5168959  0.6019638
 
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better because these objectives seek to

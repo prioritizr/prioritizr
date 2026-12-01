@@ -1,3 +1,31 @@
+# prioritizr 9.0.1.2
+
+## Notice
+
+- Update package citation information to include Neubert et al. (2026) (#420).
+
+## New features
+
+- New `add_separation_constraints()` function to add constraints to ensure
+  that selected planning units must be spatially separated from each other
+  (#414). Thanks to Eleanor Stewart (\@eleanorstewart17) for feature
+  suggestion and massive thanks to Anvesha Churi (\@anveshachuri) for
+  contributing code and developing the underlying mathematical formulation.
+- New `add_xor_constraints()` function to add constraints to ensure that
+  solutions must not contain particular pairs of selected planning units.
+  Massive thanks to Anvesha Churi (\@anveshachuri) for contributing code and
+  developing the underlying mathematical formulation.
+
+## Major changes
+
+- Update `add_boundary_penalies()` to rename the `formulation` parameter
+  as the `method` parameter. This change was done to provide consistent
+  with standard naming conventions in R.
+
+## Documentation updates
+
+- Update _Publication record_ vignette.
+
 # prioritizr 9.0.1.1
 
 ## Minor improvements and bug fixes

@@ -4,12 +4,12 @@ NULL
 #' Add separation constraints
 #'
 #' Add constraints to a conservation planning problem to ensure
-#' that selected planning units are not neighbors with each other.
+#' that selected planning units are separated from each other.
 #' If the problem has multiple zones, then these constraints can
-#' instead be used to ensure that planning units allocated to different
-#' zones are not neighbors with each other.
+#' be used to ensure that planning units allocated to different
+#' zones are separated from each other.
 #'
-#' @inheritParams add_manual_locked_constraints
+#' @inheritParams add_xor_constraints
 #'
 #' @param zones `matrix` or `Matrix` object describing the
 #' separation scheme for different zones. Each row and column corresponds
@@ -24,38 +24,14 @@ NULL
 #' that neighboring planning units cannot both be allocated to the same zone.
 #'
 #' @param data `NULL`, `matrix`, `Matrix`, `data.frame`, or
-#' `array` object showing which planning units are neighbors with each
-#' other. Defaults to `NULL` such that the
-#' neighborhood data are calculated automatically using the
-#' [adjacency_matrix()] function.
+#' `array` object showing which planning units should be separated from
+#' each other. For example, [adjacency_matrix()] can be used to separate
+#' planning units from their immediate neighbors.
+#' Alternatively, [proximity_matrix()] can be used to separate planning units
+#' based on a distance threshold.
+#' Defaults to `NULL` such that planning units are automatically separated
+#' based on the [adjacency_matrix()] function.
 #' See the Data format section for more information.
-#'
-#' @details
-#' This function uses neighborhood data to add constraints so that
-#' neighboring planning units are not selected in the solution
-#' (or, if the problem has multiple zones, not allocated to particular
-#' combinations of zones).
-#' Specifically, if planning units \eqn{i} and \eqn{j} are neighbors
-#' and \eqn{Z_{rs} = 1} (per `zones`), then the following constraint
-#' is added:
-#' \deqn{x_{ir} + \sum_{s \in S_r} x_{js} \leq 1}{
-#' x_ir + sum_{s in S_r} x_js <= 1}
-#' where \eqn{x_{ir}} is the decision variable for allocating planning unit
-#' \eqn{i} to zone \eqn{r}, and \eqn{S_r} is the set of zones
-#' \eqn{s} where \eqn{Z_{rs} = 1}.
-#'
-#' These constraints can be used to ensure that features are represented
-#' in multiple, spatially separate protected areas (i.e., replication).
-#' To achieve this, a problem can be formulated with a zone for
-#' each replicate, targets for each feature in each zone, and
-#' separation constraints with `zones` set to a matrix with ones
-#' along the off-diagonal and zeros along the diagonal. This means that
-#' planning units allocated to the same zone can be neighbors with each
-#' other, but planning units allocated to different zones cannot.
-#' As such, each group of connected planning units in the solution
-#' (i.e., each protected area) will only contain planning units allocated
-#' to a single zone, and so each feature will be represented in at least
-#' as many separate protected areas as there are zones.
 #'
 #' @inheritSection add_neighbor_constraints Data format
 #'
@@ -76,8 +52,8 @@ NULL
 #'   add_binary_decisions() %>%
 #'   add_default_solver(verbose = FALSE)
 #'
-#' # create problem with constraints so that no two selected
-#' # planning units are neighbors
+#' # create problem with constraints so that none of the selected
+#' # planning units are neighbors with each other
 #' p2 <- p1 %>% add_separation_constraints()
 #'
 #' # solve problems
@@ -87,24 +63,38 @@ NULL
 #' # plot solutions
 #' plot(s1, axes = FALSE)
 #'
-#' # create problem so that each feature is represented in at least
-#' # three spatially separate protected areas, using a zone for each
-#' # replicate
-#' n_replicates <- 3
+#' # create problem so that each feature is represented in at least three
+#' # spatially separate protected areas, using a zone for each replicate
+#'
+#' # prepare feature data for zones,
+#' # here we define three zones called r1, r2, and r3, and each zone has
+#' # a copy of the same feature data
 #' z <- zones(
 #'   "r1" = sim_features, "r2" = sim_features, "r3" = sim_features,
 #'   feature_names = names(sim_features)
 #' )
-#' sep <- matrix(1, nrow = n_replicates, ncol = n_replicates)
-#' diag(sep) <- 0
-#' print(sep)
+#'
+#' # prepare zones,
+#' # here we create a matrix that a value of 1 on non-diagonal elements and
+#' # zones on diagonal elements of the matrix to specify that the separation
+#' # constraints should be applied to planning units when they are allocated to
+#' # different zones
+#' zones_matrix <- matrix(1, nrow = 3, ncol = 3)
+#' diag(zones_matrix) <- 0
+#' print(zones_matrix)
+#'
+#' # create problem,
+#' # here we specify that each zone has same cost values, targets so that each
+#' # feature should be represented at least once in each and every zone, and
+#' # separation constraints to prevent planning units that are allocated to
+#' # different zones from being neighbors
 #' p3 <-
 #'   problem(c(sim_pu_raster, sim_pu_raster, sim_pu_raster), z) %>%
 #'   add_min_set_objective() %>%
-#'   add_relative_targets(
-#'     matrix(0.05, nrow = terra::nlyr(sim_features), ncol = n_replicates)
+#'   add_absolute_targets(
+#'     matrix(1, nrow = terra::nlyr(sim_features), ncol = 3)
 #'   ) %>%
-#'   add_separation_constraints(zones = sep) %>%
+#'   add_separation_constraints(zones = zones_matrix) %>%
 #'   add_binary_decisions() %>%
 #'   add_default_solver(verbose = FALSE)
 #'
@@ -118,30 +108,45 @@ NULL
 #'
 #' @exportMethod add_separation_constraints
 #'
-#' @aliases add_separation_constraints,ConservationProblem,ANY,array-method add_separation_constraints,ConservationProblem,ANY,matrix-method add_separation_constraints,ConservationProblem,ANY,data.frame-method add_separation_constraints,ConservationProblem,ANY,ANY-method
+#' @aliases add_separation_constraints,ConservationProblem,ANY,ANY,array-method add_separation_constraints,ConservationProblem,ANY,ANY,matrix-method add_separation_constraints,ConservationProblem,ANY,ANY,data.frame-method add_separation_constraints,ConservationProblem,ANY,ANY,ANY-method
 NULL
 
 #' @export
 methods::setGeneric("add_separation_constraints",
-  signature = methods::signature("x", "zones", "data"),
-  function(x, zones = diag(number_of_zones(x)), data = NULL) {
+  signature = methods::signature("x", "method", "zones", "data"),
+  function(
+    x, method = "cliques", zones = diag(number_of_zones(x)), data = NULL
+  ) {
     assert_required(x)
+    assert_required(method)
     assert_required(zones)
     assert_required(data)
     assert(
       is_conservation_problem(x),
+      assertthat::is.string(method),
+      assertthat::noNA(method),
+      is_match_of(method, c("cliques", "pairwise")),
       is_inherits(data, c("NULL", "matrix", "Matrix", "data.frame", "array"))
     )
+    if (identical(method, "cliques")) {
+      assert(
+        is_installed("igraph"),
+        msg = paste(
+          "The {.pkg igraph} must be installed to use",
+          "{.code method = \"cliques\"}."
+        )
+      )
+    }
     standardGeneric("add_separation_constraints")
   }
 )
 
 #' @name add_separation_constraints
-#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,ANY}(x, zones, data)
+#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,ANY}(x, method, zones, data)
 #' @rdname add_separation_constraints
 methods::setMethod("add_separation_constraints",
-  methods::signature("ConservationProblem", "ANY", "ANY"),
-  function(x, zones, data) {
+  methods::signature("ConservationProblem", "ANY", "ANY", "ANY"),
+  function(x, method, zones, data) {
     # assert valid arguments
     assert(
       is_conservation_problem(x),
@@ -153,7 +158,8 @@ methods::setMethod("add_separation_constraints",
       assert(
         ncol(data) == nrow(data),
         number_of_total_units(x) == ncol(data),
-        all_binary(data)
+        all_binary(data),
+        is_symmetric_matrix(data)
       )
     } else {
       # check that planning unit data is spatially referenced
@@ -172,18 +178,19 @@ methods::setMethod("add_separation_constraints",
       )
     }
     # add constraints
-    internal_add_separation_constraints(x, zones, data)
+    internal_add_separation_constraints(x, method, zones, data)
   }
 )
 
 #' @name add_separation_constraints
-#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,data.frame}(x, zones, data)
+#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,data.frame}(x, method, zones, data)
 #' @rdname add_separation_constraints
 methods::setMethod("add_separation_constraints",
-  methods::signature("ConservationProblem", "ANY", "data.frame"),
-  function(x, zones, data) {
+  methods::signature("ConservationProblem", "ANY", "ANY", "data.frame"),
+  function(x, method, zones, data) {
     # assert valid arguments
     assert(
+      is_conservation_problem(x),
       is.data.frame(data),
       assertthat::has_name(data, "id1"),
       assertthat::has_name(data, "id2"),
@@ -203,33 +210,33 @@ methods::setMethod("add_separation_constraints",
     }
     # add constraints
     add_separation_constraints(
-      x, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
+      x, method, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
     )
   }
 )
 
 #' @name add_separation_constraints
-#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,matrix}(x, zones, data)
+#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,matrix}(x, method, zones, data)
 #' @rdname add_separation_constraints
 methods::setMethod("add_separation_constraints",
-  methods::signature("ConservationProblem", "ANY", "matrix"),
-  function(x, zones, data) {
+  methods::signature("ConservationProblem", "ANY", "ANY", "matrix"),
+  function(x, method, zones, data) {
     # add constraints
-    add_separation_constraints(x, zones, as_Matrix(data, "dgCMatrix"))
+    add_separation_constraints(x, method, zones, as_Matrix(data, "dgCMatrix"))
   }
 )
 
 #' @name add_separation_constraints
-#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,array}(x, zones, data)
+#' @usage \S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,array}(x, method, zones, data)
 #' @rdname add_separation_constraints
 methods::setMethod("add_separation_constraints",
-  methods::signature("ConservationProblem", "ANY", "array"),
-  function(x, zones, data) {
+  methods::signature("ConservationProblem", "ANY", "ANY", "array"),
+  function(x, method, zones, data) {
     # assert arguments are valid
     assert(
       is_conservation_problem(x),
-      inherits(data, "array"),
       is.null(zones),
+      inherits(data, "array"),
       length(dim(data)) == 4,
       dim(data)[1] == x$number_of_total_units(),
       dim(data)[2] == x$number_of_total_units(),
@@ -239,14 +246,15 @@ methods::setMethod("add_separation_constraints",
       all_binary(data)
     )
     # add constraints
-    internal_add_separation_constraints(x, zones, data)
+    internal_add_separation_constraints(x, method, zones, data)
   }
 )
 
-internal_add_separation_constraints <- function(x, zones, data) {
+internal_add_separation_constraints <- function(x, method, zones, data) {
   # assert arguments valid
   assert(
     is_conservation_problem(x),
+    assertthat::is.string(method),
     is_inherits(data, c("NULL", "Matrix", "array")),
     .internal = TRUE
   )
@@ -257,7 +265,7 @@ internal_add_separation_constraints <- function(x, zones, data) {
       is.numeric(zones),
       all_binary(zones),
       all_finite(zones),
-      isSymmetric(zones),
+      is_symmetric_matrix(zones),
       ncol(zones) == number_of_zones(x),
       call = fn_caller_env()
     )
@@ -271,7 +279,7 @@ internal_add_separation_constraints <- function(x, zones, data) {
       inherit = Constraint,
       public = list(
         name = "separation constraints",
-        data = list(zones = zones, data = data),
+        data = list(method = method, zones = zones, data = data),
         calculate = function(x) {
           assert(is_conservation_problem(x))
           # if needed, generate adjacency matrix if null
@@ -293,16 +301,17 @@ internal_add_separation_constraints <- function(x, zones, data) {
           )
           # extract data
           d <- self$get_data("data")
+          method <- self$get_data("method")
           if (is.null(d)) {
             d <- y$get_data("adjacency")
           }
-          # prepare data
+          z <- self$get_data("zones")
+          indices <- y$planning_unit_indices()
+          # process data
           m <- list()
-          ind <- y$planning_unit_indices()
-          if (inherits(d, "Matrix"))  {
-            # if data is a matrix...
-            d <- d[ind, ind]
-            z <- self$get_data("zones")
+          if (inherits(d, "Matrix")) {
+            ## if data is a dgCMatrix...
+            d <- d[indices, indices, drop = FALSE]
             for (z1 in seq_len(ncol(z))) {
               m[[z1]] <- list()
               for (z2 in seq_len(nrow(z))) {
@@ -314,7 +323,10 @@ internal_add_separation_constraints <- function(x, zones, data) {
             for (z1 in seq_len(dim(d)[3])) {
               m[[z1]] <- list()
               for (z2 in seq_len(dim(d)[4])) {
-                m[[z1]][[z2]] <- as_Matrix(d[ind, ind, z1, z2], "dgCMatrix")
+                m[[z1]][[z2]] <- as_Matrix(
+                  d[indices, indices, z1, z2],
+                  "dgCMatrix"
+                )
               }
             }
           } else {
@@ -322,12 +334,16 @@ internal_add_separation_constraints <- function(x, zones, data) {
             # nocov start
             cli::cli_abort(
               "Failed calculations for {.fn add_separation_constraints}.",
-              .internal = TRUE,
+              .internal = TRUE
             )
             # nocov end
           }
           # apply constraints
-          rcpp_apply_separation_constraints(x$ptr, m)
+          if (identical(method, "cliques")) {
+            internal_apply_xor_constraints(x, m)
+          } else {
+            rcpp_apply_xor_constraints2(x$ptr, m)
+          }
           # return success
           invisible(TRUE)
         }

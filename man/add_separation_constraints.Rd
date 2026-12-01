@@ -2,22 +2,29 @@
 % Please edit documentation in R/add_separation_constraints.R
 \name{add_separation_constraints}
 \alias{add_separation_constraints}
-\alias{add_separation_constraints,ConservationProblem,ANY,array-method}
-\alias{add_separation_constraints,ConservationProblem,ANY,matrix-method}
-\alias{add_separation_constraints,ConservationProblem,ANY,data.frame-method}
-\alias{add_separation_constraints,ConservationProblem,ANY,ANY-method}
+\alias{add_separation_constraints,ConservationProblem,ANY,ANY,array-method}
+\alias{add_separation_constraints,ConservationProblem,ANY,ANY,matrix-method}
+\alias{add_separation_constraints,ConservationProblem,ANY,ANY,data.frame-method}
+\alias{add_separation_constraints,ConservationProblem,ANY,ANY,ANY-method}
 \title{Add separation constraints}
 \usage{
-\S4method{add_separation_constraints}{ConservationProblem,ANY,ANY}(x, zones, data)
+\S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,ANY}(x, method, zones, data)
 
-\S4method{add_separation_constraints}{ConservationProblem,ANY,data.frame}(x, zones, data)
+\S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,data.frame}(x, method, zones, data)
 
-\S4method{add_separation_constraints}{ConservationProblem,ANY,matrix}(x, zones, data)
+\S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,matrix}(x, method, zones, data)
 
-\S4method{add_separation_constraints}{ConservationProblem,ANY,array}(x, zones, data)
+\S4method{add_separation_constraints}{ConservationProblem,ANY,ANY,array}(x, method, zones, data)
 }
 \arguments{
 \item{x}{\code{\link[=problem]{problem()}} object.}
+
+\item{method}{\code{character} value denoting the name of the formulation
+method. Available options include the cliques (\code{"cliques"}) and
+pairwise (\code{"pairwise"}) methods. Although the cliques method generally has
+better performance, the pairwise may have better performance for
+especially large or complex problems. Note that the cliques method
+requires installation of the \pkg{igraph} package. Defaults to \code{"cliques"}.}
 
 \item{zones}{\code{matrix} or \code{Matrix} object describing the
 separation scheme for different zones. Each row and column corresponds
@@ -32,10 +39,13 @@ allocated to the same zone. Defaults to an identity matrix
 that neighboring planning units cannot both be allocated to the same zone.}
 
 \item{data}{\code{NULL}, \code{matrix}, \code{Matrix}, \code{data.frame}, or
-\code{array} object showing which planning units are neighbors with each
-other. Defaults to \code{NULL} such that the
-neighborhood data are calculated automatically using the
-\code{\link[=adjacency_matrix]{adjacency_matrix()}} function.
+\code{array} object showing which planning units should be separated from
+each other. For example, \code{\link[=adjacency_matrix]{adjacency_matrix()}} can be used to separate
+planning units from their immediate neighbors.
+Alternatively, \code{\link[=proximity_matrix]{proximity_matrix()}} can be used to separate planning units
+based on a distance threshold.
+Defaults to \code{NULL} such that planning units are automatically separated
+based on the \code{\link[=adjacency_matrix]{adjacency_matrix()}} function.
 See the Data format section for more information.}
 }
 \value{
@@ -43,37 +53,10 @@ An updated \code{\link[=problem]{problem()}} object with the constraints added t
 }
 \description{
 Add constraints to a conservation planning problem to ensure
-that selected planning units are not neighbors with each other.
+that selected planning units are separated from each other.
 If the problem has multiple zones, then these constraints can
-instead be used to ensure that planning units allocated to different
-zones are not neighbors with each other.
-}
-\details{
-This function uses neighborhood data to add constraints so that
-neighboring planning units are not selected in the solution
-(or, if the problem has multiple zones, not allocated to particular
-combinations of zones).
-Specifically, if planning units \eqn{i} and \eqn{j} are neighbors
-and \eqn{Z_{rs} = 1} (per \code{zones}), then the following constraint
-is added:
-\deqn{x_{ir} + \sum_{s \in S_r} x_{js} \leq 1}{
-x_ir + sum_{s in S_r} x_js <= 1}
-where \eqn{x_{ir}} is the decision variable for allocating planning unit
-\eqn{i} to zone \eqn{r}, and \eqn{S_r} is the set of zones
-\eqn{s} where \eqn{Z_{rs} = 1}.
-
-These constraints can be used to ensure that features are represented
-in multiple, spatially separate protected areas (i.e., replication).
-To achieve this, a problem can be formulated with a zone for
-each replicate, targets for each feature in each zone, and
-separation constraints with \code{zones} set to a matrix with ones
-along the off-diagonal and zeros along the diagonal. This means that
-planning units allocated to the same zone can be neighbors with each
-other, but planning units allocated to different zones cannot.
-As such, each group of connected planning units in the solution
-(i.e., each protected area) will only contain planning units allocated
-to a single zone, and so each feature will be represented in at least
-as many separate protected areas as there are zones.
+be used to ensure that planning units allocated to different
+zones are separated from each other.
 }
 \section{Data format}{
 
@@ -114,7 +97,11 @@ specified (e.g., if data is present for planning units 2 and 3, then
 the same amount of connectivity is expected for planning units 3 and 2,
 unless connectivity data is also provided for planning units 3 and 2).
 If \code{x} has multiple zones, then the
-"zone1"\code{and}"zone2"\verb{columns can optionally be provided to manually specify that the neighborhood data pertain to specific zones. The}"zone1"\code{and}"zone2"\verb{columns should contain the}character\verb{names of the zones. Note that if the columns}"zone1"\code{and}"zone2"\verb{are present, then}zones\verb{must be}NULL`.
+\code{"zone1"} and \code{"zone2"} columns can optionally be provided to manually
+specify that the neighborhood data pertain to specific zones. The
+\code{"zone1"} and \code{"zone2"} columns should contain the \code{character}
+names of the zones. Note that if the columns \code{"zone1"} and \code{"zone2"}
+are present, then \code{zones} must be \code{NULL}.
 }
 
 \item{\code{data} as an \code{array} object}{
@@ -147,8 +134,8 @@ p1 <-
   add_binary_decisions() \%>\%
   add_default_solver(verbose = FALSE)
 
-# create problem with constraints so that no two selected
-# planning units are neighbors
+# create problem with constraints so that none of the selected
+# planning units are neighbors with each other
 p2 <- p1 \%>\% add_separation_constraints()
 
 # solve problems
@@ -158,24 +145,38 @@ names(s1) <- c("basic solution", "separation constraints")
 # plot solutions
 plot(s1, axes = FALSE)
 
-# create problem so that each feature is represented in at least
-# three spatially separate protected areas, using a zone for each
-# replicate
-n_replicates <- 3
+# create problem so that each feature is represented in at least three
+# spatially separate protected areas, using a zone for each replicate
+
+# prepare feature data for zones,
+# here we define three zones called r1, r2, and r3, and each zone has
+# a copy of the same feature data
 z <- zones(
   "r1" = sim_features, "r2" = sim_features, "r3" = sim_features,
   feature_names = names(sim_features)
 )
-sep <- matrix(1, nrow = n_replicates, ncol = n_replicates)
-diag(sep) <- 0
-print(sep)
+
+# prepare zones,
+# here we create a matrix that a value of 1 on non-diagonal elements and
+# zones on diagonal elements of the matrix to specify that the separation
+# constraints should be applied to planning units when they are allocated to
+# different zones
+zones_matrix <- matrix(1, nrow = 3, ncol = 3)
+diag(zones_matrix) <- 0
+print(zones_matrix)
+
+# create problem,
+# here we specify that each zone has same cost values, targets so that each
+# feature should be represented at least once in each and every zone, and
+# separation constraints to prevent planning units that are allocated to
+# different zones from being neighbors
 p3 <-
   problem(c(sim_pu_raster, sim_pu_raster, sim_pu_raster), z) \%>\%
   add_min_set_objective() \%>\%
-  add_relative_targets(
-    matrix(0.05, nrow = terra::nlyr(sim_features), ncol = n_replicates)
+  add_absolute_targets(
+    matrix(1, nrow = terra::nlyr(sim_features), ncol = 3)
   ) \%>\%
-  add_separation_constraints(zones = sep) \%>\%
+  add_separation_constraints(zones = zones_matrix) \%>\%
   add_binary_decisions() \%>\%
   add_default_solver(verbose = FALSE)
 
@@ -197,6 +198,7 @@ Other functions for adding constraints:
 \code{\link[=add_mandatory_allocation_constraints]{add_mandatory_allocation_constraints()}},
 \code{\link[=add_manual_bounded_constraints]{add_manual_bounded_constraints()}},
 \code{\link[=add_manual_locked_constraints]{add_manual_locked_constraints()}},
-\code{\link[=add_neighbor_constraints]{add_neighbor_constraints()}}
+\code{\link[=add_neighbor_constraints]{add_neighbor_constraints()}},
+\code{\link[=add_xor_constraints]{add_xor_constraints()}}
 }
 \concept{constraints}

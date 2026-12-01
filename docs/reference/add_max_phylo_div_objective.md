@@ -165,18 +165,18 @@ print(r1, width = Inf)
 #> # A tibble: 5 × 10
 #>   feature   met   total_amount absolute_target absolute_held absolute_shortfall
 #>   <chr>     <lgl>        <dbl>           <dbl>         <dbl>              <dbl>
-#> 1 feature_1 FALSE         83.3            8.33          6.84              1.49 
-#> 2 feature_2 TRUE          31.2            3.12          3.24              0    
-#> 3 feature_3 FALSE         72.0            7.20          6.02              1.18 
-#> 4 feature_4 TRUE          42.7            4.27          4.31              0    
-#> 5 feature_5 FALSE         56.7            5.67          4.70              0.973
+#> 1 feature_1 FALSE         83.3            8.33          7.19              1.13 
+#> 2 feature_2 TRUE          31.2            3.12          3.13              0    
+#> 3 feature_3 FALSE         72.0            7.20          6.07              1.13 
+#> 4 feature_4 TRUE          42.7            4.27          4.41              0    
+#> 5 feature_5 FALSE         56.7            5.67          4.91              0.756
 #>   relative_target relative_held relative_shortfall relative_met
 #>             <dbl>         <dbl>              <dbl>        <dbl>
-#> 1             0.1        0.0821              0.179        0.821
-#> 2             0.1        0.104               0            1    
-#> 3             0.1        0.0836              0.164        0.836
-#> 4             0.1        0.101               0            1    
-#> 5             0.1        0.0828              0.172        0.828
+#> 1             0.1        0.0864              0.136        0.864
+#> 2             0.1        0.100               0            1    
+#> 3             0.1        0.0843              0.157        0.843
+#> 4             0.1        0.103               0            1    
+#> 5             0.1        0.0867              0.133        0.867
 
 # plot the phylogeny and color the adequately represented features in red
 plot(
