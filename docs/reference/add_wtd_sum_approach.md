@@ -248,18 +248,18 @@ obj_matrix <- attributes(ms2)$objective
 print(obj_matrix)
 #>             keystone_obj iconic_obj
 #> solution_1     0.9059099  0.7111356
-#> solution_2     0.8567573  2.0000000
+#> solution_2     0.8594554  2.0000000
 #> solution_3     3.0000000  0.6057715
 #> solution_4     0.8949350  0.7202442
 #> solution_5     0.8893569  0.7320958
 #> solution_6     0.8893569  0.7320958
-#> solution_7     1.0348682  0.6327522
+#> solution_7     1.0379548  0.6291514
 #> solution_8     0.8949350  0.7202442
-#> solution_9     1.0801232  0.6129796
-#> solution_10    0.9616594  0.6677060
-#> solution_11    1.0799882  0.6111864
-#> solution_12    1.0348183  0.6323333
-#> solution_13    0.9616594  0.6677060
+#> solution_9     1.0683454  0.6152863
+#> solution_10    1.0318877  0.6284931
+#> solution_11    1.0683454  0.6152863
+#> solution_12    1.0379548  0.6291514
+#> solution_13    0.9267482  0.6907149
 
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better because these objectives seek to

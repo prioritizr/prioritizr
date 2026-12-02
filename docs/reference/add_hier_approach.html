@@ -33,7 +33,7 @@ adequate performance according to higher priority problem() objects."><meta prop
 
     <a class="navbar-brand me-2" href="../index.html">prioritizr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.0.1.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.0.1.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -445,9 +445,9 @@ for <code>rel_tol</code>.</p>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># solve multi-objective problem and remove duplicate solutions</span></span></span>
 <span class="r-in"><span><span class="va">ms2</span> <span class="op">&lt;-</span> <span class="fu"><a href="solve.html">solve</a></span><span class="op">(</span><span class="va">mp2</span>, remove_duplicates <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■                           </span> | 3/20 |  15% | ETA: 8s</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■■■■■■■■■■■■                </span> | 10/20 |  50% | ETA: 4s</span>
-<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■     </span> | 17/20 |  85% | ETA: 1s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■                           </span> | 3/20 |  15% | ETA: 9s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■■■■■■■■■                   </span> | 8/20 |  40% | ETA: 5s</span>
+<span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■         </span> | 15/20 |  75% | ETA: 2s</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> Generating solutions <span style="color: #00BB00;">■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■ </span> | 20/20 | 100% | ETA: 0s</span>
 <span class="r-msg co"><span class="r-pr">#&gt;</span> <span style="color: #00BBBB;">ℹ</span> Found <span style="color: #0000BB;">7</span> out of the requested <span style="color: #0000BB;">20</span> non-duplicate solutions.</span>
 <span class="r-in"><span></span></span>
@@ -461,13 +461,13 @@ for <code>rel_tol</code>.</p>
 <span class="r-in"><span><span class="co"># print the objective values</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/print.html" class="external-link">print</a></span><span class="op">(</span><span class="va">obj_matrix</span><span class="op">)</span></span></span>
 <span class="r-out co"><span class="r-pr">#&gt;</span>            keystone_obj iconic_obj</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_1    0.8570267  0.8400900</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_2    0.9111362  0.7086196</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_3    0.9652827  0.6677060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_4    1.0194107  0.6370060</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_5    1.0735387  0.6115551</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_6    1.1276667  0.6057715</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> solution_7    1.5065627  0.6019638</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_1    0.8629049  0.8109837</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_2    0.9174041  0.6995824</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_3    0.9719034  0.6677060</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_4    1.0264026  0.6307533</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_5    1.0809019  0.6093869</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_6    1.1354012  0.6057715</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> solution_7    1.5168959  0.6019638</span>
 <span class="r-in"><span></span></span>
 <span class="r-in"><span><span class="co"># plot the objectives values to visualize trade-offs</span></span></span>
 <span class="r-in"><span><span class="co"># (note that smaller values are better because these objectives seek to</span></span></span>

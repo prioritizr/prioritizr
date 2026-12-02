@@ -64,20 +64,20 @@ p <-
 # specify file path to save problem formulation
 path <- file.path(tempdir(), "model.lp")
 print(path)
-#> [1] "/tmp/RtmptCvR5G/model.lp"
+#> [1] "/tmp/RtmpawEoLs/model.lp"
 
 # save problem to file
 ## note that either the gurobi or Rsymphony package needs to be installed
 write_problem(p, path)
 #> Set parameter Username
-#> Set parameter LicenseID to value 2806834
-#> Academic license - for non-commercial use only - expires 2027-04-14
+#> Set parameter LicenseID to value 2884928
+#> Academic license - for non-commercial use only - expires 2027-11-16
 
 # print model file
 cat(readLines(path), sep = "\n")
 #> \ Model R
 #> \ LP format - for model browsing. Use MPS format to capture full model detail.
-#> \ Signature: 0x54d8652510f6dfed
+#> \ Signature: 0x54d8652510f810fb
 #> Minimize
 #>   215.8638399028077 C0 + 212.7823480801063 C1 + 207.4962437102063 C2
 #>    + 208.9321699486367 C3
@@ -93,6 +93,7 @@ cat(readLines(path), sep = "\n")
 #>  R4: 0.4533809423446655 C0 + 0.4413638710975647 C1 + 0.4343546628952026 C2
 #>    + 0.4355628192424774 C3 >= 0.176466229557991
 #> Bounds
+#> \ Note: variable lower bounds are 0 unless specified otherwise
 #> Binaries
 #>  C0 C1 C2 C3
 #> End

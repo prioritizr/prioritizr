@@ -125,13 +125,13 @@ s1 <- solve(p1)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -313,13 +313,13 @@ s2 <- solve(p2)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -347,21 +347,21 @@ s2 <- solve(p2)
     ## Root relaxation presolved: 100 rows, 180 columns, 1080 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 2.911333e+03, 75 iterations, 0.00 seconds (0.00 work units)
+    ## Root relaxation: objective 2.911333e+03, 69 iterations, 0.00 seconds (0.00 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
     ## 
-    ##      0     0 2911.33336    0   10 3568.49313 2911.33336  18.4%     -    0s
-    ## H    0     0                    3222.4640198 2911.33336  9.66%     -    0s
+    ##      0     0 2911.33336    0   11 3568.49313 2911.33336  18.4%     -    0s
+    ## H    0     0                    3217.3943176 2911.33336  9.51%     -    0s
     ## 
-    ## Explored 1 nodes (79 simplex iterations) in 0.00 seconds (0.00 work units)
+    ## Explored 1 nodes (69 simplex iterations) in 0.00 seconds (0.00 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
-    ## Solution count 2: 3222.46 3568.49 
+    ## Solution count 2: 3217.39 3568.49 
     ## 
     ## Optimal solution found (tolerance 1.00e-01)
-    ## Best objective 3.222464019775e+03, best bound 2.911333356299e+03, gap 9.6551%
+    ## Best objective 3.217394317627e+03, best bound 2.911333356299e+03, gap 9.5127%
 
 ``` r
 # calculate feature representation
@@ -372,21 +372,21 @@ print(r2)
     ## # A tibble: 15 × 5
     ##    summary feature total_amount absolute_held relative_held
     ##    <chr>   <chr>          <dbl>         <dbl>         <dbl>
-    ##  1 overall 1              167.          13.9         0.0835
-    ##  2 overall 2               62.4          5.31        0.0850
-    ##  3 overall 3              144.          11.5         0.0800
-    ##  4 overall 4               85.3          7.20        0.0844
-    ##  5 overall 5              113.           9.38        0.0827
-    ##  6 zone 1  1               83.3          8.68        0.104 
-    ##  7 zone 1  2               31.2          3.29        0.105 
-    ##  8 zone 1  3               72.0          7.30        0.101 
-    ##  9 zone 1  4               42.7          4.47        0.105 
-    ## 10 zone 1  5               56.7          5.80        0.102 
-    ## 11 zone 2  1               83.3          5.23        0.0628
-    ## 12 zone 2  2               31.2          2.02        0.0646
-    ## 13 zone 2  3               72.0          4.21        0.0586
-    ## 14 zone 2  4               42.7          2.73        0.0640
-    ## 15 zone 2  5               56.7          3.58        0.0631
+    ##  1 overall 1              167.          14.2         0.0855
+    ##  2 overall 2               62.4          5.07        0.0813
+    ##  3 overall 3              144.          12.1         0.0844
+    ##  4 overall 4               85.3          6.85        0.0802
+    ##  5 overall 5              113.           9.41        0.0830
+    ##  6 zone 1  1               83.3          8.79        0.106 
+    ##  7 zone 1  2               31.2          3.20        0.103 
+    ##  8 zone 1  3               72.0          7.46        0.104 
+    ##  9 zone 1  4               42.7          4.50        0.105 
+    ## 10 zone 1  5               56.7          5.82        0.103 
+    ## 11 zone 2  1               83.3          5.46        0.0656
+    ## 12 zone 2  2               31.2          1.87        0.0599
+    ## 13 zone 2  3               72.0          4.68        0.0650
+    ## 14 zone 2  4               42.7          2.35        0.0551
+    ## 15 zone 2  5               56.7          3.59        0.0634
 
 ``` r
 # plot solution
@@ -475,13 +475,13 @@ s3 <- solve(p3)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -676,13 +676,13 @@ s4 <- solve(p4)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -847,13 +847,13 @@ s5 <- solve(p5)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1024,13 +1024,13 @@ s6 <- solve(p6)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1059,7 +1059,7 @@ s6 <- solve(p6)
     ## Root relaxation presolved: 877 rows, 968 columns, 2712 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 1.289388e+04, 662 iterations, 0.01 seconds (0.01 work units)
+    ## Root relaxation: objective 1.289388e+04, 678 iterations, 0.01 seconds (0.01 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -1067,27 +1067,21 @@ s6 <- solve(p6)
     ##      0     0 12893.8842    0  141 29840.0000 12893.8842  56.8%     -    0s
     ## H    0     0                    22960.000000 12893.8842  43.8%     -    0s
     ## H    0     0                    18060.000000 12893.8842  28.6%     -    0s
-    ## H    0     0                    17180.000000 12893.8842  24.9%     -    0s
-    ## H    0     0                    16880.000000 12893.8842  23.6%     -    0s
-    ## H    0     0                    16580.000000 12893.8842  22.2%     -    0s
-    ## H    0     0                    16500.000000 12893.8842  21.9%     -    0s
+    ## H    0     0                    16700.000000 12893.8842  22.8%     -    0s
     ## H    0     0                    16400.000000 12893.8842  21.4%     -    0s
-    ##      0     0 13004.1024    0  207 16400.0000 13004.1024  20.7%     -    0s
-    ##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-    ##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-    ##      0     0 13082.4685    0  192 16400.0000 13082.4685  20.2%     -    0s
-    ## H    0     0                    15520.000000 13082.4685  15.7%     -    0s
-    ## H    0     0                    15200.000000 13082.4685  13.9%     -    0s
-    ## H    0     0                    15120.000000 13082.4685  13.5%     -    0s
-    ## H    0     0                    13780.000000 13082.4685  5.06%     -    0s
+    ## H    0     0                    16100.000000 12893.8842  19.9%     -    0s
+    ##      0     0 12995.4174    0  210 16100.0000 12995.4174  19.3%     -    0s
+    ##      0     0 13090.0934    0  103 16100.0000 13090.0934  18.7%     -    0s
+    ## H    0     0                    14900.000000 13090.0934  12.1%     -    0s
+    ## H    0     0                    13780.000000 13090.0934  5.01%     -    0s
     ## 
     ## Cutting planes:
-    ##   Gomory: 3
+    ##   Gomory: 2
     ## 
-    ## Explored 1 nodes (1169 simplex iterations) in 0.12 seconds (0.15 work units)
+    ## Explored 1 nodes (925 simplex iterations) in 0.07 seconds (0.08 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
-    ## Solution count 10: 13780 15120 15200 ... 18060
+    ## Solution count 8: 13780 14900 16100 ... 29840
     ## 
     ## Optimal solution found (tolerance 1.00e-01)
     ## Best objective 1.378000000000e+04, best bound 1.310000000000e+04, gap 4.9347%
@@ -1202,13 +1196,13 @@ s7 <- solve(p7)
     ## ── Optimization ────────────────────────────────────────────────────────────────
 
     ## Set parameter Username
-    ## Set parameter LicenseID to value 2806834
+    ## Set parameter LicenseID to value 2884928
     ## Set parameter TimeLimit to value 2147483647
     ## Set parameter MIPGap to value 0.1
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
-    ## Academic license - for non-commercial use only - expires 2027-04-14
-    ## Gurobi Optimizer version 13.0.2 build v13.0.2rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Academic license - for non-commercial use only - expires 2027-11-16
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -1231,30 +1225,29 @@ s7 <- solve(p7)
     ## 
     ## Found heuristic solution: objective 24400.000000
     ## Presolve removed 1120 rows and 324 columns
-    ## Presolve time: 0.02s
+    ## Presolve time: 0.01s
     ## Presolved: 785 rows, 876 columns, 2448 nonzeros
     ## Variable types: 0 continuous, 876 integer (876 binary)
     ## Root relaxation presolved: 785 rows, 876 columns, 2448 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 1.695102e+04, 309 iterations, 0.00 seconds (0.00 work units)
+    ## Root relaxation: objective 1.695102e+04, 310 iterations, 0.00 seconds (0.00 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
     ## 
     ##      0     0 16951.0158    0   95 24400.0000 16951.0158  30.5%     -    0s
     ## H    0     0                    19100.000000 16951.0158  11.3%     -    0s
-    ## H    0     0                    19020.000000 16951.0158  10.9%     -    0s
-    ##      0     0 17029.0334    0  102 19020.0000 17029.0334  10.5%     -    0s
+    ##      0     0 17029.0334    0  102 19100.0000 17029.0334  10.8%     -    0s
     ## H    0     0                    18700.000000 17029.0334  8.94%     -    0s
     ## 
     ## Cutting planes:
     ##   Gomory: 1
     ## 
-    ## Explored 1 nodes (447 simplex iterations) in 0.03 seconds (0.04 work units)
+    ## Explored 1 nodes (453 simplex iterations) in 0.03 seconds (0.03 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
-    ## Solution count 4: 18700 19020 19100 24400 
+    ## Solution count 3: 18700 19100 24400 
     ## 
     ## Optimal solution found (tolerance 1.00e-01)
     ## Best objective 1.870000000000e+04, best bound 1.704000000000e+04, gap 8.8770%
