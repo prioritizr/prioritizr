@@ -2,6 +2,8 @@
 
 ## Minor improvements and bug fixes
 
+- Fix bug in `add_feature_constraints()` that resulted in an error when
+  `data` is a list of `matrix()` objects.
 - Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
   `add_contiguity_constraints()`,  `add_feature_contiguity_constraints()`,
   `add_neighbor_constraints()`, `add_neighbor_penalties()`,

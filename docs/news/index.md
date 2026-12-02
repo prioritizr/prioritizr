@@ -4,6 +4,9 @@
 
 ### Minor improvements and bug fixes
 
+- Fix bug in `add_feature_constraints()` that resulted in an error when
+  `data` is a list of [`matrix()`](https://rdrr.io/r/base/matrix.html)
+  objects.
 - Update
   [`add_asym_connectivity_penalties()`](https://prioritizr.net/reference/add_asym_connectivity_penalties.md),
   [`add_connectivity_penalties()`](https://prioritizr.net/reference/add_connectivity_penalties.md),
@@ -1161,8 +1164,7 @@ CRAN release: 2025-01-09
 ### Minor improvements and bug fixes
 
 - Fix issue with [`print()`](https://rdrr.io/r/base/print.html) and
-  [`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html)
-  not displaying correct text for linear constraints
+  `summarize()` not displaying correct text for linear constraints
   ([\#330](https://github.com/prioritizr/prioritizr/issues/330)).
 
 ## prioritizr 8.0.4

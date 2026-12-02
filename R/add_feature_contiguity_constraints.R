@@ -338,7 +338,7 @@ methods::setMethod("add_feature_contiguity_constraints",
         )
         # coerce data to dgCMatrix
         if (is.matrix(data[[i]]))
-          data[[i]] <- as_Matrix(data, "dgCMatrix")
+          data[[i]] <- as_Matrix(data[[i]], "dgCMatrix")
         if (is.data.frame(data[[i]]))
           data[[i]] <-
             internal_marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
