@@ -1,3 +1,19 @@
+# prioritizr 9.0.1.3
+
+## Minor improvements and bug fixes
+
+- Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
+  `add_contiguity_constraints()`,  `add_feature_contiguity_constraints()`,
+  `add_neighbor_constraints()`, `add_neighbor_penalties()`,
+  `add_separation_constraints()`, `add_xor_constraints()`,
+  `eval_asym_connectivity_summary()`, `eval_connectivity_summary()`, and
+  `marxan_connectivity_data_to_matrix()` to provide more informative
+  error messages for invalid `data` arguments.
+
+## Documentation updates
+
+- Fix URLs in _Gurobi installation guide_ vignette.
+
 # prioritizr 9.0.1.2
 
 ## Notice
@@ -109,7 +125,7 @@
 
 - Update _Publication record_ vignette (#407). Thanks to Wen Wen (\@wwen03) for
   the suggestion.
-- Update `add_gurobi_solver()` and _Gurobi_ installation guide (#404, #405). The
+- Update `add_gurobi_solver()` and _Gurobi installation guide_ (#404, #405). The
   documentation now refers users to the _Gurobi Gives Back_ programme.
   Additionally, the installation guide now provides links to walk-through
   video recordings and platform agnostic _R_ code for installing the _gurobi R_

@@ -112,6 +112,10 @@ internal_marxan_connectivity_data_to_matrix <- function(
     assert(
       assertthat::has_name(data, "zone1"),
       assertthat::has_name(data, "zone2"),
+      msg = "{.arg data} must have both {.col zone1} and {.col zone2} columns.",
+      call = call
+    )
+    assert(
       is_inherits(data$zone1, c("character", "factor")),
       is_inherits(data$zone2, c("character", "factor")),
       assertthat::noNA(data$zone2),

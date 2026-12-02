@@ -261,15 +261,13 @@ methods::setMethod("add_asym_connectivity_penalties",
   function(x, penalty, zones, data) {
     # assert valid arguments
     assert(
-      is_conservation_problem(x),
       assertthat::is.scalar(penalty),
-      all_finite(penalty),
-      is.data.frame(data)
+      all_finite(penalty)
     )
     # add penalties to problem
     add_asym_connectivity_penalties(
       x, penalty, zones,
-      marxan_connectivity_data_to_matrix(x, data, symmetric = FALSE)
+      internal_marxan_connectivity_data_to_matrix(x, data, symmetric = FALSE)
     )
   }
 )
@@ -333,7 +331,6 @@ methods::setMethod("add_asym_connectivity_penalties",
       is_conservation_problem(x),
       assertthat::is.number(penalty),
       all_finite(penalty),
-      is.null(zones),
       is.array(data),
       length(dim(data)) == 4,
       dim(data)[1] == number_of_total_units(x),
@@ -341,6 +338,13 @@ methods::setMethod("add_asym_connectivity_penalties",
       dim(data)[3] == number_of_zones(x),
       dim(data)[4] == number_of_zones(x),
       all_finite(data)
+    )
+    assert(
+      is.null(zones),
+      msg = paste(
+        "{.arg zones} must be {.code NULL} when {.arg data} is an",
+        "{.cls array}."
+      )
     )
     # generate indices for units that are planning units
     indices <- x$planning_unit_indices()

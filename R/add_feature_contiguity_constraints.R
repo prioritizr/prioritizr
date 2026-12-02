@@ -340,7 +340,8 @@ methods::setMethod("add_feature_contiguity_constraints",
         if (is.matrix(data[[i]]))
           data[[i]] <- as_Matrix(data, "dgCMatrix")
         if (is.data.frame(data[[i]]))
-          data[[i]] <- marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
+          data[[i]] <-
+            internal_marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
         # run checks
         assert(
           all_binary(data[[i]]),
@@ -355,7 +356,7 @@ methods::setMethod("add_feature_contiguity_constraints",
       if (is.matrix(data))
         data <- as_Matrix(data, "dgCMatrix")
       if (is.data.frame(data))
-        data <- marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
+        data <- internal_marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
       # run checks
       assert(
         all_binary(data),

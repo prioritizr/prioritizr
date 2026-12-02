@@ -148,29 +148,10 @@ methods::setMethod("add_xor_constraints",
 methods::setMethod("add_xor_constraints",
   methods::signature("ConservationProblem", "ANY", "ANY", "data.frame"),
   function(x, method, zones, data) {
-    # assert valid arguments
-    assert(
-      is_conservation_problem(x),
-      is.data.frame(data),
-      assertthat::has_name(data, "id1"),
-      assertthat::has_name(data, "id2"),
-      assertthat::has_name(data, "boundary")
-    )
-    if (
-      any(c("zone1", "zone2") %in% names(data))
-    ) {
-      assert(
-        assertthat::has_name(data, "zone1"),
-        assertthat::has_name(data, "zone2"),
-        msg = paste(
-          "{.arg data} must have {.col zone1} and {.col zone2} columns ",
-          "when specifying constraints for multiple zones."
-        )
-      )
-    }
     # add constraints
     add_xor_constraints(
-      x, method, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
+      x, method, zones,
+      internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
     )
   }
 )
@@ -204,6 +185,13 @@ methods::setMethod("add_xor_constraints",
       dim(data)[4] == x$number_of_zones(),
       all_finite(data),
       all_binary(data)
+    )
+    assert(
+      is.null(zones),
+      msg = paste(
+        "{.arg zones} must be {.code NULL} when {.arg data} is an",
+        "{.cls array}."
+      )
     )
     # add constraints
     internal_add_xor_constraints(x, method, zones, data)

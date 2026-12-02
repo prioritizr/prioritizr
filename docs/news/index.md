@@ -1,5 +1,29 @@
 # Changelog
 
+## prioritizr 9.0.1.3
+
+### Minor improvements and bug fixes
+
+- Update
+  [`add_asym_connectivity_penalties()`](https://prioritizr.net/reference/add_asym_connectivity_penalties.md),
+  [`add_connectivity_penalties()`](https://prioritizr.net/reference/add_connectivity_penalties.md),
+  [`add_contiguity_constraints()`](https://prioritizr.net/reference/add_contiguity_constraints.md),
+  [`add_feature_contiguity_constraints()`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md),
+  [`add_neighbor_constraints()`](https://prioritizr.net/reference/add_neighbor_constraints.md),
+  [`add_neighbor_penalties()`](https://prioritizr.net/reference/add_neighbor_penalties.md),
+  [`add_separation_constraints()`](https://prioritizr.net/reference/add_separation_constraints.md),
+  [`add_xor_constraints()`](https://prioritizr.net/reference/add_xor_constraints.md),
+  [`eval_asym_connectivity_summary()`](https://prioritizr.net/reference/eval_asym_connectivity_summary.md),
+  [`eval_connectivity_summary()`](https://prioritizr.net/reference/eval_connectivity_summary.md),
+  and
+  [`marxan_connectivity_data_to_matrix()`](https://prioritizr.net/reference/marxan_connectivity_data_to_matrix.md)
+  to provide more informative error messages for invalid `data`
+  arguments.
+
+### Documentation updates
+
+- Fix URLs in *Gurobi installation guide* vignette.
+
 ## prioritizr 9.0.1.2
 
 ### Notice
@@ -186,7 +210,7 @@ CRAN release: 2026-09-24
   to Wen Wen ([@wwen03](https://github.com/wwen03)) for the suggestion.
 - Update
   [`add_gurobi_solver()`](https://prioritizr.net/reference/add_gurobi_solver.md)
-  and *Gurobi* installation guide
+  and *Gurobi installation guide*
   ([\#404](https://github.com/prioritizr/prioritizr/issues/404),
   [\#405](https://github.com/prioritizr/prioritizr/issues/405)). The
   documentation now refers users to the *Gurobi Gives Back* programme.

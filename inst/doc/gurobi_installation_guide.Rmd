@@ -40,7 +40,7 @@ print <- function(x, ...) {
 
 ## Introduction
 
-_Gurobi_ is the most powerful and fastest solver that the _prioritizr R_ package can use to solve conservation planning problems (see the [_Solver benchmarks_](solver_benchmarks.html) vignette for further details). This guide will walk you through the process of setting up _Gurobi_ on your computer so that it can be used to solve conservation planning problems. If you encounter any issues while following the instructions below, please refer to the [official _Gurobi_ documentation](https://docs.gurobi.com/). Additionally, _Gurobi_ provides walk-through video recordings for installing the software (for [Linux](https://youtu.be/OYuOKXPJ5PI), [macOS](https://youtu.be/dcFstZl5Va4), and [Windows](https://youtu.be/z7t0p5J9YcQ)).
+_Gurobi_ is the most powerful and fastest solver that the _prioritizr R_ package can use to solve conservation planning problems (see the [_Solver benchmarks_](solver_benchmarks.html) vignette for further details). This guide will walk you through the process of setting up _Gurobi_ on your computer so that it can be used to solve conservation planning problems. If you encounter any issues while following the instructions below, please refer to the [official _Gurobi_ documentation](https://docs.gurobi.com/). Additionally, _Gurobi_ provides walk-through video recordings for installing the software (for [Linux](https://www.youtube.com/watch?v=OYuOKXPJ5PI), [macOS](https://www.youtube.com/watch?v=dcFstZl5Va4), and [Windows](https://www.youtube.com/watch?v=z7t0p5J9YcQ)).
 
 ## Obtaining a license
 

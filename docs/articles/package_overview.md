@@ -2999,7 +2999,7 @@ s1 <- solve(p1)
     ## Cutting planes:
     ##   Gomory: 3
     ## 
-    ## Explored 151 nodes (3364 simplex iterations) in 0.16 seconds (0.14 work units)
+    ## Explored 151 nodes (3364 simplex iterations) in 0.14 seconds (0.14 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 5: 3449.57 3470 3993.85 ... 22987.2
@@ -3043,7 +3043,7 @@ print(attr(s1, "runtime"))
 ```
 
     ## solution_1 
-    ##      0.167
+    ##      0.144
 
 ``` r
 # extract state message from the solver that describes why this specific
