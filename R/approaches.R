@@ -37,7 +37,7 @@ NULL
 #' \item{[add_ref_point_approach()]}{
 #' Add an approach that involves using the reference point approach
 #' for multi-objective optimization. Briefly, this approach
-#' involves combining the objectives functions associated with each
+#' involves combining the objectives functions associated with
 #' each [problem()] in a [multi_problem()] object into a single
 #' new objective, wherein reference point parameters are used to
 #' specify aspirational levels of achievement and weight parameters
