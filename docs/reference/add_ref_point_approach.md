@@ -56,15 +56,25 @@ add_ref_point_approach(
 
   `numeric` vector containing objective values that denote the best
   possible performance for each objective. Note that values must follow
-  the same order as the problems in `x`. Defaults to `NULL` such that
-  these values are computed automatically.
+  the same order as the problems in `x`. If the `best` values are not
+  known for some objectives, then missing (`NA`) values can be specified
+  for these objectives so that the values are automatically computed for
+  them. After generating a solution with the reference point method,
+  these values can be obtained from the solution (see Examples below).
+  Defaults to `NULL` such that these values are computed automatically
+  for all objectives.
 
 - worst:
 
   `numeric` vector containing objective values that denote the worst
   possible performance for each objective. Note that values must follow
-  the same order as the problems in `x`. Defaults to `NULL` such that
-  these values are computed automatically.
+  the same order as the problems in `x`. If the `worst` values are not
+  known for some objectives, then missing (`NA`) values can be specified
+  for these objectives so that the values are automatically computed for
+  them. After generating a solution with the reference point method,
+  these values can be obtained from the solution (see Examples below).
+  Defaults to `NULL` such that these values are computed automatically
+  for all objectives.
 
 - rescale:
 
@@ -243,9 +253,9 @@ mp2 <-
 
 # solve multi-objective problem and remove duplicate solutions
 ms2 <- solve(mp2, remove_duplicates = TRUE)
-#> Generating solutions ■■■■■                            | 2/15 |  13% | ETA: 7s
-#> Generating solutions ■■■■■■■■■■■■■                    | 6/15 |  40% | ETA: 5s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 12/15 |  80% | ETA: 2s
+#> Generating solutions ■■■■■■■                          | 3/15 |  20% | ETA: 5s
+#> Generating solutions ■■■■■■■■■                        | 4/15 |  27% | ETA: 5s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■          | 11/15 |  73% | ETA: 2s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 15/15 | 100% | ETA: 0s
 #> ℹ Found 13 out of the requested 15 non-duplicate solutions.
 
@@ -273,6 +283,10 @@ print(obj_matrix)
 #> solution_12    1.0776369  0.6058445
 #> solution_13    1.0484616  0.6171860
 
+# extract the best and worst values for each objective
+best <- attr(ms2, "best")
+worst <- attr(ms2, "worst")
+
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better because these objectives seek to
 # minimize representation shortfalls)
@@ -280,6 +294,15 @@ plot(
   obj_matrix,
   main = "Trade-offs between objectives",
   xlab = "Keystone objective (shortfall)",
-  ylab = "Iconic objective (shortfall)"
+  ylab = "Iconic objective (shortfall)",
+  xlim = range(c(worst[1], best[1])),
+  ylim = range(c(worst[2], best[2]))
 )
+
+# add in dashed lines to show bounds of the outcome space based on
+# the best and worst values
+abline(v = worst[1], col = "grey50", lty = "dashed")
+abline(v = best[1], col = "grey50", lty = "dashed")
+abline(h = worst[2], col = "grey50", lty = "dashed")
+abline(h = best[2], col = "grey50", lty = "dashed")
 ```

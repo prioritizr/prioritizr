@@ -183,10 +183,9 @@ mp2 <-
 
 # solve multi-objective problem and remove duplicate solutions
 ms2 <- solve(mp2, remove_duplicates = TRUE)
-#> Generating solutions ■■■■                             | 2/20 |  10% | ETA:11s
-#> Generating solutions ■■■■■■■■■■                       | 6/20 |  30% | ETA: 8s
-#> Generating solutions ■■■■■■■■■■■■■■■■■                | 11/20 |  55% | ETA: 5s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■      | 17/20 |  85% | ETA: 2s
+#> Generating solutions ■■■■■                            | 3/20 |  15% | ETA: 9s
+#> Generating solutions ■■■■■■■■■■                       | 6/20 |  30% | ETA: 7s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■            | 13/20 |  65% | ETA: 3s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 20/20 | 100% | ETA: 0s
 #> ℹ Found 7 out of the requested 20 non-duplicate solutions.
 

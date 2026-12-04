@@ -4,9 +4,19 @@
 
 ### Minor improvements and bug fixes
 
-- Fix bug in `add_feature_constraints()` that resulted in an error when
-  `data` is a list of [`matrix()`](https://rdrr.io/r/base/matrix.html)
-  objects.
+- Fix bug in `add_feature_constraints()` function that resulted in an
+  error when `data` is a list of
+  [`matrix()`](https://rdrr.io/r/base/matrix.html) objects.
+- Update
+  [`add_ref_point_approach()`](https://prioritizr.net/reference/add_ref_point_approach.md)
+  function so that (i) the `best` and `worst` parameters can have
+  missing (`NA`) values when the `best` and `worst` values are not known
+  for some objectives.
+- Update [`solve()`](https://prioritizr.net/reference/solve.md) function
+  so that it will output the `best` and `worst` computed values when
+  used with the
+  [`add_ref_point_approach()`](https://prioritizr.net/reference/add_ref_point_approach.md)
+  function.
 - Update
   [`add_asym_connectivity_penalties()`](https://prioritizr.net/reference/add_asym_connectivity_penalties.md),
   [`add_connectivity_penalties()`](https://prioritizr.net/reference/add_connectivity_penalties.md),
@@ -20,8 +30,8 @@
   [`eval_connectivity_summary()`](https://prioritizr.net/reference/eval_connectivity_summary.md),
   and
   [`marxan_connectivity_data_to_matrix()`](https://prioritizr.net/reference/marxan_connectivity_data_to_matrix.md)
-  to provide more informative error messages for invalid `data`
-  arguments.
+  functions to provide more informative error messages for invalid
+  `data` arguments.
 
 ### Documentation updates
 

@@ -2,14 +2,18 @@
 
 ## Minor improvements and bug fixes
 
-- Fix bug in `add_feature_constraints()` that resulted in an error when
+- Fix bug in `add_feature_constraints()` function that resulted in an error when
   `data` is a list of `matrix()` objects.
+- Update `add_ref_point_approach()` function so that (i) the `best` and `worst`
+  parameters can have missing (`NA`) values when the `best` and `worst` values are not known for some objectives.
+- Update `solve()` function so that it will output the `best` and `worst`
+  computed values when used with the `add_ref_point_approach()` function.
 - Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
   `add_contiguity_constraints()`,  `add_feature_contiguity_constraints()`,
   `add_neighbor_constraints()`, `add_neighbor_penalties()`,
   `add_separation_constraints()`, `add_xor_constraints()`,
   `eval_asym_connectivity_summary()`, `eval_connectivity_summary()`, and
-  `marxan_connectivity_data_to_matrix()` to provide more informative
+  `marxan_connectivity_data_to_matrix()` functions to provide more informative
   error messages for invalid `data` arguments.
 
 ## Documentation updates

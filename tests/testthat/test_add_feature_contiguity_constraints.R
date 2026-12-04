@@ -176,6 +176,7 @@ test_that("solve (single zone)", {
 })
 
 test_that("alternative data formats", {
+  skip_if_not_installed("igraph")
   # create data
   spp1_habitat <- terra::rast(matrix(c(
     5, 0, 5,
