@@ -360,13 +360,19 @@ methods::setMethod("add_contiguity_constraints",
       is.data.frame(data),
       assertthat::has_name(data, "id1"),
       assertthat::has_name(data, "id2"),
-      assertthat::has_name(data, "boundary"),
+      assertthat::has_name(data, "boundary")
+    )
+    assert(
       !assertthat::has_name(data, "zone1"),
-      !assertthat::has_name(data, "zone2")
+      !assertthat::has_name(data, "zone2"),
+      msg = paste(
+        "{.arg data} as {.cls data.frame} format does not support",
+        "{.col zone1} or {.col zone2} columns."
+      )
     )
     # add constraints
     add_contiguity_constraints(
-      x, zones, marxan_connectivity_data_to_matrix(x, data, TRUE)
+      x, zones, internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
     )
   }
 )

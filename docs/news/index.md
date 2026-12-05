@@ -1,5 +1,46 @@
 # Changelog
 
+## prioritizr 9.0.1.3
+
+### Minor improvements and bug fixes
+
+- Fix bug in `add_feature_constraints()` function that resulted in an
+  error when `data` is specified as (i) a list of
+  [`matrix()`](https://rdrr.io/r/base/matrix.html) objects or (ii) a
+  data frame.
+- Update
+  [`add_ref_point_approach()`](https://prioritizr.net/reference/add_ref_point_approach.md)
+  function so that (i) the `best` and `worst` parameters can have
+  missing (`NA`) values when the `best` and `worst` values are not known
+  for some objectives.
+- Update [`solve()`](https://prioritizr.net/reference/solve.md) function
+  so that it will output the `best` and `worst` computed values when
+  used with the
+  [`add_ref_point_approach()`](https://prioritizr.net/reference/add_ref_point_approach.md)
+  function.
+- Update
+  [`add_asym_connectivity_penalties()`](https://prioritizr.net/reference/add_asym_connectivity_penalties.md),
+  [`add_connectivity_penalties()`](https://prioritizr.net/reference/add_connectivity_penalties.md),
+  [`add_contiguity_constraints()`](https://prioritizr.net/reference/add_contiguity_constraints.md),
+  [`add_feature_contiguity_constraints()`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md),
+  [`add_neighbor_constraints()`](https://prioritizr.net/reference/add_neighbor_constraints.md),
+  [`add_neighbor_penalties()`](https://prioritizr.net/reference/add_neighbor_penalties.md),
+  [`add_separation_constraints()`](https://prioritizr.net/reference/add_separation_constraints.md),
+  [`add_xor_constraints()`](https://prioritizr.net/reference/add_xor_constraints.md),
+  [`eval_asym_connectivity_summary()`](https://prioritizr.net/reference/eval_asym_connectivity_summary.md),
+  [`eval_connectivity_summary()`](https://prioritizr.net/reference/eval_connectivity_summary.md),
+  and
+  [`marxan_connectivity_data_to_matrix()`](https://prioritizr.net/reference/marxan_connectivity_data_to_matrix.md)
+  functions to provide more informative error messages for invalid
+  `data` arguments.
+
+### Documentation updates
+
+- Fix URLs in *Gurobi installation guide* vignette.
+- Update
+  [`add_cplex_solver()`](https://prioritizr.net/reference/add_cplex_solver.md)
+  example so that code outputs are shown on website.
+
 ## prioritizr 9.0.1.2
 
 ### Notice
@@ -186,7 +227,7 @@ CRAN release: 2026-09-24
   to Wen Wen ([@wwen03](https://github.com/wwen03)) for the suggestion.
 - Update
   [`add_gurobi_solver()`](https://prioritizr.net/reference/add_gurobi_solver.md)
-  and *Gurobi* installation guide
+  and *Gurobi installation guide*
   ([\#404](https://github.com/prioritizr/prioritizr/issues/404),
   [\#405](https://github.com/prioritizr/prioritizr/issues/405)). The
   documentation now refers users to the *Gurobi Gives Back* programme.
@@ -1137,8 +1178,7 @@ CRAN release: 2025-01-09
 ### Minor improvements and bug fixes
 
 - Fix issue with [`print()`](https://rdrr.io/r/base/print.html) and
-  [`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html)
-  not displaying correct text for linear constraints
+  `summarize()` not displaying correct text for linear constraints
   ([\#330](https://github.com/prioritizr/prioritizr/issues/330)).
 
 ## prioritizr 8.0.4

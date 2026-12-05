@@ -13,7 +13,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">prioritizr</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">9.0.1.3</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -52,6 +52,21 @@
       <small>Source: <a href="https://github.com/prioritizr/prioritizr/blob/HEAD/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="9.0.1.3" id="prioritizr-9013">prioritizr 9.0.1.3<a class="anchor" aria-label="anchor" href="#prioritizr-9013"></a></h2>
+<div class="section level3">
+<h3 id="minor-improvements-and-bug-fixes-9-0-1-3">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-9-0-1-3"></a></h3>
+<ul><li>Fix bug in <code>add_feature_constraints()</code> function that resulted in an error when <code>data</code> is specified as (i) a list of <code><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix()</a></code> objects or (ii) a data frame.</li>
+<li>Update <code><a href="../reference/add_ref_point_approach.html">add_ref_point_approach()</a></code> function so that (i) the <code>best</code> and <code>worst</code> parameters can have missing (<code>NA</code>) values when the <code>best</code> and <code>worst</code> values are not known for some objectives.</li>
+<li>Update <code><a href="../reference/solve.html">solve()</a></code> function so that it will output the <code>best</code> and <code>worst</code> computed values when used with the <code><a href="../reference/add_ref_point_approach.html">add_ref_point_approach()</a></code> function.</li>
+<li>Update <code><a href="../reference/add_asym_connectivity_penalties.html">add_asym_connectivity_penalties()</a></code>, <code><a href="../reference/add_connectivity_penalties.html">add_connectivity_penalties()</a></code>, <code><a href="../reference/add_contiguity_constraints.html">add_contiguity_constraints()</a></code>, <code><a href="../reference/add_feature_contiguity_constraints.html">add_feature_contiguity_constraints()</a></code>, <code><a href="../reference/add_neighbor_constraints.html">add_neighbor_constraints()</a></code>, <code><a href="../reference/add_neighbor_penalties.html">add_neighbor_penalties()</a></code>, <code><a href="../reference/add_separation_constraints.html">add_separation_constraints()</a></code>, <code><a href="../reference/add_xor_constraints.html">add_xor_constraints()</a></code>, <code><a href="../reference/eval_asym_connectivity_summary.html">eval_asym_connectivity_summary()</a></code>, <code><a href="../reference/eval_connectivity_summary.html">eval_connectivity_summary()</a></code>, and <code><a href="../reference/marxan_connectivity_data_to_matrix.html">marxan_connectivity_data_to_matrix()</a></code> functions to provide more informative error messages for invalid <code>data</code> arguments.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="documentation-updates-9-0-1-3">Documentation updates<a class="anchor" aria-label="anchor" href="#documentation-updates-9-0-1-3"></a></h3>
+<ul><li>Fix URLs in <em>Gurobi installation guide</em> vignette.</li>
+<li>Update <code><a href="../reference/add_cplex_solver.html">add_cplex_solver()</a></code> example so that code outputs are shown on website.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="9.0.1.2" id="prioritizr-9012">prioritizr 9.0.1.2<a class="anchor" aria-label="anchor" href="#prioritizr-9012"></a></h2>
 <div class="section level3">
@@ -110,7 +125,7 @@
 <div class="section level3">
 <h3 id="documentation-updates-9-0-1">Documentation updates<a class="anchor" aria-label="anchor" href="#documentation-updates-9-0-1"></a></h3>
 <ul><li>Update <em>Publication record</em> vignette (<a href="https://github.com/prioritizr/prioritizr/issues/407" class="external-link">#407</a>). Thanks to Wen Wen (<a href="https://github.com/wwen03" class="external-link">@wwen03</a>) for the suggestion.</li>
-<li>Update <code><a href="../reference/add_gurobi_solver.html">add_gurobi_solver()</a></code> and <em>Gurobi</em> installation guide (<a href="https://github.com/prioritizr/prioritizr/issues/404" class="external-link">#404</a>, <a href="https://github.com/prioritizr/prioritizr/issues/405" class="external-link">#405</a>). The documentation now refers users to the <em>Gurobi Gives Back</em> programme. Additionally, the installation guide now provides links to walk-through video recordings and platform agnostic <em>R</em> code for installing the <em>gurobi R</em> package. Thanks to Silke Horn for the suggestion.</li>
+<li>Update <code><a href="../reference/add_gurobi_solver.html">add_gurobi_solver()</a></code> and <em>Gurobi installation guide</em> (<a href="https://github.com/prioritizr/prioritizr/issues/404" class="external-link">#404</a>, <a href="https://github.com/prioritizr/prioritizr/issues/405" class="external-link">#405</a>). The documentation now refers users to the <em>Gurobi Gives Back</em> programme. Additionally, the installation guide now provides links to walk-through video recordings and platform agnostic <em>R</em> code for installing the <em>gurobi R</em> package. Thanks to Silke Horn for the suggestion.</li>
 <li>New <em>Software extensions</em> vignette to describe packages that can enhance <em>prioritizr</em> usage (<a href="https://github.com/prioritizr/prioritizr/issues/410" class="external-link">#410</a>). Thanks to Aboozar Mohammadi (<a href="https://github.com/AboozarM" class="external-link">@AboozarM</a>), Christos Adam (<a href="https://github.com/cadam00" class="external-link">@cadam00</a>), Frankie Cho (<a href="https://github.com/frankiecho" class="external-link">@frankiecho</a>), Jason Flower (<a href="https://github.com/jflowernet" class="external-link">@jflowernet</a>), Pablo Merlo (<a href="https://github.com/PJMerlo" class="external-link">@PJMerlo</a>), and Anthony Richardson (<a href="https://github.com/ric325" class="external-link">@ric325</a>) for contributing.</li>
 </ul></div>
 </div>
@@ -455,7 +470,7 @@
 <h2 class="pkg-version" data-toc-text="8.0.4.1" id="prioritizr-8041">prioritizr 8.0.4.1<a class="anchor" aria-label="anchor" href="#prioritizr-8041"></a></h2>
 <div class="section level3">
 <h3 id="minor-improvements-and-bug-fixes-8-0-4-1">Minor improvements and bug fixes<a class="anchor" aria-label="anchor" href="#minor-improvements-and-bug-fixes-8-0-4-1"></a></h3>
-<ul><li>Fix issue with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://dplyr.tidyverse.org/reference/summarise.html" class="external-link">summarize()</a></code> not displaying correct text for linear constraints (<a href="https://github.com/prioritizr/prioritizr/issues/330" class="external-link">#330</a>).</li>
+<ul><li>Fix issue with <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code>summarize()</code> not displaying correct text for linear constraints (<a href="https://github.com/prioritizr/prioritizr/issues/330" class="external-link">#330</a>).</li>
 </ul></div>
 </div>
     <div class="section level2">

@@ -38,13 +38,25 @@ calculated based on the best possible objective value for each objective.}
 
 \item{best}{\code{numeric} vector containing objective values that denote
 the best possible performance for each objective.
-Note that  values must follow the same order as the problems in \code{x}.
-Defaults to \code{NULL} such that these values are computed automatically.}
+Note that values must follow the same order as the problems in \code{x}.
+If the \code{best} values are not known for some objectives,
+then missing (\code{NA}) values can be specified for these objectives
+so that the values are automatically computed for them.
+After generating a solution with the reference point method,
+these values can be obtained from the solution (see Examples below).
+Defaults to \code{NULL} such that these values are computed automatically
+for all objectives.}
 
 \item{worst}{\code{numeric} vector containing objective values that denote
 the worst possible performance for each objective.
-Note that  values must follow the same order as the problems in \code{x}.
-Defaults to \code{NULL} such that these values are computed automatically.}
+Note that values must follow the same order as the problems in \code{x}.
+If the \code{worst} values are not known for some objectives,
+then missing (\code{NA}) values can be specified for these objectives
+so that the values are automatically computed for them.
+After generating a solution with the reference point method,
+these values can be obtained from the solution (see Examples below).
+Defaults to \code{NULL} such that these values are computed automatically
+for all objectives.}
 
 \item{rescale}{\code{logical} indicating if \code{weights} should be
 normalized based on the best and worst objective values
@@ -217,6 +229,10 @@ obj_matrix <- attributes(ms2)$objective
 # print the objective values
 print(obj_matrix)
 
+# extract the best and worst values for each objective
+best <- attr(ms2, "best")
+worst <- attr(ms2, "worst")
+
 # plot the objectives values to visualize trade-offs
 # (note that smaller values are better because these objectives seek to
 # minimize representation shortfalls)
@@ -224,8 +240,17 @@ plot(
   obj_matrix,
   main = "Trade-offs between objectives",
   xlab = "Keystone objective (shortfall)",
-  ylab = "Iconic objective (shortfall)"
+  ylab = "Iconic objective (shortfall)",
+  xlim = range(c(worst[1], best[1])),
+  ylim = range(c(worst[2], best[2]))
 )
+
+# add in dashed lines to show bounds of the outcome space based on
+# the best and worst values
+abline(v = worst[1], col = "grey50", lty = "dashed")
+abline(v = best[1], col = "grey50", lty = "dashed")
+abline(h = worst[2], col = "grey50", lty = "dashed")
+abline(h = best[2], col = "grey50", lty = "dashed")
 \dontshow{\}) # examplesIf}
 }
 \references{

@@ -32,6 +32,14 @@ test_that("two objectives", {
     attr(s, "objective")[1, ],
     c(obj1 = 5, obj2 = 3)
   )
+  expect_equal(
+    attr(s, "best"),
+    c(obj1 = 5.5, obj2 = 5)
+  )
+  expect_equal(
+    attr(s, "worst"),
+    c(obj1 = 0, obj2 = 0)
+  )
 })
 
 test_that("three objectives", {
@@ -59,7 +67,12 @@ test_that("three objectives", {
         add_max_wtd_sum_objective(budget = 3) %>%
         add_binary_decisions()
     ) %>%
-    add_ref_point_approach(verbose = FALSE) %>%
+    # note that the best values are deliberately wrong for testing
+    add_ref_point_approach(
+      best = c(5.49, NA, NA),
+      worst = c(NA, 0.01, NA),
+      verbose = FALSE
+    ) %>%
     add_default_solver(gap = 0, verbose = FALSE)
   # solve problem
   s <- solve(mp, run_checks = FALSE)
@@ -72,6 +85,14 @@ test_that("three objectives", {
   expect_equal(
     attr(s, "objective")[1, ],
     c(obj1 = 5, obj2 = 3, obj3 = 10.5)
+  )
+  expect_equal(
+    attr(s, "best"),
+    c(obj1 = 5.49, obj2 = 5, obj3 = 11.5)
+  )
+  expect_equal(
+    attr(s, "worst"),
+    c(obj1 = 0, obj2 = 0.01, obj3 = 0)
   )
 })
 
@@ -355,18 +376,10 @@ test_that("invalid inputs", {
     add_ref_point_approach(mp, wts, rp, b[-1], w, FALSE, TRUE),
     "length"
   )
-  expect_error(
-    add_ref_point_approach(mp, wts, rp, replace(b, 2, NA), w, FALSE, TRUE),
-    "missing"
-  )
   ## worst
   expect_error(
     add_ref_point_approach(mp, wts, rp, b, w[-1], FALSE, TRUE),
     "length"
-  )
-  expect_error(
-    add_ref_point_approach(mp, wts, rp, b, replace(w, 2, NA), FALSE, TRUE),
-    "missing"
   )
   ## rescale
   expect_error(

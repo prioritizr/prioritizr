@@ -19,7 +19,7 @@ get_crs <- function(x) UseMethod("get_crs")
 
 #' @export
 get_crs.default <- function(x) {
-  cli::cli_abort("{.arg x} is not a recognized class.")
+  cli::cli_abort("{.arg x} is not a recognized class.") # nocov
 }
 
 #' @export

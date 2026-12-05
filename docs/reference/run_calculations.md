@@ -85,10 +85,10 @@ s2 <- system.time({solve(p1); solve(p2); solve(p3)})
 # now lets compare the times
 print(s1) # time spent without running preliminary calculations
 #>    user  system elapsed 
-#>   1.356   0.002   1.359 
+#>   1.412   0.001   1.413 
 print(s2) # time spent after running preliminary calculations
 #>    user  system elapsed 
-#>   1.319   0.001   1.321 
+#>   1.400   0.002   1.402 
 
 # As we can see, we can save time by running the preliminary
 # calculations before making copies of the problem with slightly

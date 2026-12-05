@@ -12,9 +12,9 @@ to solve conservation planning problems. If you encounter any issues
 while following the instructions below, please refer to the [official
 *Gurobi* documentation](https://docs.gurobi.com/). Additionally,
 *Gurobi* provides walk-through video recordings for installing the
-software (for [Linux](https://youtu.be/OYuOKXPJ5PI),
-[macOS](https://youtu.be/dcFstZl5Va4), and
-[Windows](https://youtu.be/z7t0p5J9YcQ)).
+software (for [Linux](https://www.youtube.com/watch?v=OYuOKXPJ5PI),
+[macOS](https://www.youtube.com/watch?v=dcFstZl5Va4), and
+[Windows](https://www.youtube.com/watch?v=z7t0p5J9YcQ)).
 
 ## Obtaining a license
 

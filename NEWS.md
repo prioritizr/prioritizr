@@ -1,3 +1,27 @@
+# prioritizr 9.0.1.3
+
+## Minor improvements and bug fixes
+
+- Fix bug in `add_feature_constraints()` function that resulted in an error when
+  `data` is specified as (i) a list of `matrix()` objects or (ii) a data frame.
+- Update `add_ref_point_approach()` function so that (i) the `best` and `worst`
+  parameters can have missing (`NA`) values when the `best` and `worst` values
+  are not known for some objectives.
+- Update `solve()` function so that it will output the `best` and `worst`
+  computed values when used with the `add_ref_point_approach()` function.
+- Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
+  `add_contiguity_constraints()`,  `add_feature_contiguity_constraints()`,
+  `add_neighbor_constraints()`, `add_neighbor_penalties()`,
+  `add_separation_constraints()`, `add_xor_constraints()`,
+  `eval_asym_connectivity_summary()`, `eval_connectivity_summary()`, and
+  `marxan_connectivity_data_to_matrix()` functions to provide more informative
+  error messages for invalid `data` arguments.
+
+## Documentation updates
+
+- Fix URLs in _Gurobi installation guide_ vignette.
+- Update `add_cplex_solver()` example so that code outputs are shown on website.
+
 # prioritizr 9.0.1.2
 
 ## Notice
@@ -109,7 +133,7 @@
 
 - Update _Publication record_ vignette (#407). Thanks to Wen Wen (\@wwen03) for
   the suggestion.
-- Update `add_gurobi_solver()` and _Gurobi_ installation guide (#404, #405). The
+- Update `add_gurobi_solver()` and _Gurobi installation guide_ (#404, #405). The
   documentation now refers users to the _Gurobi Gives Back_ programme.
   Additionally, the installation guide now provides links to walk-through
   video recordings and platform agnostic _R_ code for installing the _gurobi R_

@@ -203,7 +203,8 @@ methods::setMethod("eval_asym_connectivity_summary",
   methods::signature("GenericConservationProblem", "ANY", "ANY", "data.frame"),
   function(x, solution, zones, data) {
     eval_asym_connectivity_summary(
-      x, solution, zones, marxan_connectivity_data_to_matrix(x, data, FALSE)
+      x, solution, zones,
+      internal_marxan_connectivity_data_to_matrix(x, data, FALSE)
     )
   }
 )

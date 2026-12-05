@@ -38,13 +38,25 @@ NULL
 #'
 #' @param worst `numeric` vector containing objective values that denote
 #' the worst possible performance for each objective.
-#' Note that  values must follow the same order as the problems in `x`.
-#' Defaults to `NULL` such that these values are computed automatically.
+#' Note that values must follow the same order as the problems in `x`.
+#' If the `worst` values are not known for some objectives,
+#' then missing (`NA`) values can be specified for these objectives
+#' so that the values are automatically computed for them.
+#' After generating a solution with the reference point method,
+#' these values can be obtained from the solution (see Examples below).
+#' Defaults to `NULL` such that these values are computed automatically
+#' for all objectives.
 #'
 #' @param best `numeric` vector containing objective values that denote
 #' the best possible performance for each objective.
-#' Note that  values must follow the same order as the problems in `x`.
-#' Defaults to `NULL` such that these values are computed automatically.
+#' Note that values must follow the same order as the problems in `x`.
+#' If the `best` values are not known for some objectives,
+#' then missing (`NA`) values can be specified for these objectives
+#' so that the values are automatically computed for them.
+#' After generating a solution with the reference point method,
+#' these values can be obtained from the solution (see Examples below).
+#' Defaults to `NULL` such that these values are computed automatically
+#' for all objectives.
 #'
 #' @param rescale `logical` indicating if `weights` should be
 #' normalized based on the best and worst objective values
@@ -212,6 +224,10 @@ NULL
 #' # print the objective values
 #' print(obj_matrix)
 #'
+#' # extract the best and worst values for each objective
+#' best <- attr(ms2, "best")
+#' worst <- attr(ms2, "worst")
+#'
 #' # plot the objectives values to visualize trade-offs
 #' # (note that smaller values are better because these objectives seek to
 #' # minimize representation shortfalls)
@@ -219,8 +235,17 @@ NULL
 #'   obj_matrix,
 #'   main = "Trade-offs between objectives",
 #'   xlab = "Keystone objective (shortfall)",
-#'   ylab = "Iconic objective (shortfall)"
+#'   ylab = "Iconic objective (shortfall)",
+#'   xlim = range(c(worst[1], best[1])),
+#'   ylim = range(c(worst[2], best[2]))
 #' )
+#'
+#' # add in dashed lines to show bounds of the outcome space based on
+#' # the best and worst values
+#' abline(v = worst[1], col = "grey50", lty = "dashed")
+#' abline(v = best[1], col = "grey50", lty = "dashed")
+#' abline(h = worst[2], col = "grey50", lty = "dashed")
+#' abline(h = best[2], col = "grey50", lty = "dashed")
 #'
 #' @export
 add_ref_point_approach <- function(x,
@@ -284,14 +309,12 @@ add_ref_point_approach <- function(x,
   if (!is.null(best)) {
     assert(
       is.numeric(best),
-      all_finite(best),
       is_match_of(length(best), number_of_problems(x))
     )
   }
   if (!is.null(worst)) {
     assert(
       is.numeric(worst),
-      all_finite(worst),
       is_match_of(length(worst), number_of_problems(x))
     )
   }
@@ -324,49 +347,46 @@ add_ref_point_approach <- function(x,
           best <- self$get_data("best")
           rescale <- self$get_data("rescale")
           ## if needed, calculate best objective value
-          if (
-            (is.null(best) && isTRUE(rescale)) ||
-            (is.null(best) && is.null(ref_points))
-          ) {
-            best <- vapply(
-              seq_len(n),
-              FUN.VALUE = numeric(1),
-              function(i) {
-                ### set problem with i'th objective and modelsense
-                x$opt$set_modelsense(x$modelsense[[i]])
-                x$opt$set_obj(x$obj[i, ])
-                ### generate solution
-                s <- y$solver$solve(x$opt)
-                assert(
-                  is_valid_raw_solution(s, multiple = FALSE),
-                  call = rlang::expr(solve())
-                )
-                ### calculate objective value
-                sum(s$x * x$obj[i, ])
-              }
-            )
+          if (is.null(best)) {
+            best <- rep(NA_real_, n)
+          }
+          if (anyNA(best)) {
+            idx <- which(is.na(best))
+            best[idx] <- vapply(idx, FUN.VALUE = numeric(1), function(i) {
+              ### set problem with i'th objective and modelsense
+              x$opt$set_modelsense(x$modelsense[[i]])
+              x$opt$set_obj(x$obj[i, ])
+              ### generate solution
+              s <- y$solver$solve(x$opt)
+              assert(
+                is_valid_raw_solution(s, multiple = FALSE),
+                call = rlang::expr(solve())
+              )
+              ### calculate objective value
+              sum(s$x * x$obj[i, ])
+            })
           }
           ## if needed, calculate worst objective value
-          if (is.null(worst) && isTRUE(rescale)) {
-            worst <- vapply(
-              seq_len(n),
-              FUN.VALUE = numeric(1),
-              function(i) {
-                ### set problem with i'th objective and opposite modelsense
-                x$opt$set_modelsense(
-                  ifelse(x$modelsense[[i]] == "min", "max", "min")
-                )
-                x$opt$set_obj(x$obj[i, ])
-                ### generate solution
-                s <- y$solver$solve(x$opt)
-                assert(
-                  is_valid_raw_solution(s, multiple = FALSE),
-                  call = rlang::expr(solve())
-                )
-                ### calculate objective value
-                sum(s$x * x$obj[i, ])
-              }
-            )
+          if (is.null(worst)) {
+            worst <- rep(NA_real_, n)
+          }
+          if (anyNA(worst)) {
+            idx <- which(is.na(worst))
+            worst[idx] <- vapply(idx, FUN.VALUE = numeric(1), function(i) {
+              ### set problem with i'th objective and opposite modelsense
+              x$opt$set_modelsense(
+                ifelse(x$modelsense[[i]] == "min", "max", "min")
+              )
+              x$opt$set_obj(x$obj[i, ])
+              ### generate solution
+              s <- y$solver$solve(x$opt)
+              assert(
+                is_valid_raw_solution(s, multiple = FALSE),
+                call = rlang::expr(solve())
+              )
+              ### calculate objective value
+              sum(s$x * x$obj[i, ])
+            })
           }
           ## store values
           self$set_internal("worst", worst)
@@ -492,6 +512,8 @@ add_ref_point_approach <- function(x,
             cli::cli_progress_done(id = pb)
           }
           ## return solutions
+          attr(sols, "best") <- stats::setNames(best, rownames(x$obj))
+          attr(sols, "worst") <- stats::setNames(worst, rownames(x$obj))
           sols
         }
       )

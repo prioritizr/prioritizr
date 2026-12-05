@@ -110,7 +110,7 @@ For further details on installing this package, please consult the
 }
 
 \examples{
-\dontshow{if (asNamespace("prioritizr")$do_run_example("cplex")) withAutoprint(\{ # examplesIf}
+\dontshow{if (asNamespace("prioritizr")$do_run_example("cplexAPI")) withAutoprint(\{ # examplesIf}
 # load data
 sim_pu_raster <- get_sim_pu_raster()
 sim_features <- get_sim_features()

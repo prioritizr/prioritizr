@@ -14,9 +14,6 @@ conservation.
 ## Usage
 
 ``` r
-# S4 method for class 'ConservationProblem,ANY,data.frame'
-add_feature_contiguity_constraints(x, zones, data)
-
 # S4 method for class 'ConservationProblem,ANY,matrix'
 add_feature_contiguity_constraints(x, zones, data)
 
