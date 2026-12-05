@@ -145,7 +145,6 @@ Other functions for adding solvers:
 ## Examples
 
 ``` r
-if (FALSE) { # asNamespace("prioritizr")$do_run_example("cplex")
 # load data
 sim_pu_raster <- get_sim_pu_raster()
 sim_features <- get_sim_features()
@@ -163,5 +162,4 @@ s <- solve(p)
 
 # plot solution
 plot(s, main = "solution", axes = FALSE)
-}
 ```

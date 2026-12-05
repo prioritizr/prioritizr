@@ -175,7 +175,7 @@ test_that("solve (single zone)", {
   expect_equal(terra::values(s1), terra::values(s2))
 })
 
-test_that("alternative data formats", {
+test_that("alternative data formats (list)", {
   skip_if_not_installed("igraph")
   # create data
   spp1_habitat <- terra::rast(matrix(c(
@@ -225,6 +225,59 @@ test_that("alternative data formats", {
           c("id1","id2", "boundary")
         )
       })
+    )
+  # compile problems
+  o1 <- compile(p1)
+  o2 <- compile(p2)
+  o3 <- compile(p3)
+  # run tests
+  expect_equal(as.list(o1), as.list(o2))
+  expect_equal(as.list(o1), as.list(o3))
+})
+
+test_that("alternative data formats (non-list)", {
+  skip_if_not_installed("igraph")
+  # create data
+  spp1_habitat <- terra::rast(matrix(c(
+    5, 0, 5,
+    0, 0, 0,
+    0, 0, 0), byrow = TRUE, ncol = 3), ext = terra::ext(0, 1, 0, 1))
+  spp2_habitat <- terra::rast(matrix(c(
+    2, 2, 0,
+    0, 0, 0,
+    20, 0, 20), byrow = TRUE, ncol = 3), ext = terra::ext(0, 1, 0, 1))
+  spp_conductance <- terra::rast(matrix(c(
+    1, 1, 1,
+    0, 0, 0,
+    1, 1, 1), byrow = TRUE, ncol = 3), ext = terra::ext(0, 1, 0, 1))
+  cost <- terra::setValues(spp_conductance, 1)
+  features <- c(spp1_habitat, spp2_habitat)
+  names(features) <- make.unique(names(features))
+  cl <- Matrix::drop0(as_Matrix(
+    connectivity_matrix(cost, spp_conductance) > 0.01,
+    "dgCMatrix"
+  ))
+  # create problems
+  p1 <-
+    problem(cost, features) %>%
+    add_min_set_objective() %>%
+    add_absolute_targets(c(6, 30)) %>%
+    add_feature_contiguity_constraints(diag(1), data = cl)
+  p2 <-
+    problem(cost, features) %>%
+    add_min_set_objective() %>%
+    add_absolute_targets(c(6, 30)) %>%
+    add_feature_contiguity_constraints(diag(1), data = as.matrix(cl))
+  p3 <-
+    problem(cost, features) %>%
+    add_min_set_objective() %>%
+    add_absolute_targets(c(6, 30)) %>%
+    add_feature_contiguity_constraints(
+      diag(1),
+      data = stats::setNames(
+        matrix_to_triplet_dataframe(cl),
+        c("id1","id2", "boundary")
+      )
     )
   # compile problems
   o1 <- compile(p1)

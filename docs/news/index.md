@@ -5,8 +5,9 @@
 ### Minor improvements and bug fixes
 
 - Fix bug in `add_feature_constraints()` function that resulted in an
-  error when `data` is a list of
-  [`matrix()`](https://rdrr.io/r/base/matrix.html) objects.
+  error when `data` is specified as (i) a list of
+  [`matrix()`](https://rdrr.io/r/base/matrix.html) objects or (ii) a
+  data frame.
 - Update
   [`add_ref_point_approach()`](https://prioritizr.net/reference/add_ref_point_approach.md)
   function so that (i) the `best` and `worst` parameters can have
@@ -36,6 +37,9 @@
 ### Documentation updates
 
 - Fix URLs in *Gurobi installation guide* vignette.
+- Update
+  [`add_cplex_solver()`](https://prioritizr.net/reference/add_cplex_solver.md)
+  example so that code outputs are shown on website.
 
 ## prioritizr 9.0.1.2
 

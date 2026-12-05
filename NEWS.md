@@ -3,7 +3,7 @@
 ## Minor improvements and bug fixes
 
 - Fix bug in `add_feature_constraints()` function that resulted in an error when
-  `data` is a list of `matrix()` objects.
+  `data` is specified as (i) a list of `matrix()` objects or (ii) a data frame.
 - Update `add_ref_point_approach()` function so that (i) the `best` and `worst`
   parameters can have missing (`NA`) values when the `best` and `worst` values are not known for some objectives.
 - Update `solve()` function so that it will output the `best` and `worst`
@@ -19,6 +19,7 @@
 ## Documentation updates
 
 - Fix URLs in _Gurobi installation guide_ vignette.
+- Update `add_cplex_solver()` example so that code outputs are shown on website.
 
 # prioritizr 9.0.1.2
 

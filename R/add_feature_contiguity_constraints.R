@@ -244,27 +244,10 @@ methods::setGeneric("add_feature_contiguity_constraints",
       is_conservation_problem(x),
       is_inherits(
         data,
-        c("NULL", "dgCMatrix", "matrix", "Matrix", "list")
+        c("NULL", "dgCMatrix", "data.frame", "matrix", "Matrix", "list")
       )
     )
     standardGeneric("add_feature_contiguity_constraints")
-  }
-)
-
-#' @name add_feature_contiguity_constraints
-#' @usage \S4method{add_feature_contiguity_constraints}{ConservationProblem,ANY,data.frame}(x, zones, data)
-#' @rdname add_feature_contiguity_constraints
-methods::setMethod("add_feature_contiguity_constraints",
-  methods::signature("ConservationProblem", "ANY", "data.frame"),
-  function(x, zones, data) {
-    # assert valid arguments
-    assert(
-      is_conservation_problem(x),
-      is_inherits(zones, c("matrix", "Matrix", "list")),
-      is.data.frame(data)
-    )
-    # apply constraints
-    add_feature_contiguity_constraints(x, zones, data)
   }
 )
 
@@ -326,7 +309,7 @@ methods::setMethod("add_feature_contiguity_constraints",
       rownames(zones) <- colnames(zones)
     }
     # format data
-    if (is.list(data)) {
+    if (is.list(data) && !is.data.frame(data)) {
       for (i in seq_along(data)) {
         # assert that element is valid
         assert(
@@ -356,7 +339,7 @@ methods::setMethod("add_feature_contiguity_constraints",
       if (is.matrix(data))
         data <- as_Matrix(data, "dgCMatrix")
       if (is.data.frame(data))
-        data <- internal_marxan_connectivity_data_to_matrix(x, data[[i]], TRUE)
+        data <- internal_marxan_connectivity_data_to_matrix(x, data, TRUE)
       # run checks
       assert(
         all_binary(data),

@@ -802,8 +802,7 @@ Functions for adding constraints to a problem.
   : Add contiguity constraints
 - [`add_cost_constraints()`](https://prioritizr.net/reference/add_cost_constraints.md)
   : Add cost constraints
-- [`add_feature_contiguity_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<data.frame>`*`)`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md)
-  [`add_feature_contiguity_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md)
+- [`add_feature_contiguity_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<matrix>`*`)`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md)
   [`add_feature_contiguity_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`)`](https://prioritizr.net/reference/add_feature_contiguity_constraints.md)
   : Add feature contiguity constraints
 - [`add_linear_constraints(`*`<ConservationProblem>`*`,`*`<ANY>`*`,`*`<ANY>`*`,`*`<character>`*`)`](https://prioritizr.net/reference/add_linear_constraints.md)

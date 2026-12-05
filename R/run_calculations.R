@@ -89,7 +89,7 @@ run_calculations <- function(x) {
     x$objective$calculate(x)
   for (i in seq_along(x$penalties))
     x$penalties[[i]]$calculate(x)
-    for (i in seq_along(x$constraints))
+  for (i in seq_along(x$constraints))
     x$constraints[[i]]$calculate(x)
   invisible(TRUE)
 }
