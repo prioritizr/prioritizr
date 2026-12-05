@@ -5,7 +5,8 @@
 - Fix bug in `add_feature_constraints()` function that resulted in an error when
   `data` is specified as (i) a list of `matrix()` objects or (ii) a data frame.
 - Update `add_ref_point_approach()` function so that (i) the `best` and `worst`
-  parameters can have missing (`NA`) values when the `best` and `worst` values are not known for some objectives.
+  parameters can have missing (`NA`) values when the `best` and `worst` values
+  are not known for some objectives.
 - Update `solve()` function so that it will output the `best` and `worst`
   computed values when used with the `add_ref_point_approach()` function.
 - Update `add_asym_connectivity_penalties()`, `add_connectivity_penalties()`,
