@@ -44,7 +44,7 @@ test_that("list (all relative values)", {
   # compute values in absolute units
   fa <- p$feature_abundances_in_total_units()
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## jung default
   jd_pu <- 0.1
@@ -112,7 +112,7 @@ test_that("list (mixed values)", {
   # compute values in absolute units
   fa <- p$feature_abundances_in_total_units()
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## jung default
   jd_pu <- 0.1

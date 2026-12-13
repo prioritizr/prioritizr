@@ -14,7 +14,8 @@ bool rcpp_apply_max_phylo_objective(SEXP x,
   Rcpp::XPtr<OPTIMIZATIONPROBLEM> ptr = Rcpp::as<Rcpp::XPtr<OPTIMIZATIONPROBLEM>>(x);
   std::size_t A_extra_ncol;
   std::size_t A_extra_nrow;
-  Rcpp::IntegerVector targets_feature = targets_list["feature"];
+  Rcpp::IntegerVector targets_feature =
+    Rcpp::clone<Rcpp::IntegerVector>(targets_list["feature"]) - 1;
   Rcpp::NumericVector targets_value = targets_list["value"];
   Rcpp::CharacterVector targets_sense = targets_list["sense"];
   const std::size_t n_targets = targets_value.size();
@@ -33,7 +34,7 @@ bool rcpp_apply_max_phylo_objective(SEXP x,
   // will contribute no additional benefit
   arma::sp_mat branch_matrix2 = arma::sp_mat(n_targets, n_branches);
   for (std::size_t i = 0; i < n_targets; ++i)
-    branch_matrix2.row(i) = branch_matrix.row(targets_feature[i] - 1);
+    branch_matrix2.row(i) = branch_matrix.row(targets_feature[i]);
   // model rhs
   for (std::size_t i = 0; i < n_targets; ++i)
     ptr->_rhs.push_back(0.0);

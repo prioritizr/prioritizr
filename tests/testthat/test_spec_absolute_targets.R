@@ -7,7 +7,7 @@ test_that("numeric (1)", {
     problem(sim_pu_raster, sim_features) %>%
     add_auto_targets(method = spec_absolute_targets(5))
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   print(p)
   expect_inherits(targets, "tbl_df")
@@ -32,7 +32,7 @@ test_that("numeric (5)", {
     problem(sim_pu_raster, sim_features) %>%
     add_auto_targets(method = spec_absolute_targets(v))
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))

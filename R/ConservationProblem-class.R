@@ -685,6 +685,13 @@ ConservationProblem <- R6::R6Class(
     },
 
     #' @description
+    #' Get planning unit class.
+    #' @return A `character` value.
+    planning_unit_class = function() {
+      class(self$data$cost)[[1]]
+    },
+
+    #' @description
     #' Obtain the planning unit costs.
     #' @return A `numeric` matrix.
     planning_unit_costs = function() {
@@ -692,13 +699,6 @@ ConservationProblem <- R6::R6Class(
       if (!is.Waiver(i)) return(i)
       self$set_planning_unit_costs()
       self$get_data("planning_unit_costs")
-    },
-
-    #' @description
-    #' Get planning unit class.
-    #' @return A `character` value.
-    planning_unit_class = function() {
-      class(self$data$cost)[[1]]
     },
 
     #' @description
@@ -730,54 +730,40 @@ ConservationProblem <- R6::R6Class(
     #' Obtain the number of features.
     #' @return An `integer` value.
     number_of_features = function() {
-      if (inherits(self$data$features, "ZonesCharacter")) {
-        return(length(self$data$features[[1]]))
-      } else if (inherits(self$data$features, "ZonesSpatRaster")) {
-        return(terra::nlyr(self$data$features[[1]]))
-      } else if (inherits(self$data$features, "data.frame")) {
-        return(nrow(self$data$features))
-      } else {
-        # nocov start
-        cli::cli_abort(
-          "$features is not a recognized class", .internal = TRUE
-        )
-        # nocov end
-      }
+      nrow(self$data$rij_matrix[[1]])
     },
 
     #' @description
     #' Obtain the names of the features.
     #' @return A `character` vector.
     feature_names = function() {
-      if (inherits(self$data$features, "Zones")) {
-        return(attr(self$data$features, "feature_names"))
-      } else if (inherits(self$data$features, "data.frame")) {
-        return(as.character(self$data$features$name))
-      } else {
-        # nocov start
-        cli::cli_abort(
-          "$features is not a recognized class", .internal = TRUE
-        )
-        # nocov end
-      }
+      rownames(self$data$rij_matrix[[1]])
     },
 
     #' @description
-    #' Obtain the abundance of the features in the planning units.
+    #' Obtain the units of the features.
+    #' @return A `character` value. Each element corresponds to a different
+    #' feature.
+    feature_units = function() {
+      self$data$feature_units
+    },
+
+    #' @description
+    #' Obtain the abundance of each feature in the planning units for each zone.
     #' @return A `numeric` matrix. Each column corresponds to a different zone
     #' and each row corresponds to a different feature.
-    feature_abundances_in_planning_units = function() {
-      x <- self$get_data("feature_abundances_in_planning_units")
+    feature_zone_abundances = function() {
+      x <- self$get_data("feature_zone_abundances")
       if (!is.Waiver(x)) return(x)
-      self$set_feature_abundances_in_planning_units()
-      self$get_data("feature_abundances_in_planning_units")
+      self$set_feature_zone_abundances()
+      self$get_data("feature_zone_abundances")
     },
 
     #' @description
-    #' Perform calculations to cache the abundance of the features in the
-    #' planning units.
+    #' Perform calculations to cache the abundance of the features
+    #' in the planning units for each zone.
     #' @return Invisible `TRUE`.
-    set_feature_abundances_in_planning_units = function() {
+    set_feature_zone_abundances = function() {
       pu_indices <- self$planning_unit_indices()
       ind <- self$planning_unit_indices_with_finite_costs()
       ind <- lapply(ind, function(x) match(x, pu_indices))
@@ -795,28 +781,29 @@ ConservationProblem <- R6::R6Class(
         out <- matrix(out, ncol = self$number_of_zones())
       colnames(out) <- self$zone_names()
       rownames(out) <- self$feature_names()
-      self$set_data("feature_abundances_in_planning_units", out)
+      self$set_data("feature_zone_abundances", out)
       invisible(TRUE)
     },
 
     #' @description
-    #' Obtain the positive abundance of the features in the planning units.
-    #' Note that this method, unlike `feature_abundances_in_planning_units`,
-    # is only calculated using positive values.
+    #' Obtain the positive abundance of the features in the planning units
+    #' for each zone.
+    #' Note that this method, unlike `$feature_abundances()`,
+    #' is only calculated using positive values.
     #' @return A `numeric` matrix. Each column corresponds to a different zone
     #' and each row corresponds to a different feature.
-    feature_positive_abundances_in_planning_units = function() {
-      x <- self$get_data("feature_positive_abundances_in_planning_units")
+    feature_positive_zone_abundances = function() {
+      x <- self$get_data("feature_positive_zone_abundances")
       if (!is.Waiver(x)) return(x)
-      self$set_feature_positive_abundances_in_planning_units()
-      self$get_data("feature_positive_abundances_in_planning_units")
+      self$set_feature_positive_zone_abundances()
+      self$get_data("feature_positive_zone_abundances")
     },
 
     #' @description
-    #' Perform calculations to cache the positive abundance of the features in
-    #' the planning units.
+    #' Perform calculations to cache the positive abundance of the features
+    #' in the planning units for each zone.
     #' @return Invisible `TRUE`.
-    set_feature_positive_abundances_in_planning_units = function() {
+    set_feature_positive_zone_abundances = function() {
       pu_indices <- self$planning_unit_indices()
       ind <- self$planning_unit_indices_with_finite_costs()
       ind <- lapply(ind, function(x) match(x, pu_indices))
@@ -833,47 +820,65 @@ ConservationProblem <- R6::R6Class(
         out <- matrix(out, ncol = self$number_of_zones())
       colnames(out) <- self$zone_names()
       rownames(out) <- self$feature_names()
-      self$set_data("feature_positive_abundances_in_planning_units", out)
+      self$set_data("feature_positive_zone_abundances", out)
       invisible(TRUE)
     },
 
     #' @description
-    #' Obtain the abundance of the features in the total units.
-    #' @return A `numeric` matrix. Each column corresponds to a different zone
-    #' and each row corresponds to a different feature.
-    feature_abundances_in_total_units = function() {
-      self$data$feature_abundances_in_total_units
-    },
-
-    #' @description
-    #' Obtain the units of the features.
-    #' @return A `character` value. Each element corresponds to a different
+    #' Obtain the overall abundance of the features in the planning units
+    #' across all zones.
+    #' @return A `numeric` vector. Each value corresponds to a different
     #' feature.
-    feature_units = function() {
-      self$data$feature_units
+    feature_overall_abundances = function() {
+      x <- self$get_data("feature_overall_abundances")
+      if (!is.Waiver(x)) return(x)
+      self$set_feature_overall_abundances()
+      self$get_data("feature_overall_abundances")
     },
 
     #' @description
-    #' Obtain the abundance of the features in area-based units of
+    #' Perform calculations to cache the overall abundance of the features
+    #' in the planning units across all zones.
+    #' @return Invisible `TRUE`.
+    set_feature_overall_abundances = function() {
+      if (identical(self$number_of_zones(), 1L)) {
+        out <- Matrix::rowSums(self$data$rij_matrix[[1]])
+      } else {
+        out <- stats::setNames(
+          Matrix::rowSums(
+            rcpp_feature_max_rij_values(
+              self$data$rij_matrix,
+              self$planning_unit_costs()
+            )
+          ),
+          rownames(self$data$rij_matrix[[1]])
+        )
+      }
+      self$set_data("feature_overall_abundances", out)
+      invisible(TRUE)
+    },
+
+    #' @description
+    #' Obtain the overall abundance of the features in area-based units of
     #' \ifelse{html}{\out{km<sup>2</sup>}}{\eqn{km^2}}.
     #' @details Note that if a feature has missing (`NA`) units
     #' then missing values are returned.
-    #' @return A `numeric` matrix. Each column corresponds to a different zone
-    #' and each row corresponds to a different feature.
-    feature_abundances_km2_in_total_units = function() {
-      x <- self$get_data("feature_abundances_km2_in_total_units")
+    #' @return A `numeric` vector. Each value corresponds to a different
+    #' feature.
+    feature_overall_abundances_km2 = function() {
+      x <- self$get_data("feature_overall_abundances_km2")
       if (!is.Waiver(x)) return(x)
-      self$set_feature_abundances_km2_in_total_units()
-      self$get_data("feature_abundances_km2_in_total_units")
+      self$set_feature_overall_abundance_km2()
+      self$get_data("feature_overall_abundances_km2")
     },
 
     #' @description
-    #' Perform calculations to cache the abundance of the features in
+    #' Perform calculations to cache the overall abundance of the features in
     #' area-based units of \ifelse{html}{\out{km<sup>2</sup>}}{\eqn{km^2}}.
     #' @return Invisible `TRUE`.
-    set_feature_abundances_km2_in_total_units = function() {
+    set_feature_overall_abundance_km2 = function() {
       # get total units
-      fa <- self$feature_abundances_in_total_units()
+      fa <- self$feature_overall_abundances()
       # process data depending on feature data format
       ft <- self$get_data("features")
       if (inherits(ft, "ZonesSpatRaster")) {
@@ -913,15 +918,15 @@ ConservationProblem <- R6::R6Class(
         fu <- self$feature_units()
         ## convert values
         out <- fa * NA_real_
-        for (i in seq_len(nrow(out))) {
-          # if fu[[i]] is not NA, then convert it
+        for (i in seq_along(out)) {
+          # if units for i'th feature is not NA, then convert it
           if (!is.na(fu[[i]])) {
-            out[i, ] <- as_km2(fa[i, ], fu[[i]])
+            out[[i]] <- as_km2(fa[[i]], fu[[i]])
           }
         }
       }
       # store result
-      self$set_data("feature_abundances_km2_in_total_units", out)
+      self$set_data("feature_overall_abundances_km2", out)
       invisible(TRUE)
     },
 
@@ -929,9 +934,11 @@ ConservationProblem <- R6::R6Class(
     #' Obtain the representation targets for the features.
     #' @return A [tibble::tibble()] data frame.
     feature_targets = function() {
+      # assert valid arguments
       if (is.Waiver(self$targets))
         cli::cli_abort("Targets have not been specified.", call = NULL)
-      self$targets$output(self)
+      # return targets
+      self$targets$get_targets(self)
     },
 
     #' @description

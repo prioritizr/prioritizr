@@ -787,6 +787,18 @@ BEGIN_RCPP
     return rcpp_result_gen;
 END_RCPP
 }
+// rcpp_feature_max_rij_values
+arma::sp_mat rcpp_feature_max_rij_values(Rcpp::List rij_list, Rcpp::NumericMatrix costs);
+RcppExport SEXP _prioritizr_rcpp_feature_max_rij_values(SEXP rij_listSEXP, SEXP costsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type rij_list(rij_listSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type costs(costsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_feature_max_rij_values(rij_list, costs));
+    return rcpp_result_gen;
+END_RCPP
+}
 // rcpp_ferrier_score
 arma::sp_mat rcpp_ferrier_score(arma::sp_mat& rij, Rcpp::NumericVector& targets, double portfolio_size, arma::sp_mat& out);
 RcppExport SEXP _prioritizr_rcpp_ferrier_score(SEXP rijSEXP, SEXP targetsSEXP, SEXP portfolio_sizeSEXP, SEXP outSEXP) {
@@ -822,6 +834,34 @@ BEGIN_RCPP
     Rcpp::traits::input_parameter< Rcpp::List >::type x(xSEXP);
     Rcpp::traits::input_parameter< std::size_t >::type n_preallocate(n_preallocateSEXP);
     rcpp_result_gen = Rcpp::wrap(rcpp_list_to_matrix_indices(x, n_preallocate));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rcpp_proximity_score
+Rcpp::List rcpp_proximity_score(Rcpp::List rij_list, Rcpp::NumericVector feature_maximums, Rcpp::List targets_list, Rcpp::NumericMatrix status);
+RcppExport SEXP _prioritizr_rcpp_proximity_score(SEXP rij_listSEXP, SEXP feature_maximumsSEXP, SEXP targets_listSEXP, SEXP statusSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type rij_list(rij_listSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericVector >::type feature_maximums(feature_maximumsSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type targets_list(targets_listSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type status(statusSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_proximity_score(rij_list, feature_maximums, targets_list, status));
+    return rcpp_result_gen;
+END_RCPP
+}
+// rcpp_target_maximums_in_planning_units
+Rcpp::NumericVector rcpp_target_maximums_in_planning_units(Rcpp::List rij_list, Rcpp::List targets_list, Rcpp::NumericMatrix costs, const bool has_mandatory_allocation_constraints);
+RcppExport SEXP _prioritizr_rcpp_target_maximums_in_planning_units(SEXP rij_listSEXP, SEXP targets_listSEXP, SEXP costsSEXP, SEXP has_mandatory_allocation_constraintsSEXP) {
+BEGIN_RCPP
+    Rcpp::RObject rcpp_result_gen;
+    Rcpp::RNGScope rcpp_rngScope_gen;
+    Rcpp::traits::input_parameter< Rcpp::List >::type rij_list(rij_listSEXP);
+    Rcpp::traits::input_parameter< Rcpp::List >::type targets_list(targets_listSEXP);
+    Rcpp::traits::input_parameter< Rcpp::NumericMatrix >::type costs(costsSEXP);
+    Rcpp::traits::input_parameter< const bool >::type has_mandatory_allocation_constraints(has_mandatory_allocation_constraintsSEXP);
+    rcpp_result_gen = Rcpp::wrap(rcpp_target_maximums_in_planning_units(rij_list, targets_list, costs, has_mandatory_allocation_constraints));
     return rcpp_result_gen;
 END_RCPP
 }

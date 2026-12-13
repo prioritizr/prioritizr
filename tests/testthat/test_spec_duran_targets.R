@@ -27,7 +27,7 @@ test_that("SpatRaster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## set criteria
   correct_targets <- hist_area * (prob_target^(1 / 0.25))

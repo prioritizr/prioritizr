@@ -25,18 +25,22 @@ bool approx_equal(double x, double y);
 
 // convert object to string
 template<typename T>
-inline std::string num2str(T number, int precision=10) {
+inline std::string num2str(T number, int precision = 10) {
   std::ostringstream ss;
   ss << std::fixed << std::setprecision(precision) << number;
   return(ss.str());
 }
 
-void import_rij(const Rcpp::List&, std::vector<arma::sp_mat>&);
+void import_rij(
+  const Rcpp::List& rij_list,
+  std::vector<arma::sp_mat>& rij,
+  bool transpose = true
+);
 
 void import_connectivity_matrix_list(
-  const Rcpp::List&,
-  std::vector<std::vector<arma::sp_mat>>&,
-  bool
+  const Rcpp::List& in,
+  std::vector<std::vector<arma::sp_mat>>& out,
+  bool full_matrix = true
 );
 
 #endif

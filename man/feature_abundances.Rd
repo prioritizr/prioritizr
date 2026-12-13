@@ -3,71 +3,51 @@
 \name{feature_abundances}
 \alias{feature_abundances}
 \alias{feature_abundances.ConservationProblem}
+\alias{feature_abundances.MultiConservationProblem}
 \title{Feature abundances}
 \usage{
-feature_abundances(x, na.rm)
+feature_abundances(x)
 
 \method{feature_abundances}{ConservationProblem}(x, na.rm = FALSE)
+
+\method{feature_abundances}{MultiConservationProblem}(x, na.rm = FALSE)
 }
 \arguments{
 \item{x}{\code{\link[=problem]{problem()}} object.}
-
-\item{na.rm}{\code{logical} should planning units with missing (\code{NA}) cost
-data be excluded from the abundance calculations? Defaults to \code{FALSE}.}
 }
 \value{
-A \code{\link[tibble:tibble]{tibble::tibble()}} object containing the total amount
-(\code{"absolute_abundance"}) and proportion (\code{"relative_abundance"})
-of the distribution of each feature in the planning units. Here, each
-row contains data that pertain to a particular feature in a particular
-management zone (if multiple zones are present). This object
-contains the following columns.
+A \code{\link[tibble:tibble]{tibble::tibble()}} object describing the feature abundances.
+It contains the following columns.
 
 \describe{
 
-\item{feature}{\code{character} name of the feature.}
-
-\item{zone}{
-\code{character} name of the zone
-(not included if \code{x} has a single management zone).
+\item{problem}{
+\code{character} name of problem. Note that this column
+is only present if \code{x} is a \code{\link[=multi_problem]{multi_problem()}} object.
 }
 
-\item{absolute_abundance}{
-\code{numeric} amount of each feature in the
-planning units. If \code{x} has multiple zones, then this
-column shows how well each feature is represented in a each
-zone.
+\item{feature}{
+\code{character} name of the feature.
 }
 
-\item{relative_abundance}{
-\code{numeric} proportion of the feature's
-distribution in the planning units. If \code{na.rm = FALSE},
-then this column will only contain values equal to one.
-Otherwise, if \code{na.rm = TRUE} and planning
-units with \code{NA} cost data contain non-zero amounts of each feature,
-then this column will contain values between zero and one.
+\item{summary}{
+\code{character} description of the summary statistic.
+The statistic associated with the \code{"overall"} value
+in this column is calculated using all of the zones.
+If \code{x} has multiple management zones, then summary statistics
+are also provided for each zone separately
+(indicated using zone names).
+}
+
+\item{abundance}{
+\code{numeric} abundance value.
 }
 
 }
 }
 \description{
-Calculate the total abundance of each feature found in the planning units
+Obtain the abundance of the features found in the planning units
 of a conservation planning problem.
-}
-\details{
-Planning units can have cost data with finite values
-(e.g., 0.1, 3, 100) and missing (\code{NA}) values.
-This functionality is provided so
-that locations which are not available for protected area acquisition can
-be included when calculating targets for conservation features
-(e.g., when targets are specified using \code{\link[=add_relative_targets]{add_relative_targets()}}).
-If the total amount of each feature in all the planning units is
-required (including the planning units with \code{NA} cost data), then use
-\code{na.rm = FALSE}. However, if
-the planning units with \code{NA} cost data should be
-excluded, then use \code{na.rm = TRUE}.
-For example, \code{na.rm = TRUE} may be useful for calculating the maximum
-feasible target for each feature.
 }
 \examples{
 \dontshow{if (asNamespace("prioritizr")$do_run_example()) withAutoprint(\{ # examplesIf}
@@ -87,84 +67,8 @@ pu <- data.frame(
 # create problem
 p1 <- problem(pu, c("spp1", "spp2"), cost_column = "cost")
 
-# calculate feature abundances; including planning units with NA costs
-a1 <- feature_abundances(p1, na.rm = FALSE) # (default)
-print(a1)
-
-# calculate feature abundances; excluding planning units with NA costs
-a2 <- feature_abundances(p1, na.rm = TRUE)
-print(a2)
-
-# verify correctness of feature abundance calculations
-all.equal(
-  a1$absolute_abundance,
-  c(sum(pu$spp1), sum(pu$spp2, na.rm = TRUE))
-)
-
-all.equal(
-  a1$relative_abundance,
-  c(sum(pu$spp1) / sum(pu$spp1),
-  sum(pu$spp2, na.rm = TRUE) / sum(pu$spp2, na.rm = TRUE))
-)
-
-all.equal(
-  a2$absolute_abundance,
-  c(
-    sum(pu$spp1[!is.na(pu$cost)]),
-    sum(pu$spp2[!is.na(pu$cost)], na.rm = TRUE)
-  )
-)
-
-all.equal(
-  a2$relative_abundance,
-  c(
-    sum(pu$spp1[!is.na(pu$cost)]) / sum(pu$spp1, na.rm = TRUE),
-    sum(pu$spp2[!is.na(pu$cost)], na.rm = TRUE) /
-      sum(pu$spp2, na.rm = TRUE)
-  )
-)
-
-# initialize conservation problem with raster data
-p3 <- problem(sim_pu_raster, sim_features)
-
-# calculate feature abundances; including planning units with NA costs
-a3 <- feature_abundances(p3, na.rm = FALSE) # (default)
-print(a3)
-
-# create problem using total amounts of features in all the planning units
-# (including units with NA cost data)
-p4 <-
-  p3 \%>\%
-  add_min_set_objective() \%>\%
-  add_relative_targets(a3$relative_abundance) \%>\%
-  add_binary_decisions() \%>\%
-  add_default_solver(verbose = FALSE)
-
-# attempt to solve the problem, but we will see that this problem is
-# infeasible because the targets cannot be met using only the planning units
-# with finite cost data
-s4 <- try(solve(p4))
-
-# calculate feature abundances; excluding planning units with NA costs
-a5 <- feature_abundances(p3, na.rm = TRUE)
-print(a5)
-
-# create problem using total amounts of features in the planning units with
-# finite cost data
-p5 <-
-  p3 \%>\%
-  add_min_set_objective() \%>\%
-  add_relative_targets(a5$relative_abundance) \%>\%
-  add_binary_decisions() \%>\%
-  add_default_solver(verbose = FALSE)
-
-# solve the problem
-s5 <- solve(p5)
-
-# plot the solution
-# this solution contains all the planning units with finite cost data
-# (i.e., cost data that do not have NA values)
-plot(s5)
+# calculate feature abundances
+feature_abundances(p)
 \dontshow{\}) # examplesIf}
 }
 \seealso{

@@ -82,19 +82,20 @@ generating solutions.}
     \item \href{#method-ConservationProblem-planning_unit_indices_with_finite_costs}{\code{ConservationProblem$planning_unit_indices_with_finite_costs()}}
     \item \href{#method-ConservationProblem-set_planning_unit_indices_with_finite_costs}{\code{ConservationProblem$set_planning_unit_indices_with_finite_costs()}}
     \item \href{#method-ConservationProblem-number_of_total_units}{\code{ConservationProblem$number_of_total_units()}}
-    \item \href{#method-ConservationProblem-planning_unit_costs}{\code{ConservationProblem$planning_unit_costs()}}
     \item \href{#method-ConservationProblem-planning_unit_class}{\code{ConservationProblem$planning_unit_class()}}
+    \item \href{#method-ConservationProblem-planning_unit_costs}{\code{ConservationProblem$planning_unit_costs()}}
     \item \href{#method-ConservationProblem-set_planning_unit_costs}{\code{ConservationProblem$set_planning_unit_costs()}}
     \item \href{#method-ConservationProblem-number_of_features}{\code{ConservationProblem$number_of_features()}}
     \item \href{#method-ConservationProblem-feature_names}{\code{ConservationProblem$feature_names()}}
-    \item \href{#method-ConservationProblem-feature_abundances_in_planning_units}{\code{ConservationProblem$feature_abundances_in_planning_units()}}
-    \item \href{#method-ConservationProblem-set_feature_abundances_in_planning_units}{\code{ConservationProblem$set_feature_abundances_in_planning_units()}}
-    \item \href{#method-ConservationProblem-feature_positive_abundances_in_planning_units}{\code{ConservationProblem$feature_positive_abundances_in_planning_units()}}
-    \item \href{#method-ConservationProblem-set_feature_positive_abundances_in_planning_units}{\code{ConservationProblem$set_feature_positive_abundances_in_planning_units()}}
-    \item \href{#method-ConservationProblem-feature_abundances_in_total_units}{\code{ConservationProblem$feature_abundances_in_total_units()}}
     \item \href{#method-ConservationProblem-feature_units}{\code{ConservationProblem$feature_units()}}
-    \item \href{#method-ConservationProblem-feature_abundances_km2_in_total_units}{\code{ConservationProblem$feature_abundances_km2_in_total_units()}}
-    \item \href{#method-ConservationProblem-set_feature_abundances_km2_in_total_units}{\code{ConservationProblem$set_feature_abundances_km2_in_total_units()}}
+    \item \href{#method-ConservationProblem-feature_zone_abundances}{\code{ConservationProblem$feature_zone_abundances()}}
+    \item \href{#method-ConservationProblem-set_feature_zone_abundances}{\code{ConservationProblem$set_feature_zone_abundances()}}
+    \item \href{#method-ConservationProblem-feature_positive_zone_abundances}{\code{ConservationProblem$feature_positive_zone_abundances()}}
+    \item \href{#method-ConservationProblem-set_feature_positive_zone_abundances}{\code{ConservationProblem$set_feature_positive_zone_abundances()}}
+    \item \href{#method-ConservationProblem-feature_overall_abundances}{\code{ConservationProblem$feature_overall_abundances()}}
+    \item \href{#method-ConservationProblem-set_feature_overall_abundances}{\code{ConservationProblem$set_feature_overall_abundances()}}
+    \item \href{#method-ConservationProblem-feature_overall_abundances_km2}{\code{ConservationProblem$feature_overall_abundances_km2()}}
+    \item \href{#method-ConservationProblem-set_feature_overall_abundance_km2}{\code{ConservationProblem$set_feature_overall_abundance_km2()}}
     \item \href{#method-ConservationProblem-feature_targets}{\code{ConservationProblem$feature_targets()}}
     \item \href{#method-ConservationProblem-feature_weights}{\code{ConservationProblem$feature_weights()}}
     \item \href{#method-ConservationProblem-has_negative_feature_data}{\code{ConservationProblem$has_negative_feature_data()}}
@@ -384,21 +385,6 @@ missing (\code{NA}) values.
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-planning_unit_costs"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-planning_unit_costs}{}}}
-\subsection{\code{ConservationProblem$planning_unit_costs()}}{
-  Obtain the planning unit costs.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$planning_unit_costs()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    A \code{numeric} matrix.
-  }
-}
-
-\if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ConservationProblem-planning_unit_class"></a>}}
 \if{latex}{\out{\hypertarget{method-ConservationProblem-planning_unit_class}{}}}
 \subsection{\code{ConservationProblem$planning_unit_class()}}{
@@ -410,6 +396,21 @@ missing (\code{NA}) values.
   }
   \subsection{Returns}{
     A \code{character} value.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-planning_unit_costs"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-planning_unit_costs}{}}}
+\subsection{\code{ConservationProblem$planning_unit_costs()}}{
+  Obtain the planning unit costs.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$planning_unit_costs()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A \code{numeric} matrix.
   }
 }
 
@@ -459,87 +460,6 @@ missing (\code{NA}) values.
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-feature_abundances_in_planning_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_abundances_in_planning_units}{}}}
-\subsection{\code{ConservationProblem$feature_abundances_in_planning_units()}}{
-  Obtain the abundance of the features in the planning units.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$feature_abundances_in_planning_units()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    A \code{numeric} matrix. Each column corresponds to a different zone
-and each row corresponds to a different feature.
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-set_feature_abundances_in_planning_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_abundances_in_planning_units}{}}}
-\subsection{\code{ConservationProblem$set_feature_abundances_in_planning_units()}}{
-  Perform calculations to cache the abundance of the features in the
-planning units.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$set_feature_abundances_in_planning_units()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    Invisible \code{TRUE}.
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-feature_positive_abundances_in_planning_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_positive_abundances_in_planning_units}{}}}
-\subsection{\code{ConservationProblem$feature_positive_abundances_in_planning_units()}}{
-  Obtain the positive abundance of the features in the planning units.
-Note that this method, unlike \code{feature_abundances_in_planning_units},
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$feature_positive_abundances_in_planning_units()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    A \code{numeric} matrix. Each column corresponds to a different zone
-and each row corresponds to a different feature.
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-set_feature_positive_abundances_in_planning_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_positive_abundances_in_planning_units}{}}}
-\subsection{\code{ConservationProblem$set_feature_positive_abundances_in_planning_units()}}{
-  Perform calculations to cache the positive abundance of the features in
-the planning units.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$set_feature_positive_abundances_in_planning_units()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    Invisible \code{TRUE}.
-  }
-}
-
-\if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-feature_abundances_in_total_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_abundances_in_total_units}{}}}
-\subsection{\code{ConservationProblem$feature_abundances_in_total_units()}}{
-  Obtain the abundance of the features in the total units.
-  \subsection{Usage}{
-    \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$feature_abundances_in_total_units()}
-    \if{html}{\out{</div>}}
-  }
-  \subsection{Returns}{
-    A \code{numeric} matrix. Each column corresponds to a different zone
-and each row corresponds to a different feature.
-  }
-}
-
-\if{html}{\out{<hr>}}
 \if{html}{\out{<a id="method-ConservationProblem-feature_units"></a>}}
 \if{latex}{\out{\hypertarget{method-ConservationProblem-feature_units}{}}}
 \subsection{\code{ConservationProblem$feature_units()}}{
@@ -556,19 +476,14 @@ feature.
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-feature_abundances_km2_in_total_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_abundances_km2_in_total_units}{}}}
-\subsection{\code{ConservationProblem$feature_abundances_km2_in_total_units()}}{
-  Obtain the abundance of the features in area-based units of
-\ifelse{html}{\out{km<sup>2</sup>}}{\eqn{km^2}}.
+\if{html}{\out{<a id="method-ConservationProblem-feature_zone_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_zone_abundances}{}}}
+\subsection{\code{ConservationProblem$feature_zone_abundances()}}{
+  Obtain the abundance of each feature in the planning units for each zone.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$feature_abundances_km2_in_total_units()}
+    \preformatted{ConservationProblem$feature_zone_abundances()}
     \if{html}{\out{</div>}}
-  }
-  \subsection{Details}{
-    Note that if a feature has missing (\code{NA}) units
-then missing values are returned.
   }
   \subsection{Returns}{
     A \code{numeric} matrix. Each column corresponds to a different zone
@@ -577,14 +492,119 @@ and each row corresponds to a different feature.
 }
 
 \if{html}{\out{<hr>}}
-\if{html}{\out{<a id="method-ConservationProblem-set_feature_abundances_km2_in_total_units"></a>}}
-\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_abundances_km2_in_total_units}{}}}
-\subsection{\code{ConservationProblem$set_feature_abundances_km2_in_total_units()}}{
-  Perform calculations to cache the abundance of the features in
+\if{html}{\out{<a id="method-ConservationProblem-set_feature_zone_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_zone_abundances}{}}}
+\subsection{\code{ConservationProblem$set_feature_zone_abundances()}}{
+  Perform calculations to cache the abundance of the features
+in the planning units for each zone.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$set_feature_zone_abundances()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisible \code{TRUE}.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-feature_positive_zone_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_positive_zone_abundances}{}}}
+\subsection{\code{ConservationProblem$feature_positive_zone_abundances()}}{
+  Obtain the positive abundance of the features in the planning units
+for each zone.
+Note that this method, unlike \verb{$feature_abundances()},
+is only calculated using positive values.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$feature_positive_zone_abundances()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A \code{numeric} matrix. Each column corresponds to a different zone
+and each row corresponds to a different feature.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-set_feature_positive_zone_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_positive_zone_abundances}{}}}
+\subsection{\code{ConservationProblem$set_feature_positive_zone_abundances()}}{
+  Perform calculations to cache the positive abundance of the features
+in the planning units for each zone.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$set_feature_positive_zone_abundances()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisible \code{TRUE}.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-feature_overall_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_overall_abundances}{}}}
+\subsection{\code{ConservationProblem$feature_overall_abundances()}}{
+  Obtain the overall abundance of the features in the planning units
+across all zones.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$feature_overall_abundances()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    A \code{numeric} vector. Each value corresponds to a different
+feature.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-set_feature_overall_abundances"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_overall_abundances}{}}}
+\subsection{\code{ConservationProblem$set_feature_overall_abundances()}}{
+  Perform calculations to cache the ovefall abundance of the features
+in the planning units across all zones.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$set_feature_overall_abundances()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    Invisible \code{TRUE}.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-feature_overall_abundances_km2"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-feature_overall_abundances_km2}{}}}
+\subsection{\code{ConservationProblem$feature_overall_abundances_km2()}}{
+  Obtain the overall abundance of the features in area-based units of
+\ifelse{html}{\out{km<sup>2</sup>}}{\eqn{km^2}}.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{ConservationProblem$feature_overall_abundances_km2()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Details}{
+    Note that if a feature has missing (\code{NA}) units
+then missing values are returned.
+  }
+  \subsection{Returns}{
+    A \code{numeric} vector. Each value corresponds to a different
+feature.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-ConservationProblem-set_feature_overall_abundance_km2"></a>}}
+\if{latex}{\out{\hypertarget{method-ConservationProblem-set_feature_overall_abundance_km2}{}}}
+\subsection{\code{ConservationProblem$set_feature_overall_abundance_km2()}}{
+  Perform calculations to cache the overall abundance of the features in
 area-based units of \ifelse{html}{\out{km<sup>2</sup>}}{\eqn{km^2}}.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
-    \preformatted{ConservationProblem$set_feature_abundances_km2_in_total_units()}
+    \preformatted{ConservationProblem$set_feature_overall_abundance_km2()}
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{

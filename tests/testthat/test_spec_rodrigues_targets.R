@@ -35,7 +35,7 @@ test_that("SpatRaster features", {
     p %>%
     add_auto_targets(method = spec_rodrigues_targets())
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * loglinear_interpolation(fs, 1000, 1, 250000, 0.1)

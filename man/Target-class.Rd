@@ -32,6 +32,7 @@ Other classes:
 \subsection{Public methods}{
   \itemize{
     \item \href{#method-Target-output}{\code{Target$output()}}
+    \item \href{#method-Target-get_targets}{\code{Target$get_targets()}}
     \item \href{#method-Target-clone}{\code{Target$clone()}}
   }
 }
@@ -51,10 +52,32 @@ Other classes:
 \if{html}{\out{<a id="method-Target-output"></a>}}
 \if{latex}{\out{\hypertarget{method-Target-output}{}}}
 \subsection{\code{Target$output()}}{
-  Output the targets.
+  Out the targets.
   \subsection{Usage}{
     \if{html}{\out{<div class="r">}}
     \preformatted{Target$output()}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Returns}{
+    \code{\link[tibble:tibble]{tibble::tibble()}} data frame.
+  }
+}
+
+\if{html}{\out{<hr>}}
+\if{html}{\out{<a id="method-Target-get_targets"></a>}}
+\if{latex}{\out{\hypertarget{method-Target-get_targets}{}}}
+\subsection{\code{Target$get_targets()}}{
+  Get the targets.
+  \subsection{Usage}{
+    \if{html}{\out{<div class="r">}}
+    \preformatted{Target$get_targets(x)}
+    \if{html}{\out{</div>}}
+  }
+  \subsection{Arguments}{
+    \if{html}{\out{<div class="arguments">}}
+    \describe{
+      \item{\code{x}}{\code{\link[=problem]{problem()}} object.}
+    }
     \if{html}{\out{</div>}}
   }
   \subsection{Returns}{

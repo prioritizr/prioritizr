@@ -27,6 +27,7 @@ inst/URLLIST
 pkgdown
 ^\.covrignore$
 ^\.github$
+^\.zed$
 ^codecov\.yml$
 ^\.urlignore$
 ^\.gitattributes$

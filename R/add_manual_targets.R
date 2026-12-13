@@ -397,6 +397,10 @@ methods::setMethod(
             # get targets
             targets <- self$get_data("targets")
             # get targets for optimization
+
+            print("targets")
+            print(targets)
+
             target_optimization_format(x, targets)
           }
         )

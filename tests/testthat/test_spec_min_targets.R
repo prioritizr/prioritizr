@@ -29,7 +29,7 @@ test_that("relative targets", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   correct_targets <- as_km2(
     c(1, 1, 5, 10, 100),
@@ -82,7 +82,7 @@ test_that("absolute targets", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   correct_targets <- c(1, 1, 5, 10, 10)
   # run tests

@@ -221,7 +221,7 @@ methods::setMethod(
     )
     verify(all_positive(targets))
     inf_idx <- which(
-      targets > x$feature_positive_abundances_in_planning_units()
+      targets > x$feature_positive_zone_abundances()
     )
     verify(
       length(inf_idx) == 0,
@@ -292,7 +292,7 @@ methods::setMethod(
     )
     inf_idx <- which(
       as.matrix(x$data$features[, targets, drop = FALSE]) >
-        x$feature_positive_abundances_in_planning_units()
+        x$feature_positive_zone_abundances()
     )
     verify(
       length(inf_idx) == 0,

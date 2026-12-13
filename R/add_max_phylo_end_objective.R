@@ -268,7 +268,7 @@ add_max_phylo_end_objective <- function(x, budget, tree) {
             bm <- branch_matrix(tr)[pos, , drop = FALSE]
             # calculate total abundance of each phylogenetic branch
             ab <- bm * matrix(
-              rowSums(x$feature_abundances_in_total_units(), na.rm = TRUE),
+              x$feature_overall_abundances(),
               ncol = ncol(bm), nrow = nrow(bm), byrow = FALSE
             )
             # multiply branch lengths by endemism
@@ -300,7 +300,7 @@ add_max_phylo_end_objective <- function(x, budget, tree) {
           bm <- branch_matrix(tr)[pos, , drop = FALSE]
           # calculate total abundance of each phylogenetic branch
           ab <- bm * matrix(
-            rowSums(y$feature_abundances_in_total_units(), na.rm = TRUE),
+            x$feature_overall_abundances(),
             ncol = ncol(bm), nrow = nrow(bm), byrow = FALSE
           )
           # multiply branch lengths by endemism

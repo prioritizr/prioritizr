@@ -387,7 +387,7 @@ calc_rule_targets <- function(x,
   data <- data[match(x$feature_names(), data$feature), , drop = FALSE]
 
   # extract abundances
-  fa <- x$feature_abundances_km2_in_total_units()[features, 1]
+  fa <- x$feature_maximums_km2_in_planning_units()[features]
 
   # calculate targets for relevant features
   targets <-

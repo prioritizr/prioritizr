@@ -35,7 +35,7 @@ test_that("SpatRaster features", {
     p %>%
     add_auto_targets(method = spec_watson_targets())
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## calculate targets
   correct_targets <- rep(NA_real_, length(fs))

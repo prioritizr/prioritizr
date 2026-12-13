@@ -3,60 +3,37 @@ NULL
 
 #' Feature abundances
 #'
-#' Calculate the total abundance of each feature found in the planning units
+#' Obtain the abundance of the features found in the planning units
 #' of a conservation planning problem.
 #'
 #' @param x [problem()] object.
 #'
-#' @param na.rm `logical` should planning units with missing (`NA`) cost
-#' data be excluded from the abundance calculations? Defaults to `FALSE`.
-#'
-#' @details
-#' Planning units can have cost data with finite values
-#' (e.g., 0.1, 3, 100) and missing (`NA`) values.
-#' This functionality is provided so
-#' that locations which are not available for protected area acquisition can
-#' be included when calculating targets for conservation features
-#' (e.g., when targets are specified using [add_relative_targets()]).
-#' If the total amount of each feature in all the planning units is
-#' required (including the planning units with `NA` cost data), then use
-#' `na.rm = FALSE`. However, if
-#' the planning units with `NA` cost data should be
-#' excluded, then use `na.rm = TRUE`.
-#' For example, `na.rm = TRUE` may be useful for calculating the maximum
-#' feasible target for each feature.
-#'
 #' @return
-#' A [tibble::tibble()] object containing the total amount
-#' (`"absolute_abundance"`) and proportion (`"relative_abundance"`)
-#' of the distribution of each feature in the planning units. Here, each
-#' row contains data that pertain to a particular feature in a particular
-#' management zone (if multiple zones are present). This object
-#' contains the following columns.
+#' A [tibble::tibble()] object describing the feature abundances.
+#' It contains the following columns.
 #'
 #' \describe{
 #'
-#' \item{feature}{`character` name of the feature.}
-#'
-#' \item{zone}{
-#' `character` name of the zone
-#' (not included if `x` has a single management zone).
+#' \item{problem}{
+#' `character` name of problem. Note that this column
+#' is only present if `x` is a [multi_problem()] object.
 #' }
 #'
-#' \item{absolute_abundance}{
-#' `numeric` amount of each feature in the
-#' planning units. If `x` has multiple zones, then this
-#' column shows how well each feature is represented in a each
-#' zone.
+#' \item{feature}{
+#' `character` name of the feature.
 #' }
 #'
-#' \item{relative_abundance}{
-#' `numeric` proportion of the feature's
-#' distribution in the planning units. If `na.rm = FALSE`,
-#' then this column will only contain values equal to one.
-#' Otherwise, if `na.rm = TRUE` and planning
-#' units with `NA` cost data contain non-zero amounts of each feature,
-#' then this column will contain values between zero and one.
+#' \item{summary}{
+#' `character` description of the summary statistic.
+#' The statistic associated with the `"overall"` value
+#' in this column is calculated using all of the zones.
+#' If `x` has multiple management zones, then summary statistics
+#' are also provided for each zone separately
+#' (indicated using zone names).
+#' }
+#'
+#' \item{abundance}{
+#' `numeric` abundance value.
 #' }
 #'
 #' }
@@ -82,87 +59,11 @@ NULL
 #' # create problem
 #' p1 <- problem(pu, c("spp1", "spp2"), cost_column = "cost")
 #'
-#' # calculate feature abundances; including planning units with NA costs
-#' a1 <- feature_abundances(p1, na.rm = FALSE) # (default)
-#' print(a1)
-#'
-#' # calculate feature abundances; excluding planning units with NA costs
-#' a2 <- feature_abundances(p1, na.rm = TRUE)
-#' print(a2)
-#'
-#' # verify correctness of feature abundance calculations
-#' all.equal(
-#'   a1$absolute_abundance,
-#'   c(sum(pu$spp1), sum(pu$spp2, na.rm = TRUE))
-#' )
-#'
-#' all.equal(
-#'   a1$relative_abundance,
-#'   c(sum(pu$spp1) / sum(pu$spp1),
-#'   sum(pu$spp2, na.rm = TRUE) / sum(pu$spp2, na.rm = TRUE))
-#' )
-#'
-#' all.equal(
-#'   a2$absolute_abundance,
-#'   c(
-#'     sum(pu$spp1[!is.na(pu$cost)]),
-#'     sum(pu$spp2[!is.na(pu$cost)], na.rm = TRUE)
-#'   )
-#' )
-#'
-#' all.equal(
-#'   a2$relative_abundance,
-#'   c(
-#'     sum(pu$spp1[!is.na(pu$cost)]) / sum(pu$spp1, na.rm = TRUE),
-#'     sum(pu$spp2[!is.na(pu$cost)], na.rm = TRUE) /
-#'       sum(pu$spp2, na.rm = TRUE)
-#'   )
-#' )
-#'
-#' # initialize conservation problem with raster data
-#' p3 <- problem(sim_pu_raster, sim_features)
-#'
-#' # calculate feature abundances; including planning units with NA costs
-#' a3 <- feature_abundances(p3, na.rm = FALSE) # (default)
-#' print(a3)
-#'
-#' # create problem using total amounts of features in all the planning units
-#' # (including units with NA cost data)
-#' p4 <-
-#'   p3 %>%
-#'   add_min_set_objective() %>%
-#'   add_relative_targets(a3$relative_abundance) %>%
-#'   add_binary_decisions() %>%
-#'   add_default_solver(verbose = FALSE)
-#'
-#' # attempt to solve the problem, but we will see that this problem is
-#' # infeasible because the targets cannot be met using only the planning units
-#' # with finite cost data
-#' s4 <- try(solve(p4))
-#'
-#' # calculate feature abundances; excluding planning units with NA costs
-#' a5 <- feature_abundances(p3, na.rm = TRUE)
-#' print(a5)
-#'
-#' # create problem using total amounts of features in the planning units with
-#' # finite cost data
-#' p5 <-
-#'   p3 %>%
-#'   add_min_set_objective() %>%
-#'   add_relative_targets(a5$relative_abundance) %>%
-#'   add_binary_decisions() %>%
-#'   add_default_solver(verbose = FALSE)
-#'
-#' # solve the problem
-#' s5 <- solve(p5)
-#'
-#' # plot the solution
-#' # this solution contains all the planning units with finite cost data
-#' # (i.e., cost data that do not have NA values)
-#' plot(s5)
+#' # calculate feature abundances
+#' feature_abundances(p)
 #'
 #' @export
-feature_abundances <- function(x, na.rm) {
+feature_abundances <- function(x) {
   assert_required(x)
   UseMethod("feature_abundances")
 }
@@ -174,28 +75,47 @@ feature_abundances <- function(x, na.rm) {
 #' @export
 feature_abundances.ConservationProblem <- function(x, na.rm = FALSE) {
   # assert that arguments are valid
-  assert_required(na.rm)
-  assert(
-    is_conservation_problem(x),
-    assertthat::is.flag(na.rm),
-    assertthat::noNA(na.rm)
-  )
-  # calculate feature abundances
-  total <- x$feature_abundances_in_total_units()
-  if (na.rm) {
-    out <- x$feature_abundances_in_planning_units()
-  } else {
-    out <- total
-  }
-  # format output
+  assert(is_conservation_problem(x))
+  # prepare output
   out <- tibble::tibble(
-    feature = rep(feature_names(x), number_of_zones(x)),
-    zone = rep(zone_names(x), each = number_of_features(x)),
-    absolute_abundance = c(out),
-    relative_abundance = c(out) / c(total)
+    feature = feature_names(x),
+    summary = "overall",
+    abundance = x$feature_overall_abundances()
   )
-  if (number_of_zones(x) == 1)
-    out <- out[, -2, drop = FALSE]
-  # return output
+  # if needed, add rows for zone specific abundances
+  if (number_of_zones(x) > 1L) {
+    out <- tibble::as_tibble(
+      rbind(
+        out,
+        tibble::tibble(
+          feature = rep(feature_names(x), number_of_zones(x)),
+          summary = rep(zone_names(x), each = number_of_features(x)),
+          abundance = c(x$feature_zone_abundances())
+        )
+      )
+    )
+  }
+  # return result
   out
+}
+
+#' @rdname feature_abundances
+#'
+#' @method feature_abundances MultiConservationProblem
+#'
+#' @export
+feature_abundances.MultiConservationProblem <- function(x, na.rm = FALSE) {
+  # assert that arguments are valid
+  assert(is_multi_conservation_problem(x))
+  # prepare result
+  out <- do.call(
+    rbind,
+    lapply(seq_along(x$problems), function(i) {
+      out <- feature_abundances.ConservationProblem(x$problems[[i]])
+      out$problem <- x$problem_names()[[i]]
+      out
+    })
+  )
+  # return result
+  out[, c("problem", "feature", "summary", "abundance"), drop = FALSE]
 }

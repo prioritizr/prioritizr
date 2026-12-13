@@ -1,12 +1,20 @@
 #include "functions.h"
 
 // import rij matrix
-void import_rij(const Rcpp::List& rij_list, std::vector<arma::sp_mat>& rij) {
+void import_rij(
+  const Rcpp::List& rij_list,
+  std::vector<arma::sp_mat>& rij,
+  bool transpose
+) {
   arma::sp_mat m;
   rij.resize(rij_list.size());
   for (std::size_t i = 0; i < static_cast<std::size_t>(rij_list.size()); ++i) {
-    m = Rcpp::as<arma::sp_mat>(rij_list[i]);
-    rij[i] = m.t();
+    if (transpose) {
+      m = Rcpp::as<arma::sp_mat>(rij_list[i]);
+      rij[i] = m.t();
+    } else {
+      rij[i] = Rcpp::as<arma::sp_mat>(rij_list[i]);
+    }
   }
   return;
 }
@@ -15,7 +23,7 @@ void import_rij(const Rcpp::List& rij_list, std::vector<arma::sp_mat>& rij) {
 void import_connectivity_matrix_list(
   const Rcpp::List& in,
   std::vector<std::vector<arma::sp_mat>>& out,
-  bool full_matrix = true) {
+  bool full_matrix) {
   // initialize
   std::size_t n = in.size();
   out.resize(n);

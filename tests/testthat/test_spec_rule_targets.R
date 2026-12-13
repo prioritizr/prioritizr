@@ -39,7 +39,7 @@ test_that("SpatRaster feature data", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## calculate relative targets
   correct_targets <- rowSums(

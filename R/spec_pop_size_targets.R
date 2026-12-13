@@ -328,7 +328,7 @@ calc_pop_size_targets <- function(x, features, pop_size_targets,
 
   # return targets
   calc_n_individuals_targets(
-    x = c(x$feature_abundances_km2_in_total_units()[features, 1]),
+    x = x$feature_maximums_km2_in_planning_units()[features],
     pop_size_targets = pop_size_targets[features],
     pop_density_km2 = as_per_km2(
       pop_density[features],

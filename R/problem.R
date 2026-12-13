@@ -578,28 +578,12 @@ methods::setMethod(
       }
     )
     names(rij) <- zone_names(features)
-    # calculate feature abundances in total units
-    fatu <- vapply(
-      features,
-      function(x) terra::global(x, "sum", na.rm = TRUE)[[1]],
-      numeric(number_of_features(features))
-    )
-    if (!is.matrix(fatu)) {
-      fatu <- matrix(
-        fatu,
-        ncol = number_of_zones(features),
-        nrow = number_of_features(features)
-      )
-    }
-    colnames(fatu) <- zone_names(features)
-    rownames(fatu) <- feature_names(features)
     # create ConservationProblem object
     conservation_problem(
       data = list(
         cost = x,
         features = features,
         rij_matrix = rij,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         is_ids_equivalent_to_indices = TRUE
       )
@@ -705,17 +689,6 @@ methods::setMethod(
       methods::as(r, "sparseMatrix")
     })
     names(rij) <- zone_names(features)
-    # calculate feature abundances in total units
-    fatu <- colSums(
-      x[, unlist(as.list(features)), drop = FALSE],
-      na.rm = TRUE
-    )
-    fatu <- matrix(
-      fatu,
-      ncol = number_of_zones(features),
-      nrow = number_of_features(features),
-      dimnames = list(feature_names(features), zone_names(features))
-    )
     # create ConservationProblem object
     conservation_problem(
       data = list(
@@ -723,7 +696,6 @@ methods::setMethod(
         features = features,
         cost_column = cost_column,
         rij_matrix = rij,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         total_unit_ids = x$id,
         is_ids_equivalent_to_indices = FALSE,
@@ -827,16 +799,6 @@ methods::setMethod(
     # standardize zone and feature ids
     rij$species <- match(rij$species, features$id)
     rij$zone <- match(rij$zone, zones$id)
-    # calculate feature abundances in total units
-    fatu <- Matrix::sparseMatrix(
-      x = rij$amount,
-      i = rij$species,
-      j = rij$zone,
-      use.last.ij = FALSE,
-      dims = c(nrow(features), nrow(zones)),
-      dimnames = list(as.character(features$name), as.character(zones$name))
-    )
-    fatu <- as.matrix(fatu)
     # standardize planning unit ids
     idx <- planning_unit_indices(x, cost_column)
     rij$pu <- match(rij$pu, x$id[idx])
@@ -862,7 +824,6 @@ methods::setMethod(
         features = features,
         cost_column = cost_column,
         rij_matrix = rij,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         total_unit_ids = x$id,
         is_ids_equivalent_to_indices = FALSE,
@@ -986,15 +947,6 @@ methods::setMethod(
     # add names to rij_matrix if missing
     if (is.null(names(rij_matrix)))
       names(rij_matrix) <- as.character(seq_along(rij_matrix))
-    # calculate feature abundances in total units
-    fatu <- vapply(
-      rij_matrix, Matrix::rowSums, numeric(nrow(rij_matrix[[1]])), na.rm = TRUE
-    )
-    if (!is.matrix(fatu)) {
-      fatu <- matrix(fatu, nrow = nrow(features), ncol = length(rij_matrix))
-    }
-    rownames(fatu) <- as.character(features$name)
-    colnames(fatu) <- names(rij_matrix)
     # check if the rij matrix data need to be processed
     # if we don't need to process the data, then we want to avoid doing this
     # to reduce memory consumption
@@ -1021,7 +973,6 @@ methods::setMethod(
         cost = x,
         features = features,
         rij_matrix = rij_matrix,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         is_ids_equivalent_to_indices = TRUE,
         feature_units = feature_units
@@ -1095,31 +1046,17 @@ methods::setMethod(
       verify(any_nonzero(features))
       verify(any_nonNA(features))
     }
-    # compute rij matrix including non-planning unit cells
-    rij <- rij_matrix(x, terra::rast(as.list(features)))
+    # compute rij matrix
+    idx <- planning_unit_indices(x, cost_column)
+    rij <- rij_matrix(x, terra::rast(as.list(features)))[, idx, drop = FALSE]
     rij <- lapply(seq_len(number_of_zones(features)), function(i) {
-      idx <- ((i - 1) * number_of_features(features)) +
+      idx <-
+        ((i - 1) * number_of_features(features)) +
         seq_len(number_of_features(features))
       m <- rij[idx, , drop = FALSE]
       rownames(m) <- feature_names(features)
       m
     })
-    # calculate feature abundances in total units
-    fatu <- vapply(
-      rij, Matrix::rowSums, numeric(number_of_features(features)), na.rm = TRUE
-    )
-    if (!is.matrix(fatu)) {
-      fatu <- matrix(
-        fatu,
-        nrow = number_of_features(features),
-        ncol = number_of_zones(features)
-      )
-    }
-    rownames(fatu) <- feature_names(features)
-    colnames(fatu) <- zone_names(features)
-    # create rij matrix
-    idx <- planning_unit_indices(x, cost_column)
-    rij <- lapply(rij, function(x) x[, idx, drop = FALSE])
     names(rij) <- zone_names(features)
     # create ConservationProblem object
     conservation_problem(
@@ -1128,7 +1065,6 @@ methods::setMethod(
         features = features,
         cost_column = cost_column,
         rij_matrix = rij,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         is_ids_equivalent_to_indices = TRUE
       )
@@ -1250,17 +1186,6 @@ methods::setMethod(
       methods::as(r, "sparseMatrix")
     })
     names(rij) <- zone_names(features)
-    # calculate feature abundances in total units
-    fatu <- colSums(
-      sf::st_drop_geometry(x)[, unlist(as.list(features)), drop = FALSE],
-      na.rm = TRUE
-    )
-    fatu <- matrix(
-      fatu,
-      ncol = number_of_zones(features),
-      nrow = number_of_features(features),
-      dimnames = list(feature_names(features), zone_names(features))
-    )
     # create ConservationProblem object
     conservation_problem(
       data = list(
@@ -1268,7 +1193,6 @@ methods::setMethod(
         features = features,
         cost_column = cost_column,
         rij_matrix = rij,
-        feature_abundances_in_total_units = fatu,
         planning_unit_indices = idx,
         is_ids_equivalent_to_indices = TRUE,
         feature_units = feature_units

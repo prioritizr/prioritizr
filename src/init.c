@@ -42,6 +42,7 @@ extern SEXP _prioritizr_rcpp_compile_multi_obj_problem(SEXP);
 extern SEXP _prioritizr_rcpp_connectivity(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_convert_ref_point_method(SEXP, SEXP, SEXP, SEXP, SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_copy_optimization_problem(SEXP);
+extern SEXP _prioritizr_rcpp_feature_max_rij_values(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_ferrier_score(SEXP, SEXP, SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_forbid_solution(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_get_optimization_problem_A(SEXP);
@@ -66,12 +67,14 @@ extern SEXP _prioritizr_rcpp_list_to_matrix_indices(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_new_optimization_problem(SEXP, SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_optimization_problem_as_list(SEXP);
 extern SEXP _prioritizr_rcpp_predefined_optimization_problem(SEXP);
+extern SEXP _prioritizr_rcpp_proximity_score(SEXP, SEXP, SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_remove_optimization_problem_last_linear_constraint(SEXP);
 extern SEXP _prioritizr_rcpp_set_optimization_problem_lb(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_set_optimization_problem_modelsense(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_set_optimization_problem_obj(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_set_optimization_problem_shuffled(SEXP, SEXP);
 extern SEXP _prioritizr_rcpp_set_optimization_problem_ub(SEXP, SEXP);
+extern SEXP _prioritizr_rcpp_target_maximums_in_planning_units(SEXP, SEXP, SEXP, SEXP);
 
 static const R_CallMethodDef CallEntries[] = {
     {"_prioritizr_rcpp_absolute_amount_held_by_solution",                   (DL_FUNC) &_prioritizr_rcpp_absolute_amount_held_by_solution,                   3},
@@ -108,6 +111,7 @@ static const R_CallMethodDef CallEntries[] = {
     {"_prioritizr_rcpp_connectivity",                                       (DL_FUNC) &_prioritizr_rcpp_connectivity,                                       2},
     {"_prioritizr_rcpp_convert_ref_point_method",                           (DL_FUNC) &_prioritizr_rcpp_convert_ref_point_method,                           6},
     {"_prioritizr_rcpp_copy_optimization_problem",                          (DL_FUNC) &_prioritizr_rcpp_copy_optimization_problem,                          1},
+    {"_prioritizr_rcpp_feature_max_rij_values",                             (DL_FUNC) &_prioritizr_rcpp_feature_max_rij_values,                             2},
     {"_prioritizr_rcpp_ferrier_score",                                      (DL_FUNC) &_prioritizr_rcpp_ferrier_score,                                      4},
     {"_prioritizr_rcpp_forbid_solution",                                    (DL_FUNC) &_prioritizr_rcpp_forbid_solution,                                    2},
     {"_prioritizr_rcpp_get_optimization_problem_A",                         (DL_FUNC) &_prioritizr_rcpp_get_optimization_problem_A,                         1},
@@ -132,12 +136,14 @@ static const R_CallMethodDef CallEntries[] = {
     {"_prioritizr_rcpp_new_optimization_problem",                           (DL_FUNC) &_prioritizr_rcpp_new_optimization_problem,                           3},
     {"_prioritizr_rcpp_optimization_problem_as_list",                       (DL_FUNC) &_prioritizr_rcpp_optimization_problem_as_list,                       1},
     {"_prioritizr_rcpp_predefined_optimization_problem",                    (DL_FUNC) &_prioritizr_rcpp_predefined_optimization_problem,                    1},
+    {"_prioritizr_rcpp_proximity_score",                                    (DL_FUNC) &_prioritizr_rcpp_proximity_score,                                    4},
     {"_prioritizr_rcpp_remove_optimization_problem_last_linear_constraint", (DL_FUNC) &_prioritizr_rcpp_remove_optimization_problem_last_linear_constraint, 1},
     {"_prioritizr_rcpp_set_optimization_problem_lb",                        (DL_FUNC) &_prioritizr_rcpp_set_optimization_problem_lb,                        2},
     {"_prioritizr_rcpp_set_optimization_problem_modelsense",                (DL_FUNC) &_prioritizr_rcpp_set_optimization_problem_modelsense,                2},
     {"_prioritizr_rcpp_set_optimization_problem_obj",                       (DL_FUNC) &_prioritizr_rcpp_set_optimization_problem_obj,                       2},
     {"_prioritizr_rcpp_set_optimization_problem_shuffled",                  (DL_FUNC) &_prioritizr_rcpp_set_optimization_problem_shuffled,                  2},
     {"_prioritizr_rcpp_set_optimization_problem_ub",                        (DL_FUNC) &_prioritizr_rcpp_set_optimization_problem_ub,                        2},
+    {"_prioritizr_rcpp_target_maximums_in_planning_units",                  (DL_FUNC) &_prioritizr_rcpp_target_maximums_in_planning_units,                  4},
     {NULL, NULL, 0}
 };
 

@@ -155,22 +155,29 @@ internal_eval_rare_richness_importance <- function(x, status, rescale,
   # extract indices for solution
   indices <- which(status > 1e-10)
   # calculate rarity weighted richness for each selected planning unit
-  rs <- x$feature_abundances_in_total_units()
+  ## calculate maximum rij value for each feature
   m <- matrix(
     apply(x$data$rij_matrix[[1]], 1, max, na.rm = TRUE),
-    nrow = nrow(rs),
+    nrow = length(rs),
     ncol = length(indices),
     byrow = FALSE
   )
+  ## subset data to include only planning unit values
   out <- x$data$rij_matrix[[1]][, indices, drop = FALSE]
-  ## account for divide by zero issues result in NaNs
-  out <- (out / m)
+  ## standarize feature rij values according to maximum individual rij value
+  out <- out / m
   out[!is.finite(out)] <- 0
-  ## account for divide by zero issues result in NaNs
-  out <- out / rs[, rep.int(1, ncol(out)), drop = FALSE]
+  ## standardize feature rij values according to maxmimum possible held value
+  out <-
+    out /
+    matrix(
+      x$feature_overall_abundances(),
+      ncol = ncol(out), nrow = nrow(out)
+    )
   out[!is.finite(out)] <- 0
+  ## calulculate overall value across all features
   out <- Matrix::colSums(out)
-  # rescale values if specified
+  # if needed, rescale values
   if (rescale) {
     rescale_ind <- is.finite(out) & (abs(out) > 1e-10)
     out[rescale_ind] <- rescale(out[rescale_ind], to = c(0.01, 1))

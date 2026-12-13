@@ -32,7 +32,7 @@ test_that("SpatRaster features (linear)", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * linear_interpolation(fs, 3000, 0.4, 5000, 0.1)
@@ -94,7 +94,7 @@ test_that("SpatRaster features (loglinear)", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * loglinear_interpolation(fs, 3000, 0.4, 5000, 0.1)
@@ -160,7 +160,7 @@ test_that("non-raster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * linear_interpolation(fs, 40, 0.4, 55, 0.1)

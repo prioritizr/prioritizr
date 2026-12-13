@@ -137,7 +137,7 @@ TargetMethod <- R6::R6Class(
       )
       # return targets expressed as km2
       self$calculate_relative_targets(x = x, features = features, call = call) *
-      unname(c(x$feature_abundances_km2_in_total_units()[features, 1]))
+      unname(c(x$feature_maximums_km2_in_planning_units()[features]))
     },
 
     #' @description
@@ -160,7 +160,7 @@ TargetMethod <- R6::R6Class(
       if (identical(self$type, "absolute")) {
          out <-
            out /
-           unname(c(x$feature_abundances_in_total_units()[features, 1]))
+           unname(c(x$feature_overall_abundances()[features]))
       }
       # return target values
       out
@@ -187,7 +187,7 @@ TargetMethod <- R6::R6Class(
       if (identical(self$type, "relative")) {
          out <-
            out *
-           unname(c(x$feature_abundances_in_total_units()[features, 1]))
+           unname(c(x$feature_overall_abundances()[features]))
       }
       # return target values
       out

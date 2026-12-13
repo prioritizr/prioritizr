@@ -151,7 +151,7 @@ calc_area_targets <- function(x, features, targets, area_units,
   area_units <- area_units[features]
 
   # extract abundances
-  fa <- x$feature_abundances_km2_in_total_units()[features, 1]
+  fa <- x$feature_maximums_km2_in_planning_units()[features]
 
   # calculate targets as km^2
   targets <- as_km2(targets, area_units)

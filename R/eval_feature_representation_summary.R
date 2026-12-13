@@ -31,13 +31,16 @@ NULL
 #' The statistics associated with the `"overall"` value
 #' in this column are calculated using all planning unit values.
 #' If `x` has multiple management zones, this means
-#' that all calculations are completed by summing together
-#' all planning unit values across all zones. For example, if there are
-#' two zones, a single planning unit, and a feature has a value of one
-#' in the single planning unit for both zones, then `total_amount` will
-#' contain a value of two (even though it would not be possible to
-#' to achieve a value of two because the planning unit could not
-#' simultaneously be allocated to both zones).
+#' that all calculations are completed based on the maximum
+#' possible value that could be acheived across all zones.
+#' For example, let us pretend that there are two zones (1 and 2), a two
+#' planning units (A and B), and a feature has
+#' (i) a value of one for planning unit A in zone 1,
+#' (ii) a value of two for planning unit B in zone 1,
+#' (iii) a value of three for planning unit A in zone 2, and
+#' (iv)  a value of one for planning unit B in zone 2.
+#' Given this, `total_amount` will contain a value of five (because the maximum
+#' values for planning units A and B across all zones are 3 and 2 respectively).
 #' Additionally, if `x` has multiple management zones,
 #' then summary statistics are also provided for each zone separately
 #' (indicated using zone names).
@@ -49,9 +52,11 @@ NULL
 #' `numeric` total amount of each feature available
 #' in the entire conservation planning problem
 #' (not just planning units selected within the solution).
-#' It is calculated as the sum of the feature data,
+#' It is calculated as the maximum possible value for the feature data
 #' supplied when creating a [problem()] object
-#' (e.g., presence/absence values).
+#' (e.g., presence/absence values), and considering which planning
+#' units could be potentially allocated to each zone (per which
+#' planning units have `NA` values).
 #' }
 #'
 #' \item{absolute_held}{
@@ -311,7 +316,8 @@ eval_feature_representation_summary.MultiConservationProblem <- function(
 
 internal_eval_feature_representation_summary <- function(x, solution) {
   # calculate amount of each feature in each planning unit
-  total <- x$feature_abundances_in_total_units()
+  total <- x$feature_zone_abundances()
+  maxs <- x$feature_overall_abundances()
   held <- vapply(
     seq_len(x$number_of_zones()),
     FUN.VALUE = numeric(nrow(x$data$rij_matrix[[1]])),
@@ -337,7 +343,7 @@ internal_eval_feature_representation_summary <- function(x, solution) {
       relative_held = unname(c(held / total))
     )
   } else {
-    total <- c(Matrix::rowSums(total), c(total))
+    total <- c(maxs, c(total))
     held <- c(Matrix::rowSums(held), c(held))
     out <- tibble::tibble(
       summary = rep(

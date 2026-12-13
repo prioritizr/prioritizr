@@ -304,7 +304,7 @@ calc_wilson_targets <- function(x, features,
 
   # return targets
   calc_n_individuals_targets(
-    x = c(x$feature_abundances_km2_in_total_units()[features, 1]),
+    x = c(x$feature_maximums_km2_in_planning_units()[features]),
     pop_size_targets = pop_size_targets,
     pop_density_km2 = as_per_km2(pop_density, density_units),
     cap_absolute_target = as_km2(cap_area_target, area_units),

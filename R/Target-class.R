@@ -22,12 +22,25 @@ Target <- R6::R6Class(
   public = list(
 
     #' @description
-    #' Output the targets.
+    #' Out the targets.
     #' @return [tibble::tibble()] data frame.
     output = function() {
       # nocov start
       cli::cli_abort("No defined $output method.", .internal = TRUE)
       # nocov end
+    },
+
+    #' @description
+    #' Get the targets.
+    #' @param x [problem()] object.
+    #' @return [tibble::tibble()] data frame.
+    get_targets = function(x) {
+      d <- self$get_internal("computed_targets")
+      if (is.Waiver(d)) {
+        d <- self$output(x)
+        self$set_internal("computed_targets", d)
+      }
+      d
     }
   )
 )

@@ -28,7 +28,7 @@ test_that("SpatRaster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   targets
   # calculate correct targets
   ## run interpolation with relative targets

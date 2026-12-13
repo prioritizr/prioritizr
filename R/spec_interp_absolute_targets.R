@@ -380,7 +380,7 @@ calc_interp_absolute_targets <- function(x, features,
 
   # calculate targets
   calc_interp_targets(
-    x = c(x$feature_abundances_in_total_units()[features, 1]),
+    x = x$feature_overall_abundances()[features],
     rare_absolute_threshold = rare_absolute_threshold,
     rare_relative_target = rare_relative_target,
     rare_absolute_target = rare_absolute_target,

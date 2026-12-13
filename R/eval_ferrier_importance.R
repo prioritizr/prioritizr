@@ -171,43 +171,8 @@ eval_ferrier_importance <- function(x, solution) {
   status <- planning_unit_solution_status(x, solution)
   # calculate replacement costs
   v <- internal_eval_ferrier_importance(x, status, rescale)
-  # prepare formatted values
-  nms <- names(v)
-  if (inherits(x$data$cost, "SpatRaster")) {
-    out <- stats::setNames(
-      terra::rast(planning_unit_solution_format(x, v)),
-      nms
-    )
-  } else if (inherits(x$data$cost, "matrix")) {
-    out <- do.call(cbind, planning_unit_solution_format(x, v))
-    colnames(out) <- nms
-  } else if (inherits(x$data$cost, "sf")) {
-    out <- lapply(seq_along(v), function(i) {
-      planning_unit_solution_format(x, v[[i]], matrix(1))
-    })
-    out <- tibble::as_tibble(
-      stats::setNames(
-        as.data.frame(do.call(cbind, out)),
-        nms
-      )
-    )
-    out$geometry <- sf::st_geometry(x$data$cost)
-    out <- sf::st_sf(out, crs = sf::st_crs(x$data$cost))
-  } else if (inherits(x$data$cost, "data.frame")) {
-    out <- planning_unit_solution_format(
-      x, v, prefix = seq_along(v), append = FALSE
-    )
-    out <- tibble::as_tibble(
-      stats::setNames(
-        as.data.frame(do.call(cbind, out)),
-        nms
-      )
-    )
-  } else {
-    cli::cli_abort("Data not recognized.", .internal = TRUE) # nocov
-  }
   # return result
-  out
+  planning_unit_data_format(x, v, solution, prefix = colnames(v))
 }
 
 internal_eval_ferrier_importance <- function(x, status,
@@ -276,13 +241,8 @@ internal_eval_ferrier_importance <- function(x, status,
   # extract selected planning units
   s <- s[, indices, drop = FALSE]
   # calculate totals
-  s <- cbind(Matrix::t(s), Matrix::colSums(s))
-  as.matrix(s)
-  # convert to solution status format
-  stats::setNames(
-    lapply(seq_len(ncol(s)), function(i) {
-      convert_raw_solution_to_solution_status(x, s[, i], indices)
-    }),
-    c(x$feature_names(), "total")
-  )
+  s <- as.matrix(cbind(Matrix::t(s), Matrix::colSums(s)))
+  # return result
+  colnames(s) <- c(x$feature_names(), "total")
+  s
 }

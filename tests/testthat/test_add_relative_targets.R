@@ -7,7 +7,7 @@ test_that("numeric(1) (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_relative_targets(0.1)
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   print(p)
   expect_inherits(targets, "tbl_df")
@@ -31,7 +31,7 @@ test_that("numeric(5) (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_relative_targets(seq(0.1, 0.6, length.out = 5))
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -60,7 +60,7 @@ test_that("matrix (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_relative_targets(matrix(seq(0.1, 0.6, length.out = 5), ncol = 1))
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -88,7 +88,7 @@ test_that("character (single zone)", {
     problem(pu, species, rij, "cost") %>%
     add_relative_targets("target")
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -144,7 +144,7 @@ test_that("matrix (multiple zones)", {
     problem(sim_zones_pu_raster, sim_zones_features) %>%
     add_relative_targets(m)
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -194,7 +194,7 @@ test_that("character (multiple zones)", {
     problem(pu, species, rij, c("cost_1", "cost_2"), zone) %>%
     add_relative_targets(c("target_1", "target_2"))
   # calculate relative targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))

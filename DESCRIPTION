@@ -209,8 +209,9 @@ Collate:
     'eval_ferrier_importance.R'
     'eval_n_summary.R'
     'eval_objective_summary.R'
-    'solve.R'
     'problem.R'
+    'eval_proximity_importance.R'
+    'solve.R'
     'eval_rank_importance.R'
     'eval_rare_richness_importance.R'
     'planning_unit_solution_format.R'
@@ -238,6 +239,7 @@ Collate:
     'optimization_problem.R'
     'package.R'
     'penalties.R'
+    'planning_unit_data_format.R'
     'planning_unit_indices.R'
     'planning_unit_solution_status.R'
     'portfolios.R'
@@ -321,4 +323,4 @@ Remotes:
   dirkschumacher/rcbc,
   cran/cplexAPI,
   bioc::lpsymphony
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.2

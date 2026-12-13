@@ -7,7 +7,7 @@ test_that("numeric(1) (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_absolute_targets(5)
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   print(p)
   expect_inherits(targets, "tbl_df")
@@ -31,7 +31,7 @@ test_that("numeric(5) (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_absolute_targets(5:9)
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -54,7 +54,7 @@ test_that("matrix (single zone)", {
     problem(sim_pu_raster, sim_features) %>%
     add_absolute_targets(matrix(5:9, ncol = 1))
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -83,7 +83,7 @@ test_that("character (single zone)", {
     problem(pu, species, rij, "cost") %>%
     add_absolute_targets("target")
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -134,7 +134,7 @@ test_that("matrix (multiple zones)", {
     problem(sim_zones_pu_raster, sim_zones_features) %>%
     add_absolute_targets(m)
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -188,7 +188,7 @@ test_that("character (multiple zones)", {
     problem(pu, species, rij, c("cost_1", "cost_2"), zone) %>%
     add_absolute_targets(c("target_1", "target_2"))
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))
@@ -271,7 +271,7 @@ test_that("matrix (multiple zones, negative data)", {
     "negative values"
   )
   # calculate absolute targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # run tests
   expect_inherits(targets, "tbl_df")
   expect_true(all(names(targets) == c("feature", "zone", "sense", "value")))

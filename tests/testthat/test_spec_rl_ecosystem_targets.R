@@ -28,7 +28,7 @@ test_that("SpatRaster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## set criteria
   pu <- 0.15
@@ -85,7 +85,7 @@ test_that("non-raster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## set criteria
   pu <- 0.15

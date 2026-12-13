@@ -407,7 +407,7 @@ internal_rl_targets <- function(x, features, size_threshold,
   assert_can_calculate_area_based_targets(x, features, call = call)
 
   # extract abundances
-  fa <- x$feature_abundances_km2_in_total_units()[features, 1]
+  fa <- x$feature_maximums_km2_in_planning_units()[features]
 
   # prepare values for target setting
   size_threshold <- size_threshold * (1 + prop_uplift)

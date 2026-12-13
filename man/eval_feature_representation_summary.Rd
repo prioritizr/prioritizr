@@ -40,13 +40,16 @@ is only present if \code{x} is a \code{\link[=multi_problem]{multi_problem()}} o
 The statistics associated with the \code{"overall"} value
 in this column are calculated using all planning unit values.
 If \code{x} has multiple management zones, this means
-that all calculations are completed by summing together
-all planning unit values across all zones. For example, if there are
-two zones, a single planning unit, and a feature has a value of one
-in the single planning unit for both zones, then \code{total_amount} will
-contain a value of two (even though it would not be possible to
-to achieve a value of two because the planning unit could not
-simultaneously be allocated to both zones).
+that all calculations are completed based on the maximum
+possible value that could be acheived across all zones.
+For example, let us pretend that there are two zones (1 and 2), a two
+planning units (A and B), and a feature has
+(i) a value of one for planning unit A in zone 1,
+(ii) a value of two for planning unit B in zone 1,
+(iii) a value of three for planning unit A in zone 2, and
+(iv)  a value of one for planning unit B in zone 2.
+Given this, \code{total_amount} will contain a value of five (because the maximum
+values for planning units A and B across all zones are 3 and 2 respectively).
 Additionally, if \code{x} has multiple management zones,
 then summary statistics are also provided for each zone separately
 (indicated using zone names).
@@ -58,9 +61,11 @@ then summary statistics are also provided for each zone separately
 \code{numeric} total amount of each feature available
 in the entire conservation planning problem
 (not just planning units selected within the solution).
-It is calculated as the sum of the feature data,
+It is calculated as the maximum possible value for the feature data
 supplied when creating a \code{\link[=problem]{problem()}} object
-(e.g., presence/absence values).
+(e.g., presence/absence values), and considering which planning
+units could be potentially allocated to each zone (per which
+planning units have \code{NA} values).
 }
 
 \item{absolute_held}{

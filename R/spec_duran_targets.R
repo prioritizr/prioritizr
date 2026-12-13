@@ -398,7 +398,7 @@ calc_duran_targets <- function(x, features,
   )
 
   # calculate target
-  fa <- c(x$feature_abundances_km2_in_total_units()[features, 1])
+  fa <- c(x$feature_maximums_km2_in_planning_units()[features])
   target <- historical_area_km2 * (probability_target^(1 / 0.25))
   convert_nonfinite_values_to_zeros(pmin(target, fa) / fa)
 }

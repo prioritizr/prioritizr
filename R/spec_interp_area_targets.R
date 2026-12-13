@@ -334,7 +334,7 @@ calc_interp_area_targets <- function(x, features,
 
   # calculate targets
   calc_interp_targets(
-    x = c(x$feature_abundances_km2_in_total_units()[features, 1]),
+    x = c(x$feature_maximums_km2_in_planning_units()[features]),
     rare_absolute_threshold = as_km2(rare_area_threshold, area_units),
     rare_relative_target = rare_relative_target,
     rare_absolute_target = as_km2(rare_area_target, area_units),

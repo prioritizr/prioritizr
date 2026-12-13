@@ -1,4 +1,5 @@
 #' @include internal.R
+NULL
 
 #' Format targets for optimization format
 #'
@@ -43,17 +44,20 @@
 #' `"Z1"`, `"Z2"`, and `"Z3"`, and a row of the `targets$zone` column contains
 #' the value `"Z3", then it will contain the value 3 after completing this
 #' processing.
-#' 6. A new `"value"` column is added to `targets`. This column contains
+#' 6. A new `"total"` column is added to `targets`. This column contains
+#' the maximum target threshold that could potentially be acheived based on the
+#' the feature data and in `x` and the `targets$zones` column.
+#' 7. A new `"value"` column is added to `targets`. This column contains
 #' the target thresholds expressed as absolute units. If there are any
 #' relative targets (per `targets$type`), then these are converted to
-#' absolute units based on `x$feature_abundances_in_total_units()`.
-#' 7. The `targets` data frame is processed to select the following columns:
-#' `"feature"`, `"zone"`, `"sense"`, and `"value"`.
-#' 8. The `targets` data frame is returned.
+#' absolute units (per `targets$total` column).
+#' 8. The `targets` data frame is processed to select the following columns:
+#' `"feature"`, `"zone"`, `"sense"`, `"value"`, `"total"`.
+#' 9. The `targets` data frame is returned.
 #'
 #' @return
-#' A `data.frame` with the columns `"feature"`, `"zone"`, `"sense"`, and
-#' `"value"`.
+#' A `data.frame` with the columns `"feature"`, `"zone"`, `"sense"`,
+#' `"value"` and `"total"`.
 #'
 #' @noRd
 target_optimization_format <- function(x, targets) {
@@ -74,12 +78,9 @@ target_optimization_format <- function(x, targets) {
   targets$feature <- as.character(targets$feature)
   targets$type <- as.character(targets$type)
 
-  # get data
-  abundances <- x$feature_abundances_in_total_units()
-
   # add zone column if missing
   if (!assertthat::has_name(targets, "zone")) {
-    targets$zone <- colnames(abundances)[[1]]
+    targets$zone <- x$zone_names()[[1]]
   }
 
   # convert zone column to list of characters if needed
@@ -94,9 +95,7 @@ target_optimization_format <- function(x, targets) {
   targets$sense <- as.character(targets$sense)
 
   # convert feature names to indices
-  targets$feature <- match(
-    as.character(targets$feature), rownames(abundances)
-  )
+  targets$feature <- match(as.character(targets$feature), x$feature_names())
   assert(
     assertthat::noNA(targets$feature),
     msg = "All features in {.arg targets} must be present in {.arg x}.",
@@ -105,9 +104,7 @@ target_optimization_format <- function(x, targets) {
 
   # convert zone names to indices
   for (i in seq_len(nrow(targets))) {
-    targets$zone[[i]] <- match(
-      targets$zone[[i]], colnames(abundances)
-    )
+    targets$zone[[i]] <- match(targets$zone[[i]], x$zone_names())
     assert(
       assertthat::noNA(targets$zone[[i]]),
       msg = "All zones in {.arg targets} must be present in {.arg x}.",
@@ -115,17 +112,24 @@ target_optimization_format <- function(x, targets) {
     )
   }
 
-  # add compute relative targets as absolute targets and assign zone ids
+  # compute total values for each target
+  targets$total <- rcpp_target_max_values(
+    x$get_data("rij_matrix"),
+    targets,
+    x$planning_unit_costs(),
+    any(
+      vapply(
+        x$constraints, inherits, logical(1), "MandatoryAllocationConstraint"
+      )
+    )
+  )
+
+  # compute relative targets as absolute targets and assign zone ids
   targets$value <- as.numeric(targets$target)
   relative_rows <- which(targets$type == "relative")
-  for (i in seq_along(relative_rows)) {
-    zone_id <- targets$zone[[relative_rows[[i]]]]
-    feature_id <- targets$feature[[relative_rows[[i]]]]
-    abund_mtx <- as.matrix(data.frame(feature_id, zone_id))
-    targets$value[relative_rows[i]] <-
-      sum(abundances[abund_mtx]) * targets$target[relative_rows[i]]
-   }
+  targets$value[relative_rows] <-
+    targets$value[relative_rows] * targets$target[relative_rows]
 
   # return tibble
-  targets[, c("feature", "zone", "sense", "value")]
+  targets[, c("feature", "zone", "sense", "value", "total")]
 }

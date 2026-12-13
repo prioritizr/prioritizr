@@ -409,22 +409,15 @@ internal_eval_target_coverage_summary <- function(
   include_sense = number_of_zones(x) > 1
 ) {
   # extract data from problem
-  targets <- x$feature_targets()
-  abundances <- x$feature_abundances_in_total_units()
-  # initialize table
-  d <- targets[, c("feature", "zone", "sense"), drop = FALSE]
-  attr(d, "out.attrs") <- NULL
+  targets <- x$feature_targets("raw")
   # add total amount column
-  d$total_amount <- vapply(
-    seq_len(nrow(targets)), FUN.VALUE = numeric(1), function(i) {
-    z <- targets$zone[[i]]
-    f <- targets$feature[[i]]
-    idx <- as.matrix(data.frame(f, z))
-    sum(abundances[idx])
-  })
+  targets$total_amount <- target_optimization_format(x, targets)$total
+  # initialize table
+  d <- targets[, c("feature", "zone", "sense", "total_amount"), drop = FALSE]
+  attr(d, "out.attrs") <- NULL
   # add absolute amount held column
   d$absolute_held <- rcpp_absolute_amount_held_by_solution(
-    x$get_data("rij_matrix"), as.list(targets), solution
+    x$get_data("rij_matrix"), targets, solution
   )
   # update feature column with names
   d$feature <- x$feature_names()[d$feature]

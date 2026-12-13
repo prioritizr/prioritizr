@@ -291,6 +291,7 @@ the importance of planning units selected in a solution.
 
 Other functions for evaluating solution importance:
 \code{\link[=eval_ferrier_importance]{eval_ferrier_importance()}},
+\code{\link[=eval_proximity_importance]{eval_proximity_importance()}},
 \code{\link[=eval_rank_importance]{eval_rank_importance()}},
 \code{\link[=eval_rare_richness_importance]{eval_rare_richness_importance()}}
 }

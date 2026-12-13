@@ -35,7 +35,7 @@ test_that("SpatRaster features", {
     p %>%
     add_auto_targets(method = spec_polak_targets())
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * linear_interpolation(fs, 1000, 1, 10000, 0.1)

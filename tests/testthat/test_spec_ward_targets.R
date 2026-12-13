@@ -31,7 +31,7 @@ test_that("SpatRaster features", {
     p %>%
     add_auto_targets(method = spec_ward_targets())
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## set criteria
   pu <- 0.0

@@ -209,7 +209,7 @@ add_max_wtd_sum_objective <- function(x, budget) {
           invisible(
             rcpp_apply_max_wtd_sum_objective(
               x$ptr,
-              unname(y$feature_positive_abundances_in_planning_units()),
+              y$feature_positive_zone_abundances(),
               y$has_negative_feature_data(),
               y$planning_unit_costs(),
               b,

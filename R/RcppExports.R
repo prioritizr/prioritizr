@@ -245,6 +245,10 @@ rcpp_convert_ref_point_method <- function(x, mopt_modelsense, mopt_obj, weights,
     .Call(`_prioritizr_rcpp_convert_ref_point_method`, x, mopt_modelsense, mopt_obj, weights, ref_points, sh_ub)
 }
 
+rcpp_feature_max_rij_values <- function(rij_list, costs) {
+    .Call(`_prioritizr_rcpp_feature_max_rij_values`, rij_list, costs)
+}
+
 rcpp_ferrier_score <- function(rij, targets, portfolio_size, out) {
     .Call(`_prioritizr_rcpp_ferrier_score`, rij, targets, portfolio_size, out)
 }
@@ -255,5 +259,13 @@ rcpp_forbid_solution <- function(x, solution) {
 
 rcpp_list_to_matrix_indices <- function(x, n_preallocate = 10000L) {
     .Call(`_prioritizr_rcpp_list_to_matrix_indices`, x, n_preallocate)
+}
+
+rcpp_proximity_score <- function(rij_list, feature_maximums, targets_list, status) {
+    .Call(`_prioritizr_rcpp_proximity_score`, rij_list, feature_maximums, targets_list, status)
+}
+
+rcpp_target_maximums_in_planning_units <- function(rij_list, targets_list, costs, has_mandatory_allocation_constraints = FALSE) {
+    .Call(`_prioritizr_rcpp_target_maximums_in_planning_units`, rij_list, targets_list, costs, has_mandatory_allocation_constraints)
 }
 

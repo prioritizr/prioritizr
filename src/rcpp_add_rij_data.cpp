@@ -13,8 +13,8 @@ bool rcpp_add_rij_data(
   // declare variables
   std::size_t row;
   Rcpp::IntegerVector curr_z;
-  Rcpp::IntegerVector targets_feature = targets_list["feature"];
-  targets_feature = targets_feature - 1;
+  Rcpp::IntegerVector targets_feature =
+    Rcpp::clone<Rcpp::IntegerVector>(targets_list["feature"]) - 1;
   Rcpp::NumericVector targets_value = targets_list["value"];
   Rcpp::List targets_zone = targets_list["zone"];
   // import list of sparse matrices as a vector of sparse matrices

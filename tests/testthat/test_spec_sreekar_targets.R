@@ -35,7 +35,7 @@ test_that("SpatRaster features", {
     p %>%
     add_auto_targets(method = spec_sreekar_targets())
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## run interpolation with relative targets
   correct_targets <- fs * loglinear_interpolation(fs, 200, 1, 250000, 0.3)

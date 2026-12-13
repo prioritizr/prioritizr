@@ -1,3 +1,10 @@
+# prioritizr 9.0.1.4
+
+## Minor improvements and bug fixes
+
+- Update `feature_abundances()` to support `multi_problem()` objects and follow
+  the same format as the summary functions (e.g., `eval_cost_summary()`).
+
 # prioritizr 9.0.1.3
 
 ## Minor improvements and bug fixes

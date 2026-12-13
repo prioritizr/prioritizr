@@ -23,7 +23,7 @@ test_that("SpatRaster features", {
       )
     )
   # calculate targets
-  targets <- p$targets$output(p)
+  targets <- p$feature_targets()
   # calculate correct targets
   ## calculate targets
   correct_targets <- as_km2(
