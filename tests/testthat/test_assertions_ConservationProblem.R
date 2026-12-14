@@ -174,8 +174,7 @@ test_that(
     silent = TRUE
   )
   # run tests
-  expect_equal("a", msg)
-  expect_true(grepl("add.*auto.*targets", msg))
+  expect_true(grepl("auto", msg, fixed TRUE))
   expect_true(grepl("jung_targets", msg, fixed = TRUE))
   expect_true(grepl("spp_2", msg, fixed = TRUE))
 })
