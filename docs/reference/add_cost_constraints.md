@@ -166,11 +166,11 @@ mp <-
 
 # generate solutions and remove duplicates
 ms <- solve(mp, remove_duplicates = TRUE)
-#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:27s
-#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:24s
-#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:21s
-#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:18s
-#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:15s
+#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:29s
+#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:25s
+#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:22s
+#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:19s
+#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:16s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 6/10 |  60% | ETA:12s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■           | 7/10 |  70% | ETA: 9s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 8/10 |  80% | ETA: 6s

@@ -1,5 +1,22 @@
 # Changelog
 
+## prioritizr 9.0.2
+
+### Minor improvements and bug fixes
+
+- Update
+  [`presolve_check()`](https://prioritizr.net/reference/presolve_check.md)
+  to report cases where problems have non-integer values for lower and
+  upper binary decisions. Thanks to Martin Jung
+  ([@Martin-Jung](https://github.com/Martin-Jung)) for suggestion.
+
+### Documentation updates
+
+- Fix typo in `approaches` documentation
+  ([\#422](https://github.com/prioritizr/prioritizr/issues/422)). Thanks
+  to Christos Adam ([@cadam00](https://github.com/cadam00)) for code
+  contribution.
+
 ## prioritizr 9.0.1.3
 
 ### Minor improvements and bug fixes
@@ -1178,7 +1195,8 @@ CRAN release: 2025-01-09
 ### Minor improvements and bug fixes
 
 - Fix issue with [`print()`](https://rdrr.io/r/base/print.html) and
-  `summarize()` not displaying correct text for linear constraints
+  [`summarize()`](https://dplyr.tidyverse.org/reference/summarise.html)
+  not displaying correct text for linear constraints
   ([\#330](https://github.com/prioritizr/prioritizr/issues/330)).
 
 ## prioritizr 8.0.4

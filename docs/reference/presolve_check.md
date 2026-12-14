@@ -182,7 +182,7 @@ print(presolve_check(p2))
 #> 
 #> ── Numerical issues ──
 #> 
-#> ℹ The following issues could stall optimization or produce incorrect solutions:
+#> ℹ These issues could stall optimization or produce incorrect solutions:
 #> 
 #> ✖ Planning units must not have cost values that are too high (> 1e6).
 #> → Try re-scaling cost values (e.g., convert units from USD to millions of USD).
@@ -214,7 +214,7 @@ print(presolve_check(p3))
 #> 
 #> ── Numerical issues ──
 #> 
-#> ℹ The following issues could stall optimization or produce incorrect solutions:
+#> ℹ These issues could stall optimization or produce incorrect solutions:
 #> 
 #> ✖ Multiplying the connectivity data by `penalty` must not produce values that
 #>   are too high (> 1e6).
@@ -237,7 +237,7 @@ s3 <-
 #> 
 #> ── Numerical issues ──
 #> 
-#> ℹ The following issues could stall optimization or produce incorrect solutions:
+#> ℹ These issues could stall optimization or produce incorrect solutions:
 #> 
 #> ✖ Multiplying the connectivity data by `penalty` must not produce values that are too high (> 1e6).
 #> → Try using a smaller `penalty` in `add_connectivity_penalties()`.
@@ -257,7 +257,7 @@ s3 <-
 #> Set parameter Presolve to value 2
 #> Set parameter Threads to value 1
 #> Academic license - for non-commercial use only - expires 2027-11-16
-#> Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+#> Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 26.04.1 LTS")
 #> 
 #> CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
 #> Thread count: 4 physical cores, 8 logical processors, using up to 1 threads

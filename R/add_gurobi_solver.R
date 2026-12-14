@@ -340,8 +340,8 @@ add_gurobi_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
               c(LC_CTYPE = "C"),
               gurobi::gurobi(model = model, params = p)
             )
-          })
-          # if infeasible, then return NULL
+          }, gcFirst = !is_testing())
+          # if infeasible, then retudern NULL
           if (is.null(x) || is.null(x$x) || identical(x$status, "INFEASIBLE")) {
             return(NULL)
           }
@@ -509,7 +509,7 @@ add_gurobi_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
               c(LC_CTYPE = "C"),
               gurobi::gurobi(model = model, params = p)
             )
-          })
+          }, gcFirst = !is_testing())
           # if infeasible, then return NULL
           if (is.null(s) || is.null(s$x) || identical(s$status, "INFEASIBLE")) {
             return(NULL)

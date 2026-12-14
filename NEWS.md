@@ -1,3 +1,16 @@
+# prioritizr 9.0.2
+
+## Minor improvements and bug fixes
+
+- Update `presolve_check()` to report cases where problems have non-integer 
+  values for lower and upper binary decisions (#423). Thanks to Martin Jung 
+  (\@Martin-Jung) for suggestion.
+
+## Documentation updates
+
+- Fix typo in `approaches` documentation (#422). Thanks to Christos Adam 
+  (\@cadam00) for code contribution.
+
 # prioritizr 9.0.1.3
 
 ## Minor improvements and bug fixes

@@ -222,7 +222,7 @@ s1 <- solve(p1)
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
     ## Academic license - for non-commercial use only - expires 2027-11-16
-    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 26.04.1 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -252,7 +252,7 @@ s1 <- solve(p1)
     ## Root relaxation presolved: 3986 rows, 2762 columns, 10246 nonzeros
     ## 
     ## 
-    ## Root relaxation: objective 3.427967e+02, 189 iterations, 0.01 seconds (0.01 work units)
+    ## Root relaxation: objective 3.427967e+02, 189 iterations, 0.00 seconds (0.01 work units)
     ## 
     ##     Nodes    |    Current Node    |     Objective Bounds      |     Work
     ##  Expl Unexpl |  Obj  Depth IntInf | Incumbent    BestBd   Gap | It/Node Time
@@ -499,7 +499,7 @@ prt <- solve(p2)
     ## Set parameter PoolSearchMode to value 2
     ## Set parameter PoolGap to value 0.2
     ## Academic license - for non-commercial use only - expires 2027-11-16
-    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 26.04.1 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -605,7 +605,7 @@ prt <- solve(p2)
     ##   Flow cover: 24
     ##   RLT: 4
     ## 
-    ## Explored 2219 nodes (17014 simplex iterations) in 4.68 seconds (3.89 work units)
+    ## Explored 2219 nodes (17014 simplex iterations) in 4.43 seconds (3.89 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 1000: 354.983 355.196 355.47 ... 392.029
@@ -858,7 +858,7 @@ s3 <- solve(p3)
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
     ## Academic license - for non-commercial use only - expires 2027-11-16
-    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 26.04.1 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads

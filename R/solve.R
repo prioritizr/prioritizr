@@ -420,17 +420,17 @@ solve.MultiConservationProblem <- function(a, b, ...,
     all(opt$opt$lb() <= opt$opt$ub()),
     msg = c(
       paste(
-        "{.fun multi_problem} has {.fun problem} objects with conflicting",
+        "{.fn multi_problem} has {.fn problem} objects with conflicting",
         "locked constraints and/or cost data."
       ),
       "i" = paste(
-        "For example, this can be caused by one {.fun problem} having",
-        "{.fun add_locked_in_constraints} for a planning unit, and another",
-        "{.fun problem} having {.fun add_locked_out_constraints} for the same",
+        "For example, this can be caused by one {.fn problem} having",
+        "{.fn add_locked_in_constraints} for a planning unit, and another",
+        "{.fn problem} having {.fn add_locked_out_constraints} for the same",
         "planning unit.",
-        "Additionally, this can also be caused by one {.fun problem}",
-        "having {.fun add_manual_locked_constraints} to lock in a planning",
-        "unit to a particular zone, and another {.fun problem} having",
+        "Additionally, this can also be caused by one {.fn problem}",
+        "having {.fn add_manual_locked_constraints} to lock in a planning",
+        "unit to a particular zone, and another {.fn problem} having",
         "a missing ({.val {NA}}) cost value for allocating that planning",
         "unit to that same zone."
       )

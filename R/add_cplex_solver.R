@@ -164,7 +164,7 @@ add_cplex_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
           # solve problem
           rt <- system.time({
             x <- cplex(model, p)
-          })
+          }, gcFirst = !is_testing())
           # sanitize solver output
           if (is.numeric(x$x)) {
             x$x <- sanitize_solver_output(
@@ -316,12 +316,12 @@ cplex <- function(model, control) {
   if (all(model$vtype == "C")) {
     rt <- system.time({
       result <- cplexAPI::lpoptCPLEX(env, p)
-    })
+    }, gcFirst = !is_testing())
   } else {
     cplexAPI::copyColTypeCPLEX(env, p, model$vtype)
     rt <- system.time({
       result <- cplexAPI::mipoptCPLEX(env, p)
-    })
+    }, gcFirst = !is_testing())
   }
   # extract solution
   stat <- cplexAPI::getStatStrCPLEX(env, cplexAPI::getStatCPLEX(env, p))

@@ -39,7 +39,7 @@ subsequent (lower priority) objectives can be better achieved.
 Add an approach that involves using the reference point approach
 for multi-objective optimization. Briefly, this approach
 involves combining the objectives functions associated with each
-each \code{\link[=problem]{problem()}} in a \code{\link[=multi_problem]{multi_problem()}} object into a single
+\code{\link[=problem]{problem()}} in a \code{\link[=multi_problem]{multi_problem()}} object into a single
 new objective, wherein reference point parameters are used to
 specify aspirational levels of achievement and weight parameters
 are used to specify the relative importance of each objective.

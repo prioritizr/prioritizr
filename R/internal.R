@@ -198,3 +198,14 @@ convert_nonfinite_values_to_zeros <- function(x) {
   x[!is.finite(x)] <- 0
   x
 }
+
+#' Is package being tested?
+#'
+#' Identify if the code is being executed as part of package development tests?
+#'
+#' @return A `logical` value.
+#'
+#' @noRd
+is_testing <- function() {
+  identical(Sys.getenv("TESTTHAT"), "true")
+}

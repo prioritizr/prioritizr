@@ -239,7 +239,7 @@ add_highs_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
               highs::highs_solve,
               append(model, list(control = do.call(highs::highs_control, p)))
             )
-          })
+          }, gcFirst = !is_testing())
           # manually return NULL to indicate error if no solution
           # nocov start
           if (
