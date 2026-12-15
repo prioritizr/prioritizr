@@ -34,6 +34,16 @@ we can add your work to this list.
   climate-resilient mangroves requires only a moderate increase in the
   global protected area. *Nature Communications*, **17**: 2063.
 
+- Darilmaz MC (2026) A single ancient lineage spans each palaeo-endemism
+  centre of the world’s freshwater turtles, and bounds climatic
+  inference. *Biogeographia – The Journal of Integrative Biogeography*,
+  **41**: a080.
+
+- Fan H, Liao Z, Hao B, Zhang Y, Hu Y, Qiao G, Chen Y, and Wei F (2026)
+  Spatial prioritization for balancing multi‐taxa biodiversity,
+  manageable carbon, and water yield toward China’s 30 by 30
+  conservation targets. *Advanced Science*, **In press**: e21077.
+
 - Fleury AG, O’Hara CC, Everett JD, Halpern BS, Klein CJ, Richardson AJ,
   and Dunn DC (2026) Prioritizing reducing impacts on species to
   minimize residual reserves. *Science Advances*, **12**: eaeh8129.

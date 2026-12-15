@@ -1,3 +1,23 @@
+# prioritizr 9.0.2
+
+## Notice
+
+- CRAN release.
+
+## Minor improvements and bug fixes
+
+- Update `presolve_check()` to report cases where problems have non-integer 
+  values for lower and upper binary decisions (#423). Thanks to Martin Jung 
+  (\@Martin-Jung) for suggestion.
+- Update internal `fn_caller_env()` and `fn_current_env()` to ensure that 
+  error messages thrown from S4 methods are compatible with R-devel.
+
+## Documentation updates
+
+- Fix typo in `approaches` documentation (#422). Thanks to Christos Adam 
+  (\@cadam00) for code contribution.
+- Update _Publication record_ vignette.
+
 # prioritizr 9.0.1.3
 
 ## Minor improvements and bug fixes

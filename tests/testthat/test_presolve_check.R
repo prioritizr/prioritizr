@@ -357,6 +357,46 @@ test_that("planning unit bounds", {
   )
 })
 
+test_that("planning unit non-binary lower bounds for binary decisions", {
+  # import data
+  sim_pu_raster <- get_sim_pu_raster()
+  sim_features <- get_sim_features()[[1]]
+  # create problem
+  p <-
+    problem(sim_pu_raster, sim_features) %>%
+    add_min_set_objective() %>%
+    add_relative_targets(0.1) %>%
+    add_manual_bounded_constraints(
+      data = data.frame(pu = 1, lower = 0.2, upper = 1)
+    ) %>%
+    add_binary_decisions()
+  # tests
+  expect_warning(
+    expect_false(presolve_check(p)),
+    "lower bounds"
+  )
+})
+
+test_that("planning unit non-binary upper bounds for binary decisions", {
+  # import data
+  sim_pu_raster <- get_sim_pu_raster()
+  sim_features <- get_sim_features()[[1]]
+  # create problem
+  p <-
+    problem(sim_pu_raster, sim_features) %>%
+    add_min_set_objective() %>%
+    add_relative_targets(0.1) %>%
+    add_manual_bounded_constraints(
+      data = data.frame(pu = 1, lower = 0, upper = 0.8)
+    ) %>%
+    add_binary_decisions()
+  # tests
+  expect_warning(
+    expect_false(presolve_check(p)),
+    "upper bounds"
+  )
+})
+
 test_that("decision variable bounds", {
   # create problem
   o <- optimization_problem(

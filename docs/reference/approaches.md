@@ -35,7 +35,7 @@ optimization to a multi-objective conservation planning
 
   Add an approach that involves using the reference point approach for
   multi-objective optimization. Briefly, this approach involves
-  combining the objectives functions associated with each each
+  combining the objectives functions associated with each
   [`problem()`](https://prioritizr.net/reference/problem.md) in a
   [`multi_problem()`](https://prioritizr.net/reference/multi_problem.md)
   object into a single new objective, wherein reference point parameters

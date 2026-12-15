@@ -129,6 +129,7 @@ p2 <-
 # solve the problem
 s2 <- solve(p2)
 #> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA: 3s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 9/10 |  90% | ETA: 0s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 10/10 | 100% | ETA: 0s
 
 # convert each solution in the portfolio into a single category layer

@@ -36,7 +36,7 @@ Other classes:
 
     \item{\code{args}}{\code{list} containing arguments.}
 
-    \item{\code{frame}}{defused `call for generating error messages.}
+    \item{\code{frame}}{defused \code{call} for generating error messages.}
   }
   \if{html}{\out{</div>}}
 }
@@ -70,7 +70,7 @@ Other classes:
 Available options include \code{"relative"} and \code{"absolute"}.}
       \item{\code{fun}}{\code{function} for calculating targets.}
       \item{\code{args}}{\code{list} containing arguments.}
-      \item{\code{frame}}{defused `call for generating error messages.}
+      \item{\code{frame}}{defused \code{call} for generating error messages.}
     }
     \if{html}{\out{</div>}}
   }

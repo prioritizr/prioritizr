@@ -296,9 +296,7 @@ methods::setGeneric("add_auto_targets",
   function(x, method) {
     assert_required(x)
     assert_required(method)
-    assert(
-      is_conservation_problem(x)
-    )
+    assert(is_conservation_problem(x))
     assert(
       is_inherits(
         method,

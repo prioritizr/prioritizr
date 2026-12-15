@@ -186,7 +186,7 @@ add_scip_solver <- function(x, gap = 0.1, time_limit = .Machine$integer.max,
                 model,
                 list(control = do.call(scip::scip_control, p)))
             )
-          })
+          }, gcFirst = !is_testing())
           # manually return NULL to indicate error if no solution
           # nocov start
           if (

@@ -18,6 +18,8 @@ if (!is_skip) {
   ## determine reporter
   if (identical(Sys.getenv("CI"), "true")) {
     reporter <- "progress"
+  } else if (isTRUE(interactive())) {
+    reporter <- "stop"
   } else {
     reporter <- testthat::check_reporter()
   }

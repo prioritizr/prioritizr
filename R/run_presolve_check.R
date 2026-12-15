@@ -453,6 +453,52 @@ run_presolve_check <- function(x, run_budget_checks = TRUE, header_level = 2) {
   }
 
   ## check decision variable bounds
+  ### check integer lb and ub values for binary decision variables
+  if (isTRUE(x$vtype()[[1]] == "B")) {
+    n_fail_pu <- sum(
+      (x$ub()[seq_len(n_pu_vars)] > 1e-6) &
+      (x$ub()[seq_len(n_pu_vars)] < 0.99999)
+    )
+    if (isTRUE(n_fail_pu > 0)) {
+      pass <- FALSE
+      msg3 <- c(
+        msg3,
+        c(
+          "x" = paste(
+            "The upper bounds for decisions must contain binary values,",
+            "because {.arg x} has binary decisions."
+          ),
+          ">" = paste(
+            "Maybe you made a mistake when using",
+            "{.fn add_manual_bounded_constraints}?"
+          ),
+          ""
+        )
+      )
+    }
+    n_fail_pu <- sum(
+      (x$lb()[seq_len(n_pu_vars)] > 1e-6) &
+      (x$lb()[seq_len(n_pu_vars)] < 0.99999)
+    )
+    if (isTRUE(n_fail_pu > 0)) {
+      pass <- FALSE
+      msg3 <- c(
+        msg3,
+        c(
+          "x" = paste(
+            "The lower bounds for decisions must contain binary values,",
+            "because {.arg x} has binary decisions."
+          ),
+          ">" = paste(
+            "Maybe you made a mistake when using",
+            "{.fn add_manual_bounded_constraints}?"
+          ),
+          ""
+        )
+      )
+    }
+  }
+  ### same planning unit locked in and out
   n_fail_pu <- sum(x$ub()[seq_len(n_pu_vars)] < x$lb()[seq_len(n_pu_vars)])
   if (isTRUE(n_fail_pu > 0)) {
     pass <- FALSE
@@ -471,6 +517,7 @@ run_presolve_check <- function(x, run_budget_checks = TRUE, header_level = 2) {
       )
     )
   }
+  ### lower bounds greater than upper bounds
   n_fail_extra <- sum(x$ub()[-seq_len(n_pu_vars)] < x$lb()[-seq_len(n_pu_vars)])
   if (isTRUE(n_fail_extra > 0)) {
     pass <- FALSE
@@ -501,12 +548,11 @@ run_presolve_check <- function(x, run_budget_checks = TRUE, header_level = 2) {
         msg,
         cli::cli_fmt(cli_h("Data limitation issues")),
         "i" = paste(
-          "These following issues indicate that solutions",
+          "These issues indicate that solutions",
           "might not identify meaningful priority areas:"
         ),
         ""
       )
-      msg2 <- msg2[seq_len(length(msg2) - 1)]
       msg <- c(msg, msg2)
     }
     if (length(msg3) > 0) {
@@ -514,7 +560,7 @@ run_presolve_check <- function(x, run_budget_checks = TRUE, header_level = 2) {
         msg,
         cli::cli_fmt(cli_h("Infeasibility issues")),
         "i" = paste(
-          "These failures indicate that infeasibility",
+          "These issues indicate that infeasibility",
           "issues could prevent the optimizer from finding a solution:"
         ),
         ""
@@ -526,14 +572,14 @@ run_presolve_check <- function(x, run_budget_checks = TRUE, header_level = 2) {
         msg,
         cli::cli_fmt(cli_h("Numerical issues")),
         "i" = paste(
-          "The following issues could stall",
+          "These issues could stall",
           "optimization or produce incorrect solutions:"
         ),
         ""
       )
-      msg1 <- msg1[seq_len(length(msg1) - 1)]
       msg <- c(msg, msg1)
     }
+    msg <- msg[seq_len(length(msg) - 1)]
   }
 
   # return results

@@ -2950,7 +2950,7 @@ s1 <- solve(p1)
     ## Set parameter Presolve to value 2
     ## Set parameter Threads to value 1
     ## Academic license - for non-commercial use only - expires 2027-11-16
-    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 24.04.2 LTS")
+    ## Gurobi Optimizer version 14.0.0 build v14.0.0rc1 (linux64 - "Ubuntu 26.04.1 LTS")
     ## 
     ## CPU model: 11th Gen Intel(R) Core(TM) i7-1185G7 @ 3.00GHz, instruction set [SSE2|AVX|AVX2|AVX512]
     ## Thread count: 4 physical cores, 8 logical processors, using up to 1 threads
@@ -2999,7 +2999,7 @@ s1 <- solve(p1)
     ## Cutting planes:
     ##   Gomory: 3
     ## 
-    ## Explored 151 nodes (3364 simplex iterations) in 0.14 seconds (0.14 work units)
+    ## Explored 151 nodes (3364 simplex iterations) in 0.15 seconds (0.14 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 5: 3449.57 3470 3993.85 ... 22987.2
@@ -3043,7 +3043,7 @@ print(attr(s1, "runtime"))
 ```
 
     ## solution_1 
-    ##      0.144
+    ##      0.155
 
 ``` r
 # extract state message from the solver that describes why this specific
