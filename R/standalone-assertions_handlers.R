@@ -176,7 +176,7 @@ fn_caller_env <- function(n = 1) {
   ) {
     call <- parent.frame(n = n + 2)
   }
-  call
+  set_s4_error_call(call)
 }
 
 #' Get properties of the current environment
@@ -199,5 +199,37 @@ fn_current_env <- function() {
   ) {
     call <- parent.frame(n = 2)
   }
-  call
+  set_s4_error_call(call)
+}
+
+#' Set error call for S4 methods
+#'
+#' Ensure that error messages thrown from an S4 method refer to the
+#' function that was called by the user.
+#'
+#' @param env `environment` for a function call.
+#'
+#' @details
+#' When \pkg{rlang} is given the environment of a method, it determines the
+#' call for the error message by moving up the call stack until it finds
+#' a frame that does not contain the same `.Generic` variable.
+#' Since R-devel (4.7.0) defines `.Generic` in the frame of the S4 generic --
+#' and not just the frame of the S4 method -- this means that \pkg{rlang} will
+#' skip the S4 generic and, in turn, the error message will refer to whatever
+#' function happened to call it (e.g., `doTryCatch()`).
+#' To avoid this, we explicitly specify the call for the error message.
+#'
+#' @return The argument to `env`.
+#'
+#' @noRd
+set_s4_error_call <- function(env) {
+  # note that .defined is only defined for S4 (and not S3) methods
+  if (
+    !identical(env, globalenv()) &&
+    exists(".Generic", envir = env, inherits = FALSE) &&
+    exists(".defined", envir = env, inherits = FALSE)
+  ) {
+    rlang::local_error_call(rlang::frame_call(env), frame = env)
+  }
+  env
 }
