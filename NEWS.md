@@ -1,5 +1,9 @@
 # prioritizr 9.0.2
 
+## Notice
+
+- CRAN release.
+
 ## Minor improvements and bug fixes
 
 - Update `presolve_check()` to report cases where problems have non-integer 
