@@ -52,15 +52,15 @@ assert_required <- function(x,
   # check that argument supplied
   rlang::check_required(x = x, arg = arg, call = call)
   # check that argument yields valid expression
-  res <- rlang::try_fetch(identical(x, 1), error = function(cnd) cnd)
+  res <- try(identical(x, 1), silent = TRUE)
   # if it doesn't, then throw an error message
-  if (inherits(res, "error")) {
+  if (inherits(res, "try-error")) {
     ## if the error message is not an rlang_error,
     ## then this means that assert_required() is being called in pipe-chain
     ## where the error is happening
-    if (!inherits(res, "rlang_error")) {
-      cond_call <- deparse(res$call)[[1]]
-      cond_msg <- trimws(res$message)[[1]]
+    if (!inherits(attr(res, "condition"), "rlang_error")) {
+      cond_call <- deparse(attr(res, "condition")$call)[[1]]
+      cond_msg <- trimws(attr(res, "condition")$message)[[1]]
       err_msg <- c(
         "i" = "In argument to {.arg {arg}}.",
         ifelse(
@@ -74,7 +74,7 @@ assert_required <- function(x,
       )
       cli::cli_abort(
         message = err_msg,
-        parent = res$parent,
+        parent = attr(res, "condition")$parent,
         call = call,
         .internal = .internal
       )
@@ -83,21 +83,15 @@ assert_required <- function(x,
       ## then this means that assert_required() is being called later
       ## in the pipe chain after the error has happened, so we want to
       ## throw the error embedded in the try()
-
-      ## if call is withCallingHandlers then this means that the
-      ## call is inside the rlang::try_fetch() earlier in this function,
-      ## and so we need to manually replace it with the correct call
-      ## based on where the error was thrown
-      if (identical(rlang::call_name(res$call), "withCallingHandlers")) {
-        res$call <- res$parent$trace$call[res$parent$trace$error_frame][[1]]
-      }
-      ## thow error
       cli::cli_abort(
-        message = c(res$message, res$body),
-        parent = res$parent,
-        trace = res$trace,
+        message = c(
+          attr(res, "condition")$message,
+          attr(res, "condition")$body
+        ),
+        parent = attr(res, "condition")$parent,
+        trace = attr(res, "condition")$trace,
         .internal = .internal,
-        call = res$call
+        call = attr(res, "condition")$call
       )
     }
   }
