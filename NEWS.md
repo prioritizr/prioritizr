@@ -12,6 +12,7 @@
 
 - Fix typo in `approaches` documentation (#422). Thanks to Christos Adam 
   (\@cadam00) for code contribution.
+- Update _Publication record_ vignette.
 
 # prioritizr 9.0.1.3
 
