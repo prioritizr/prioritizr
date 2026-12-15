@@ -217,7 +217,8 @@ fn_current_env <- function() {
 #' and not just the frame of the S4 method -- this means that \pkg{rlang} will
 #' skip the S4 generic and, in turn, the error message will refer to whatever
 #' function happened to call it (e.g., `doTryCatch()`).
-#' To avoid this, we explicitly specify the call for the error message.
+#' To ensure compatibility with R-devel, the call for the error message
+#' is explicitly set using [rlang::local_error_call()].
 #'
 #' @return The argument to `env`.
 #'
