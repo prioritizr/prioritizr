@@ -5,6 +5,8 @@
 - Update `presolve_check()` to report cases where problems have non-integer 
   values for lower and upper binary decisions (#423). Thanks to Martin Jung 
   (\@Martin-Jung) for suggestion.
+- Update internal `fn_caller_env()` and `fn_current_env()` to ensure that 
+  error messages thrown from S4 methods are compatible with R-devel.
 
 ## Documentation updates
 
