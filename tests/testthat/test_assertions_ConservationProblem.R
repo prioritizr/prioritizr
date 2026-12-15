@@ -125,9 +125,9 @@ test_that(
     silent = TRUE
   )
   # run tests
-  expect_true(grepl("add_auto_targets", msg, fixed = TRUE))
-  expect_true(grepl("jung_targets", msg, fixed = TRUE))
-  expect_true(grepl("geodetic", msg, fixed = TRUE))
+  expect_match(msg, "add_auto_targets")
+  expect_match(msg, "jung_targets")
+  expect_match(msg, "geodetic")
 })
 
 test_that(
@@ -147,9 +147,9 @@ test_that(
     silent = TRUE
   )
   # run tests
-  expect_true(grepl("add_auto_targets", msg, fixed = TRUE))
-  expect_true(grepl("jung_targets", msg, fixed = TRUE))
-  expect_true(grepl("defined", msg, fixed = TRUE))
+  expect_match(msg, "add_auto_targets")
+  expect_match(msg, "jung_targets")
+  expect_match(msg, "defined")
 })
 
 test_that(
@@ -174,9 +174,9 @@ test_that(
     silent = TRUE
   )
   # run tests
-  expect_true(grepl("add_auto_targets", msg, fixed = TRUE))
-  expect_true(grepl("jung_targets", msg, fixed = TRUE))
-  expect_true(grepl("spp_2", msg, fixed = TRUE))
+  expect_match(msg, "add_auto_targets")
+  expect_match(msg, "jung_targets")
+  expect_match(msg, "spp_2")
 })
 
 test_that("is_pu_spatially_explicit (raster data)", {
