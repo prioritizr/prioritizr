@@ -605,7 +605,7 @@ prt <- solve(p2)
     ##   Flow cover: 24
     ##   RLT: 4
     ## 
-    ## Explored 2219 nodes (17014 simplex iterations) in 4.43 seconds (3.89 work units)
+    ## Explored 2219 nodes (17014 simplex iterations) in 4.54 seconds (3.89 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 1000: 354.983 355.196 355.47 ... 392.029
@@ -895,7 +895,7 @@ s3 <- solve(p3)
     ##      0     0 9.5648e+07    0   20 1.2212e+08 9.5648e+07  21.7%     -    0s
     ## H    0     0                    9.660231e+07 9.5648e+07  0.99%     -    0s
     ## 
-    ## Explored 1 nodes (522 simplex iterations) in 0.06 seconds (0.09 work units)
+    ## Explored 1 nodes (522 simplex iterations) in 0.07 seconds (0.09 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 3: 9.66023e+07 9.66023e+07 1.2212e+08 
