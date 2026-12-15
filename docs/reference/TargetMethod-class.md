@@ -40,7 +40,7 @@ Other classes:
 
 - `frame`:
 
-  defused \`call for generating error messages.
+  defused `call` for generating error messages.
 
 ## Methods
 
@@ -91,7 +91,7 @@ Initialize new object.
 
 - `frame`:
 
-  defused \`call for generating error messages.
+  defused `call` for generating error messages.
 
 #### Returns
 

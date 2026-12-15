@@ -174,7 +174,7 @@ test_that(
     silent = TRUE
   )
   # run tests
-  expect_match(msg, "auto")
+  expect_true(grepl("add_auto_targets", msg, fixed = TRUE))
   expect_true(grepl("jung_targets", msg, fixed = TRUE))
   expect_true(grepl("spp_2", msg, fixed = TRUE))
 })

@@ -32,7 +32,7 @@ TargetMethod <- R6::R6Class(
     #' @field args `list` containing arguments.
     args = list(),
 
-    #' @field frame defused `call for generating error messages.
+    #' @field frame defused `call` for generating error messages.
     frame = NULL,
 
     #' @description
@@ -42,7 +42,7 @@ TargetMethod <- R6::R6Class(
     #' Available options include `"relative"` and `"absolute"`.
     #' @param fun `function` for calculating targets.
     #' @param args `list` containing arguments.
-    #' @param frame defused `call for generating error messages.
+    #' @param frame defused `call` for generating error messages.
     #' @return A new `Method` object.
     initialize = function(name, type, fun, args, frame) {
       self$name <- name
