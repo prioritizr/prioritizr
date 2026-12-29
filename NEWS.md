@@ -1,3 +1,20 @@
+# prioritizr 9.0.2.1
+
+## Minor improvements and bug fixes
+
+- Fix bug in `add_linear_penalties()` and `add_cost_penalties()` affecting
+  multi-zone problems that resulted in penalties not being applied to any
+  zone when a single zone has a penalty value of 0. For example, if considering
+  a problem with 3 zones and `add_linear_penalties(penalty = c(1, 0, 1))`,
+  then this bug meant that the first and third zones would not have
+  penalties applied to them even though they have non-zero penalty values. 
+  Thanks to Sandra Neubert (\@sandra-neubert) for bug report.
+- Update `add_asym_connectivity_penalties()`, `add_boundary_penalties()`, 
+  `add_connectivity_penalties()`, `add_cost_penalties()`, 
+  `add_linear_penalties()`, and `add_neighbor_penalties()` so that penalties 
+  are not applied to the mathematical formulation in cases where all `penalty`
+  values are zero. This update ensures consistency across all penalty functions.
+
 # prioritizr 9.0.2
 
 ## Notice

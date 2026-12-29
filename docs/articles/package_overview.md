@@ -3043,7 +3043,7 @@ print(attr(s1, "runtime"))
 ```
 
     ## solution_1 
-    ##      0.155
+    ##      0.153
 
 ``` r
 # extract state message from the solver that describes why this specific

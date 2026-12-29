@@ -1,6 +1,40 @@
 # Changelog
 
+## prioritizr 9.0.2.1
+
+### Minor improvements and bug fixes
+
+- Fix bug in
+  [`add_linear_penalties()`](https://prioritizr.net/reference/add_linear_penalties.md)
+  and
+  [`add_cost_penalties()`](https://prioritizr.net/reference/add_cost_penalties.md)
+  affecting multi-zone problems that resulted in penalties not being
+  applied to any zone when a single zone has a penalty value of 0. For
+  example, if considering a problem with 3 zones and
+  `add_linear_penalties(penalty = c(1, 0, 1))`, then this bug meant that
+  the first and third zones would not have penalties applied to them
+  even though they have non-zero penalty values. Thanks to Sandra
+  Neubert ([@sandra-neubert](https://github.com/sandra-neubert)) for bug
+  report.
+- Update
+  [`add_asym_connectivity_penalties()`](https://prioritizr.net/reference/add_asym_connectivity_penalties.md),
+  [`add_boundary_penalties()`](https://prioritizr.net/reference/add_boundary_penalties.md),
+  [`add_connectivity_penalties()`](https://prioritizr.net/reference/add_connectivity_penalties.md),
+  [`add_cost_penalties()`](https://prioritizr.net/reference/add_cost_penalties.md),
+  [`add_linear_penalties()`](https://prioritizr.net/reference/add_linear_penalties.md),
+  and
+  [`add_neighbor_penalties()`](https://prioritizr.net/reference/add_neighbor_penalties.md)
+  so that penalties are not applied to the mathematical formulation in
+  cases where all `penalty` values are zero. This update ensures
+  consistency across all penalty functions.
+
 ## prioritizr 9.0.2
+
+CRAN release: 2026-12-16
+
+### Notice
+
+- CRAN release.
 
 ### Minor improvements and bug fixes
 
@@ -11,6 +45,9 @@
   ([\#423](https://github.com/prioritizr/prioritizr/issues/423)). Thanks
   to Martin Jung ([@Martin-Jung](https://github.com/Martin-Jung)) for
   suggestion.
+- Update internal `fn_caller_env()` and `fn_current_env()` to ensure
+  that error messages thrown from S4 methods are compatible with
+  R-devel.
 
 ### Documentation updates
 
@@ -18,6 +55,7 @@
   ([\#422](https://github.com/prioritizr/prioritizr/issues/422)). Thanks
   to Christos Adam ([@cadam00](https://github.com/cadam00)) for code
   contribution.
+- Update *Publication record* vignette.
 
 ## prioritizr 9.0.1.3
 

@@ -168,6 +168,7 @@ add_cost_penalties <- function(x, penalty) {
         name = "cost penalties",
         data = list(penalty = penalty),
         apply = function(x, y) {
+          # assert valid arguments
           assert(
             inherits(x, "OptimizationProblem"),
             inherits(y, "ConservationProblem"),
@@ -175,13 +176,14 @@ add_cost_penalties <- function(x, penalty) {
           )
           # extract parameters
           p <- self$get_data("penalty")
-          if (min(abs(p)) > 1e-50) {
-            # apply penalties
+          # if needed, apply penalties
+          if (max(abs(p)) > .Machine$double.xmin) {
             rcpp_apply_linear_penalties(
               x$ptr, p,
               as_Matrix(y$planning_unit_costs(), "dgCMatrix")
             )
           }
+          # return success
           invisible(TRUE)
         }
       )

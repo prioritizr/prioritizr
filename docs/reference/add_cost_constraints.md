@@ -166,15 +166,15 @@ mp <-
 
 # generate solutions and remove duplicates
 ms <- solve(mp, remove_duplicates = TRUE)
-#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:31s
-#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:26s
-#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:23s
-#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:19s
-#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:16s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 6/10 |  60% | ETA:13s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■           | 7/10 |  70% | ETA: 9s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 8/10 |  80% | ETA: 6s
-#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 9/10 |  90% | ETA: 3s
+#> Generating solutions ■■■■                             | 1/10 |  10% | ETA:39s
+#> Generating solutions ■■■■■■■                          | 2/10 |  20% | ETA:33s
+#> Generating solutions ■■■■■■■■■■                       | 3/10 |  30% | ETA:29s
+#> Generating solutions ■■■■■■■■■■■■■                    | 4/10 |  40% | ETA:24s
+#> Generating solutions ■■■■■■■■■■■■■■■■                 | 5/10 |  50% | ETA:20s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■              | 6/10 |  60% | ETA:16s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■           | 7/10 |  70% | ETA:12s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■        | 8/10 |  80% | ETA: 8s
+#> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■     | 9/10 |  90% | ETA: 4s
 #> Generating solutions ■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■  | 10/10 | 100% | ETA: 0s
 
 # plot the solutions

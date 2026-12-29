@@ -379,14 +379,21 @@ internal_add_asym_connectivity_penalties <- function(x, penalty, data) {
         name = "asymmetric connectivity penalties",
         data = list(penalty = penalty, data = data),
         apply = function(x, y) {
+          # assert valid arguments
           assert(
             inherits(x, "OptimizationProblem"),
             inherits(y, "ConservationProblem"),
             .internal = TRUE
           )
-          rcpp_apply_asym_connectivity_penalties(
-            x$ptr, self$get_data("penalty"), self$get_data("data")
-          )
+          # extract parameters
+          p <- self$get_data("penalty")
+          # apply penalties
+          if (max(abs(p)) > .Machine$double.xmin) {
+            rcpp_apply_asym_connectivity_penalties(
+              x$ptr, p, self$get_data("data")
+            )
+          }
+          # return success
           invisible(TRUE)
         }
       )

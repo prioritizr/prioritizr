@@ -109,6 +109,10 @@ we can add your work to this list.
   targets for conservation planning in a landscape of public and private
   lands. *Landscape Ecology*, **41**: 63.
 
+- Li S and H Yuan (2026) Global conservation assessment of stipitate
+  Thelephorales ectomycorrhizal fungi under climate change. *Diversity
+  and Distributions*, **32**: e70321.
+
 - Liu Y, Wang J, Wu Z, Xu Z, and Abulike K (2026) Integrating
   multidimensional biodiversity into spatial conservation planning to
   bridge conservation gaps in China. *Biological Conservation*, **314**:

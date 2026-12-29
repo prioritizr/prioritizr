@@ -1076,7 +1076,7 @@ s6 <- solve(p6)
     ## Cutting planes:
     ##   Gomory: 2
     ## 
-    ## Explored 1 nodes (925 simplex iterations) in 0.07 seconds (0.08 work units)
+    ## Explored 1 nodes (925 simplex iterations) in 0.08 seconds (0.08 work units)
     ## Thread count was 1 (of 8 available processors)
     ## 
     ## Solution count 8: 13780 14900 16100 ... 29840

@@ -477,21 +477,21 @@ methods::setMethod("add_boundary_penalties",
             if (is.null(bm)) {
               bm <- y$get_data("boundary")
             }
-            # convert to dgCMatrix
-            bm <- as_Matrix(bm, "dgCMatrix")
-            # subset data to planning units
-            ind <- y$planning_unit_indices()
-            bm <- bm[ind, ind]
-            # compute additional boundary information
-            total_boundary <- Matrix::diag(bm)
-            exposed_boundary <-
-              Matrix::diag(bm) - (Matrix::rowSums(bm) - Matrix::diag(bm))
-            # prepare boundary data
-            Matrix::diag(bm) <- 0
-            bm <- as_Matrix(Matrix::tril(Matrix::drop0(bm)), "dgCMatrix")
-            # apply constraint
-            if (abs(p) > 1e-50) {
-              # apply penalties
+            # if needed, apply penalties
+            if (max(abs(p)) > .Machine$double.xmin) {
+              ## convert to dgCMatrix
+              bm <- as_Matrix(bm, "dgCMatrix")
+              ## subset data to planning units
+              ind <- y$planning_unit_indices()
+              bm <- bm[ind, ind]
+              ## compute additional boundary information
+              total_boundary <- Matrix::diag(bm)
+              exposed_boundary <-
+                Matrix::diag(bm) - (Matrix::rowSums(bm) - Matrix::diag(bm))
+              ## prepare boundary data
+              Matrix::diag(bm) <- 0
+              bm <- as_Matrix(Matrix::tril(Matrix::drop0(bm)), "dgCMatrix")
+              ## apply penalties
               if (identical(method, "knapsack")) {
                 rcpp_apply_boundary_penalties2(
                   x$ptr,

@@ -400,6 +400,7 @@ methods::setMethod("add_linear_penalties",
           name = "linear penalties",
           data = list(penalty = penalty, data = data),
           apply = function(x, y) {
+            # assert valid arguments
             assert(
               inherits(x, "OptimizationProblem"),
               inherits(y, "ConservationProblem"),
@@ -407,13 +408,15 @@ methods::setMethod("add_linear_penalties",
             )
             # extract parameters
             p <- self$get_data("penalty")
-            if (min(abs(p)) > 1e-50) {
+            # if needed, apply penalties
+            if (max(abs(p)) > .Machine$double.xmin) {
               # extract data
               indices <- y$planning_unit_indices()
               d <- self$get_data("data")[indices, , drop = FALSE]
               # apply penalties
               rcpp_apply_linear_penalties(x$ptr, p, d)
             }
+            # return success
             invisible(TRUE)
           }
         )
