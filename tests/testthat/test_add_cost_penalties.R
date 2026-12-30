@@ -75,13 +75,13 @@ test_that("compile (multiple zones)", {
     add_binary_decisions()
   p2 <-
     p1 %>%
-    add_cost_penalties(c(3, 5, 7))
+    add_cost_penalties(c(3, 5, 0))
   # compile problems
   o1 <- compile(p1)
   o2 <- compile(p2)
   # calculations for tests
   pen <- matrix(
-    c(3, 5, 7),
+    c(3, 5, 0),
     nrow = p1$number_of_planning_units(),
     ncol = p1$number_of_zones(),
     byrow = TRUE

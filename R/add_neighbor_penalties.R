@@ -328,50 +328,55 @@ internal_add_neighbor_penalties <- function(x, penalty, zones, data) {
             inherits(y, "ConservationProblem"),
             .internal = TRUE
           )
-          # extract data
-          d <- self$get_data("data")
-          if (is.null(d)) {
-            d <- y$get_data("adjacency")
-          }
-          indices <- y$planning_unit_indices()
-          # process data
-          m <- list()
-          if (inherits(d, "Matrix")) {
-            ## if data is a Matrix...
-            d <- d[indices, indices, drop = FALSE]
-            z <- self$get_data("zones")
-            for (z1 in seq_len(ncol(z))) {
-              m[[z1]] <- list()
-              for (z2 in seq_len(nrow(z))) {
-                m[[z1]][[z2]] <- d * z[z1, z2]
-              }
+          # extract parameters
+          p <- self$get_data("penalty")
+          # if needed, apply penalties
+          if (max(abs(p)) > .Machine$double.xmin) {
+            ## extract data
+            d <- self$get_data("data")
+            if (is.null(d)) {
+              d <- y$get_data("adjacency")
             }
-          } else if (inherits(d, "array")) {
-            ## if data is an array...
-            for (z1 in seq_len(dim(d)[3])) {
-              m[[z1]] <- list()
-              for (z2 in seq_len(dim(d)[4])) {
-                m[[z1]][[z2]] <- as_Matrix(
-                  d[indices, indices, z1, z2],
-                  "dgCMatrix"
-                )
+            indices <- y$planning_unit_indices()
+            ## process data
+            m <- list()
+            if (inherits(d, "Matrix")) {
+              ## if data is a Matrix...
+              d <- d[indices, indices, drop = FALSE]
+              z <- self$get_data("zones")
+              for (z1 in seq_len(ncol(z))) {
+                m[[z1]] <- list()
+                for (z2 in seq_len(nrow(z))) {
+                  m[[z1]][[z2]] <- d * z[z1, z2]
+                }
               }
+            } else if (inherits(d, "array")) {
+              ## if data is an array...
+              for (z1 in seq_len(dim(d)[3])) {
+                m[[z1]] <- list()
+                for (z2 in seq_len(dim(d)[4])) {
+                  m[[z1]][[z2]] <- as_Matrix(
+                    d[indices, indices, z1, z2],
+                    "dgCMatrix"
+                  )
+                }
+              }
+            } else {
+              ## throw error if not recognized
+              # nocov start
+              cli::cli_abort(
+                "Failed calculations for {.fn add_neighbor_penalties}.",
+                .internal = TRUE
+              )
+              # nocov end
             }
-          } else {
-            ## throw error if not recognized
-            # nocov start
-            cli::cli_abort(
-              "Failed calculations for {.fn add_neighbor_penalties}.",
-              .internal = TRUE
-            )
-            # nocov end
+            ## coerce to symmetric connectivity data
+            m <- lapply(m, function(x) {
+              lapply(x, function(y) as_Matrix(Matrix::tril(y), "dgCMatrix"))
+            })
+            ## apply penalties
+            rcpp_apply_connectivity_penalties(x$ptr, p, m)
           }
-          # coerce to symmetric connectivity data
-          m <- lapply(m, function(x) {
-            lapply(x, function(y) as_Matrix(Matrix::tril(y), "dgCMatrix"))
-          })
-          # apply penalties
-          rcpp_apply_connectivity_penalties(x$ptr, self$get_data("penalty"), m)
           invisible(TRUE)
         }
       )

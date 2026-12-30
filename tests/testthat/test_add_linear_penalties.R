@@ -240,14 +240,14 @@ test_that("minimum set objective (matrix, compile, multiple zones)", {
     add_binary_decisions()
   p2 <-
     p1 %>%
-    add_linear_penalties(c(3, 5, 7), pd)
+    add_linear_penalties(c(3, 5, 0), pd)
   # compile problems
   o1 <- compile(p1)
   o2 <- compile(p2)
   # calculations for tests
   pu_idx <- p1$planning_unit_indices()
   pen <- pd[pu_idx, , drop = FALSE]
-  for (i in seq_len(ncol(pen))) pen[, i ] <- pen[, i] * c(3, 5, 7)[i]
+  for (i in seq_len(ncol(pen))) pen[, i ] <- pen[, i] * c(3, 5, 0)[i]
   # tests
   expect_equal(o2$obj(), o1$obj() + c(pen))
   expect_equal(o2$A(), o1$A())
